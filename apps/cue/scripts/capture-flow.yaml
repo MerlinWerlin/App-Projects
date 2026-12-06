@@ -32,8 +32,11 @@ appId: com.jared797.cue
     timeout: 20000
 - takeScreenshot: 05-purchase-actions
 # Guideline 5.1.1(iv) evidence: the Record primer, the system prompt it leads to, and the denied state.
+# Maestro grants every permission at launch by default; leave camera and microphone undecided here.
 - launchApp:
-    clearState: false
+    clearState: true
+    permissions:
+      all: unset
 - extendedWaitUntil:
     visible: Scripts
     timeout: 60000
