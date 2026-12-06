@@ -108,9 +108,10 @@ export const en = {
   'perm.mic.body': 'Used to record sound with your video, and for Voice Pace to hear when you are talking. Nothing is uploaded.',
   'perm.photos.title': 'Save to Photos',
   'perm.photos.body': 'Lets Cue save each take to your Photos. Cue can’t see your other photos.',
-  'perm.allow': 'Allow',
+  'perm.continue': 'Continue',
+  'perm.back': 'Back',
   'perm.openSettings': 'Open Settings',
-  'perm.denied': 'Permission is off. You can turn it on in Settings.',
+  'perm.denied': 'Recording needs camera and microphone access. You can turn them on for Cue in Settings.',
 
   'error.save': 'Couldn’t save: {reason}',
   'error.share': 'Couldn’t share: {reason}',
@@ -197,7 +198,9 @@ export const en = {
 
   'voice.followNeedsBuild': 'Voice Follow needs the installed version of Cue (Expo Go can’t run speech recognition). Voice Pace works here.',
   'voice.followStopped': 'Voice Follow paused',
-  'voice.permissionOff': 'Microphone or speech recognition permission is off. Turn it on in Settings, then try again.',
+  'voice.permissionOff': 'Voice Follow needs microphone and speech recognition access. You can turn them on for Cue in Settings.',
+  'voice.paceNeedsMic': 'Voice Pace needs microphone access. You can turn it on for Cue in Settings. Steady scroll keeps working.',
+  'voice.paceOff': 'Microphone is off',
   'voice.languageUnavailable': 'Voice Follow is unavailable for this language on your phone. Voice Pace is selected; press Play to continue.',
   'voice.onDeviceUnavailable': 'On-device speech recognition is unavailable. Voice Pace is selected; press Play to continue.',
   'voice.stopped': 'Speech recognition stopped. Voice Pace is selected; press Play to continue.',

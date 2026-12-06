@@ -8,7 +8,7 @@ import { useKeepAwake } from 'expo-keep-awake';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as ScreenOrientation from 'expo-screen-orientation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Follower } from '../../src/core/follow';
@@ -53,6 +53,15 @@ export default function PromptScreen() {
 
   const voiceOn = mode === 'voice' && running;
   const { gate, status, speaking } = useVoiceGate(voiceOn);
+  // Voice Pace without the microphone: say so once, with a way to Settings. Steady scroll carries on,
+  // and the app never asks again by itself (the next request happens only when the user turns it on).
+  useEffect(() => {
+    if (status !== 'denied') return;
+    Alert.alert(t('voice.paceOff'), t('voice.paceNeedsMic'), [
+      { text: t('common.ok'), style: 'cancel' },
+      { text: t('perm.openSettings'), onPress: () => void Linking.openSettings() },
+    ]);
+  }, [status]);
 
   // Landscape allowed while prompting (the rest of the app is portrait).
   useEffect(() => {
@@ -145,7 +154,13 @@ export default function PromptScreen() {
       setRunning(false);
       setMode('voice');
       setChrome(true);
-      Alert.alert(t('voice.followStopped'), msg);
+      // A permission denial gets a way to Settings; it is shown once per start, never re-requested in a loop.
+      if (msg === t('voice.permissionOff')) {
+        Alert.alert(t('voice.followStopped'), msg, [
+          { text: t('common.ok'), style: 'cancel' },
+          { text: t('perm.openSettings'), onPress: () => void Linking.openSettings() },
+        ]);
+      } else Alert.alert(t('voice.followStopped'), msg);
     };
     engine
       .start(

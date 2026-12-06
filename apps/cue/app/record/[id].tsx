@@ -88,17 +88,25 @@ export default function RecordScreen() {
           <Txt v="headline">{t('perm.mic.title')}</Txt>
           <Txt v="subhead" tone="ink2">{t('perm.mic.body')}</Txt>
         </View>
-        {denied ? <Txt v="subhead" tone="danger">{t('perm.denied')}</Txt> : null}
-        <Btn
-          label={denied ? t('perm.openSettings') : t('perm.allow')}
-          onPress={async () => {
-            if (denied) return void Linking.openSettings();
-            if (!camPerm?.granted) await askCam();
-            if (!micPerm?.granted) await askMic();
-          }}
-          style={{ alignSelf: 'stretch', marginTop: SPACE.md }}
-        />
-        <Btn label={t('common.cancel')} kind="plain" onPress={() => router.back()} style={{ alignSelf: 'stretch' }} />
+        {denied ? <Txt v="subhead" tone="ink2">{t('perm.denied')}</Txt> : null}
+        {/* Guideline 5.1.1(iv): before the system prompts the only action is Continue, which always goes
+            straight to the camera and microphone requests. Only after a denial does the screen offer
+            Settings and a way back. */}
+        {denied ? (
+          <>
+            <Btn label={t('perm.openSettings')} onPress={() => void Linking.openSettings()} style={{ alignSelf: 'stretch', marginTop: SPACE.md }} />
+            <Btn label={t('perm.back')} kind="plain" onPress={() => router.back()} style={{ alignSelf: 'stretch' }} />
+          </>
+        ) : (
+          <Btn
+            label={t('perm.continue')}
+            onPress={async () => {
+              if (!camPerm?.granted) await askCam();
+              if (!micPerm?.granted) await askMic();
+            }}
+            style={{ alignSelf: 'stretch', marginTop: SPACE.md }}
+          />
+        )}
       </ScrollView>
     );
   }
