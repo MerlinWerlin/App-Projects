@@ -193,7 +193,7 @@
 "intro.skip": "スキップ",
 "mic.title": "Backspinにはマイクが必要だよ",
 "mic.body": "Backspinが音を聞くのは録音ボタンを押している間だけ。録音はこのスマホに保存され、アップロードされることはないよ。",
-"mic.allow": "マイクを許可",
+"mic.allow": "続ける",
 "mic.denied": "マイクへのアクセスがオフだよ。プレイするには設定でオンにしてね。",
 "mic.openSettings": "設定を開く",
 "share.error": "シェアを開けなかったよ：{detail}",

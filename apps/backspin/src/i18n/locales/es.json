@@ -193,7 +193,7 @@
 "intro.skip": "Omitir",
 "mic.title": "Backspin necesita el micrófono",
 "mic.body": "Backspin solo escucha mientras mantienes presionado el botón de grabar. Las grabaciones se quedan en este teléfono y nunca se suben.",
-"mic.allow": "Permitir micrófono",
+"mic.allow": "Continuar",
 "mic.denied": "El acceso al micrófono está desactivado. Actívalo en Ajustes para jugar.",
 "mic.openSettings": "Abrir Ajustes",
 "share.error": "No se pudo abrir la opción para compartir: {detail}",

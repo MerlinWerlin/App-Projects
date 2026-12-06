@@ -193,7 +193,7 @@
 "intro.skip": "Salta",
 "mic.title": "Backspin ha bisogno del microfono",
 "mic.body": "Backspin ascolta solo mentre tieni premuto il pulsante di registrazione. Le registrazioni restano su questo telefono e non vengono mai caricate online.",
-"mic.allow": "Consenti microfono",
+"mic.allow": "Continua",
 "mic.denied": "L'accesso al microfono è disattivato. Attivalo nelle Impostazioni per giocare.",
 "mic.openSettings": "Apri Impostazioni",
 "share.error": "Impossibile aprire la condivisione: {detail}",

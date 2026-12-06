@@ -209,7 +209,7 @@ export const en = {
 
   'mic.title': 'Backspin needs the microphone',
   'mic.body': "Backspin only listens while you're recording. Recordings stay on this phone and are never uploaded.",
-  'mic.allow': 'Allow microphone',
+  'mic.allow': 'Continue',
   'mic.denied': 'Microphone access is off. Turn it on in Settings to play.',
   'mic.openSettings': 'Open Settings',
 

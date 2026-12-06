@@ -1,5 +1,5 @@
 {
   "mode": "build",
-  "note": "Backspin 1.0.2 App Store build: three challenge lines reworded for the 4+ rating and to avoid a brand name (bloody oath -> my oath, bloody ripper -> you little ripper, Milo -> pillow). Otherwise identical to the streak-fit build. Version stays 1.0.2, new build number",
+  "note": "Backspin 1.0.2 resubmission build (App Review 3 Dec: 2.3.7 and 5.1.1(iv)): microphone explainer has one Continue button straight to the iOS prompt, no Skip; Open Settings after a refusal, including in Party. Packs show no Free badge with Plus. Version stays 1.0.2, new build number",
   "ascAppId": "6826553963"
 }

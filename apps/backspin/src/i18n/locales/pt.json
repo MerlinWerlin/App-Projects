@@ -193,7 +193,7 @@
 "intro.skip": "Pular",
 "mic.title": "O Backspin precisa do microfone",
 "mic.body": "O Backspin só escuta enquanto você segura o botão de gravar. As gravações ficam neste celular e nunca são enviadas.",
-"mic.allow": "Permitir microfone",
+"mic.allow": "Continuar",
 "mic.denied": "O acesso ao microfone está desativado. Ative-o nos Ajustes para jogar.",
 "mic.openSettings": "Abrir Ajustes",
 "share.error": "Não foi possível abrir o compartilhamento: {detail}",
