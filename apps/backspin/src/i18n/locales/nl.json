@@ -193,7 +193,7 @@
 "intro.skip": "Overslaan",
 "mic.title": "Backspin heeft de microfoon nodig",
 "mic.body": "Backspin luistert alleen als je de opnameknop ingedrukt houdt. Opnames blijven op deze telefoon en worden nooit geüpload.",
-"mic.allow": "Microfoon toestaan",
+"mic.allow": "Doorgaan",
 "mic.denied": "Microfoontoegang staat uit. Zet die aan in Instellingen om te spelen.",
 "mic.openSettings": "Instellingen openen",
 "share.error": "Kon het deelmenu niet openen: {detail}",

@@ -193,7 +193,7 @@
 "intro.skip": "Überspringen",
 "mic.title": "Backspin braucht Zugriff aufs Mikrofon",
 "mic.body": "Backspin hört nur zu, während du die Aufnahmetaste gedrückt hältst. Aufnahmen bleiben auf diesem Handy und werden nie hochgeladen.",
-"mic.allow": "Mikrofon erlauben",
+"mic.allow": "Weiter",
 "mic.denied": "Der Mikrofonzugriff ist deaktiviert. Aktiviere ihn in den Einstellungen, um zu spielen.",
 "mic.openSettings": "Einstellungen öffnen",
 "share.error": "Teilen konnte nicht geöffnet werden: {detail}",

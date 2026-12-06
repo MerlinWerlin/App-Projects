@@ -193,7 +193,7 @@
 "intro.skip": "Atla",
 "mic.title": "Backspin mikrofona erişmek istiyor",
 "mic.body": "Backspin yalnızca kayıt düğmesini basılı tuttuğunda dinler. Kayıtlar bu telefonda kalır ve asla yüklenmez.",
-"mic.allow": "Mikrofona izin ver",
+"mic.allow": "Devam et",
 "mic.denied": "Mikrofon erişimi kapalı. Oynamak için Ayarlar'dan aç.",
 "mic.openSettings": "Ayarlar'ı aç",
 "share.error": "Paylaşım açılamadı: {detail}",

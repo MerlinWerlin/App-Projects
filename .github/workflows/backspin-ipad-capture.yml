@@ -149,9 +149,9 @@ jobs:
           OUT="$RUNNER_TEMP/shots"; mkdir -p "$OUT"
           BID=com.jared797.backspin
           APP="$RUNNER_TEMP/dd/Build/Products/Release-iphonesimulator/Backspin.app"
-          seed() {  # $1 = streak days
+          seed() {  # $1 = streak days, $2 = 1 to own Backspin Plus (no free-goes or price UI on screen)
             DATA=$(xcrun simctl get_app_container "$DEV" $BID data)
-            python3 - "$DATA" "$1" <<'PY'
+            python3 - "$DATA" "$1" "${2:-0}" <<'PY'
           import json,os,sys,datetime
           data,days=sys.argv[1],int(sys.argv[2])
           today=datetime.date.today().isoformat()
@@ -161,6 +161,7 @@ jobs:
           takes=[dict(id='a1',at=now-3600e3,line='banana',pack='warmup',score=78,original='x',copy='x'),
                  dict(id='a2',at=now-86400e3,line='peanut butter sandwich',pack='warmup',score=61,original='x',copy='x')]
           m={'backspin.prefs.v1':json.dumps(prefs),'backspin.stats.v1':json.dumps(stats),'backspin.takes.v1':json.dumps(takes),'backspin.langHint.v1':'"done"'}
+          if sys.argv[3]=='1': m['backspin.plus.v1']='1'
           for d in [f'{data}/Library/Application Support/com.jared797.backspin/RCTAsyncLocalStorage_V1',f'{data}/Documents/RCTAsyncLocalStorage_V1',f'{data}/Library/Application Support/RCTAsyncLocalStorage_V1']:
             os.makedirs(d,exist_ok=True); json.dump(m,open(d+'/manifest.json','w'))
           PY
@@ -180,7 +181,12 @@ jobs:
               xcrun simctl install "$DEV" "$APP"
               xcrun simctl status_bar "$DEV" override --time '9:41' --dataNetwork wifi --wifiMode active --wifiBars 3 --batteryState charged --batteryLevel 100
               xcrun simctl ui "$DEV" appearance light
-              seed 4
+              # Unowned first: the microphone screen (fresh simulator, so iOS has not asked yet) and the private IAP
+              # review screenshot. Then Plus owned for every store screenshot (App Review 2.3.7: no prices in them).
+              seed 4 0
+              route "$L-mic-primer" "intro?step=mic"
+              route "$L-iap-review" "plus"
+              seed 4 1
               route "$L-01-score" "round?mode=pack&line=twbd3749&preview=reveal"
               route "$L-02-say" "round?mode=pack&line=twbd3749"
               route "$L-03-listen" "round?mode=pack&line=twbd3749&preview=listen"
@@ -188,7 +194,7 @@ jobs:
               route "$L-05-party" "party"
               route "$L-06-home" ""
               route "$L-07-packs" "packs"
-              route "$L-08-plus" "plus"
+              route "$L-08-takes" "takes"
               xcrun simctl shutdown "$DEV" 2>/dev/null || true
             done
           else

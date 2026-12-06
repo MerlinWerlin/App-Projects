@@ -7,6 +7,9 @@ only scaled; nothing in it is redrawn.
     python apps/backspin/store/src/compose.py <captures folder>
 
 Writes apps/backspin/store/jpg/ios/NN-name.jpg (1320x2868) and apps/backspin/store/ipad/NN-name.png (2064x2752).
+App Review 2.3.7: no screenshot or caption mentions a price, free goes, a trial or a discount. The captures are
+taken with Backspin Plus owned so the app shows no free-goes counts either. The paywall appears only in the
+private in-app purchase review screenshot, store/iap/plus-review.jpg (the raw capture).
 """
 import os
 import sys
@@ -27,7 +30,7 @@ SHOTS = [
     ('05-party', 'Pass the phone.', 'Play together.', 'Party mode for 2 to 8 players'),
     ('06-home', 'A new challenge', 'every day.', 'Keep your streak going'),
     ('07-packs', '7 packs of', 'silly lines.', 'Tongue twisters, animals, family and more'),
-    ('08-plus', '10 free goes.', 'Then yours for life.', 'One payment. No subscription, no ads.'),
+    ('08-takes', 'Keep the best takes.', 'Share the funny ones.', 'Save a round, then share all four parts'),
 ]
 
 SIZES = {
@@ -89,6 +92,10 @@ def compose(src, device, name, l1, l2, sub):
 
 
 def main(cap):
+    iap = os.path.join(cap, 'iphone-iap-review.png')
+    if os.path.exists(iap):
+        os.makedirs(os.path.join(STORE, 'iap'), exist_ok=True)
+        Image.open(iap).convert('RGB').save(os.path.join(STORE, 'iap', 'plus-review.jpg'), quality=92)
     for device in SIZES:
         for name, l1, l2, sub in SHOTS:
             src = os.path.join(cap, f'{device}-{name}.png')

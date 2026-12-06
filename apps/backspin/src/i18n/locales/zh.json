@@ -193,7 +193,7 @@
 "intro.skip": "跳过",
 "mic.title": "Backspin 需要使用麦克风",
 "mic.body": "只有按住录音按钮时，Backspin 才会收音。录音保存在这部手机上，绝不会上传。",
-"mic.allow": "允许使用麦克风",
+"mic.allow": "继续",
 "mic.denied": "麦克风权限已关闭。前往“设置”开启后即可游玩。",
 "mic.openSettings": "打开设置",
 "share.error": "无法打开分享：{detail}",

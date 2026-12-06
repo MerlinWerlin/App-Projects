@@ -8,7 +8,7 @@ import { cleanTake, isSilent, reverse, waveformPeaks } from '../src/core/dsp.ts'
 import { dareFor, finishTurn, partyLine, partyOver, standings, type Party } from '../src/core/game.ts';
 import { PACKS, QUIPS } from '../src/content/index.ts';
 import { canReverseHere, play, stop } from '../src/native/audio.ts';
-import { haptic } from '../src/native/device.ts';
+import { haptic, openSettings } from '../src/native/device.ts';
 import { clearScratch, readPcm, writeScratch } from '../src/native/files.ts';
 import { useApp } from '../src/state/app.tsx';
 import { partyStore } from '../src/state/party.ts';
@@ -205,6 +205,7 @@ function GuessTurn({ party, line, onDone }: { party: Party; line: string; onDone
             onPress={() => (rec.phase === 'recording' ? rec.finish() : recordSecret())}
           />
           {rec.phase === 'recording' ? <T kind="small" color={theme.recText} center style={{ marginTop: SP(2) }}>{t('round.recording', { s: rec.seconds })}</T> : null}
+          {msg === t('mic.denied') ? <Button kind="ghost" small title={t('mic.openSettings')} style={{ marginTop: SP(2), alignSelf: 'center' }} onPress={openSettings} /> : null}
         </>
       )}
       {stage === 'listen' && (

@@ -193,7 +193,7 @@
 "intro.skip": "Lewati",
 "mic.title": "Backspin perlu akses mikrofon",
 "mic.body": "Backspin hanya mendengarkan saat kamu menahan tombol rekam. Rekaman tersimpan di ponsel ini dan tidak pernah diunggah.",
-"mic.allow": "Izinkan mikrofon",
+"mic.allow": "Lanjutkan",
 "mic.denied": "Akses mikrofon nonaktif. Aktifkan di Pengaturan untuk bermain.",
 "mic.openSettings": "Buka Pengaturan",
 "share.error": "Tidak bisa membuka menu berbagi: {detail}",

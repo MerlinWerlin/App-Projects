@@ -193,7 +193,7 @@
 "intro.skip": "Passer",
 "mic.title": "Backspin a besoin du micro",
 "mic.body": "Backspin écoute uniquement quand tu maintiens le bouton d’enregistrement. Tes enregistrements restent sur ce téléphone et ne sont jamais envoyés.",
-"mic.allow": "Autoriser le micro",
+"mic.allow": "Continuer",
 "mic.denied": "L’accès au micro est désactivé. Active-le dans Réglages pour jouer.",
 "mic.openSettings": "Ouvrir Réglages",
 "share.error": "Impossible d’ouvrir le partage : {detail}",

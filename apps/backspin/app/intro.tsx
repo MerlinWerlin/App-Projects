@@ -1,7 +1,9 @@
 // First-launch how-to: three cards, then a plain-words microphone screen before iOS asks.
-import { useRouter } from 'expo-router';
+// App Review 5.1.1(iv): the microphone screen has one button, Continue, which always goes straight to the iOS
+// prompt. No skip or close before the request. Only after a refusal does it offer Open Settings and a way on.
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Platform, Settings, View } from 'react-native';
 import { micPermission, requestMic } from '../src/native/audio.ts';
 import { openSettings } from '../src/native/device.ts';
 import { useApp } from '../src/state/app.tsx';
@@ -11,7 +13,10 @@ import { SP } from '../src/ui/theme.ts';
 export default function Intro() {
   const { t, theme, setPref } = useApp();
   const router = useRouter();
-  const [i, setI] = useState(0);
+  // Simulator captures only (launch argument, app/_layout.tsx): ?step=mic opens on the microphone screen.
+  const { step } = useLocalSearchParams<{ step?: string }>();
+  const capture = Platform.OS === 'ios' && typeof Settings.get('backspinCaptureRoute') === 'string';
+  const [i, setI] = useState(capture && step === 'mic' ? 3 : 0);
   const [denied, setDenied] = useState(false);
   const cards = [
     { k: 'intro.1', spin: 1 as const },
@@ -23,11 +28,16 @@ export default function Intro() {
     router.back();
   };
   const askMic = async () => {
-    const now = await micPermission();
-    if (now === 'granted') return done();
     const r = await requestMic();
     if (r === 'granted') done();
     else setDenied(true);
+  };
+  // Leaving the cards: skip the microphone screen if iOS already has an answer (replaying the how-to later).
+  const toMic = async () => {
+    const now = await micPermission();
+    if (now === 'granted') return done();
+    if (now === 'denied') setDenied(true);
+    setI(cards.length);
   };
 
   if (i >= cards.length) {
@@ -45,7 +55,8 @@ export default function Intro() {
             {denied ? t('mic.denied') : t('mic.body')}
           </T>
           <Button title={denied ? t('mic.openSettings') : t('mic.allow')} style={{ marginTop: SP(8) }} onPress={denied ? openSettings : askMic} />
-          <Button kind="ghost" small title={t('intro.skip')} style={{ marginTop: SP(3) }} onPress={done} />
+          {/* After a refusal only: carry on into the app (iOS has already asked; nothing re-prompts). */}
+          {denied ? <Button kind="ghost" small title={t('mic.allow')} style={{ marginTop: SP(3) }} onPress={done} /> : null}
         </View>
       </Screen>
     );
@@ -78,8 +89,8 @@ export default function Intro() {
           ))}
         </View>
       </View>
-      <Button title={i === 2 ? t('intro.start') : t('intro.next')} onPress={() => setI(i + 1)} />
-      <Button kind="ghost" small title={t('intro.skip')} style={{ marginTop: SP(3) }} onPress={() => setI(cards.length)} />
+      <Button title={i === 2 ? t('intro.start') : t('intro.next')} onPress={() => (i === 2 ? toMic() : setI(i + 1))} />
+      <Button kind="ghost" small title={t('intro.skip')} style={{ marginTop: SP(3) }} onPress={toMic} />
     </Screen>
   );
 }
