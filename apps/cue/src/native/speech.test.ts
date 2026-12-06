@@ -126,6 +126,6 @@ it('rejects unavailable languages before starting recognition', async () => {
 
 it('does not start when microphone permission is denied', async () => {
   mockModule.requestPermissionsAsync.mockResolvedValue({ granted: false });
-  await expect(loadSpeech()!.start('system', jest.fn(), jest.fn())).rejects.toThrow('permission is off');
+  await expect(loadSpeech()!.start('system', jest.fn(), jest.fn())).rejects.toThrow('needs microphone and speech recognition access');
   expect(mockModule.start).not.toHaveBeenCalled();
 });

@@ -130,3 +130,10 @@ Cue App Information was read directly:4+ global age rating with regional equival
 
 - Apple rejected build 16 under 2.5.4: Info.plist declared `UIBackgroundModes` `audio`, but no feature needs background audio. The `expo-audio` config plugin turns background playback on by default.
 - `app.json` now passes `enableBackgroundPlayback: false` and `enableBackgroundRecording: false` to `expo-audio`, which the Play overlay already did. `expo config --type introspect` shows `UIBackgroundModes: ["audio"]` before the change and no `UIBackgroundModes` after it. expo-camera and expo-speech-recognition add none, and the source never asks for background audio: `setAudioModeAsync` sets only `playsInSilentMode` and `allowsRecording`.
+
+## Guideline 5.1.1(iv): permission primer (6 Dec 2026)
+
+- Apple rejected build 24 on 3 Dec: the custom message before the camera and microphone prompts had an "Allow" button and a "Cancel" button, so users could close it and put off the request.
+- The Record screen's message now has a single Continue button that always goes straight to the system camera and then microphone prompts. There is no Cancel, Skip or close before the requests. Only after a denial does the screen show a calm note, Open Settings and Back.
+- Voice Pace and Voice Follow show no message of their own before the system prompt. If access is denied they explain once, with Open Settings, and never request again in a loop (the next request happens only when the user turns the mode on again).
+

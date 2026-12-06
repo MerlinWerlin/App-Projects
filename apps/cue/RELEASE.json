@@ -1,5 +1,5 @@
 {
   "mode": "build",
-  "note": "Cue 1.0.3 App Review pass: specific Photos purpose string in place of the Expo default (Guideline 5.1.1); Signal redesign unchanged; background audio stays off (2.5.4)",
+  "note": "Cue 1.0.3 for Guideline 5.1.1(iv): the camera and microphone message before the system prompts has one Continue button (no Allow, no Cancel); after a denial, a calm note links to Settings",
   "ascAppId": "6826554677"
 }
