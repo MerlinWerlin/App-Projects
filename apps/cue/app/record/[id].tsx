@@ -88,7 +88,7 @@ export default function RecordScreen() {
           <Txt v="headline">{t('perm.mic.title')}</Txt>
           <Txt v="subhead" tone="ink2">{t('perm.mic.body')}</Txt>
         </View>
-        {denied ? <Txt v="subhead" tone="danger">{t('perm.denied')}</Txt> : null}
+        {denied ? <Txt v="subhead" tone="ink2">{t('perm.denied')}</Txt> : null}
         {/* Guideline 5.1.1(iv): before the system prompts the only action is Continue, which always goes
             straight to the camera and microphone requests. Only after a denial does the screen offer
             Settings and a way back. */}
