@@ -102,3 +102,11 @@ Method: about 30 web searches and page fetches on 10 Nov 2026. No Reddit or Goog
 - Google Play website field: Linework and Backspin changed from their support pages to the main site pages (contact details publish straight away, without review). Cue already pointed to /cue/.
 - App Store marketing URL: Linework, Couch and Cue already point to their site pages. Backspin changed from support.html to /backspin/ in #370; it applies with the next Backspin version. Glaze has none (paused).
 - Not touched: Backspin's 2 unsent Play description changes from 16 Nov (Linework also shows unsent changes). Those are for Apps master or Jared to send.
+
+## AlternativeTo submitted (13 Dec 2026)
+- Account: MerlinWerlin, made with "Sign in with GitHub" (Jared signed in to GitHub); email confirmed from the AlternativeTo email in Jared's Gmail (link checked to be alternativeto.net first).
+- Submitted all 4: Linework: Trace & Sketch, Couch: TV Remote, Cue: Teleprompter, Backspin: Reverse Your Voice. Company "Astro Labs AU" (Australia, site https://merlinwerlin.github.io/App-Projects/). Website = our site page; store links filled; icon from docs/<app>/img/icon.png; 3 screenshots each (uploaded from disk; their URL fetch failed).
+- Alternatives linked: Linework: SketchAR, Da Vinci Eye, AR Drawing, Art Overlay. Couch: Universal TV Remote Control, OpenTV-Remote, Mando TV, Smart TV - Remote Control. Cue: Teleprompter Premium, Teleprompter Automatic, Teleprompter with Auto Scroll, Teleprompter Record Video, BIGVU. Backspin: Reverse Singing.
+- Free review queue: AlternativeTo says it holds several thousand apps and most "will not be looked at for a very long time". It offers paid priority review (US$25, or US$35 with their edits) per app. Declined each time: paying is Jared's call.
+- Pricing model / US price left blank (the form wants whole US dollars; not guessed).
+- Glaze not submitted (paused).

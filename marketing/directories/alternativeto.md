@@ -1,6 +1,6 @@
 # AlternativeTo listings (drafted 12 Dec 2026)
 
-Status: drafted, not submitted. AlternativeTo needs an account; Jared creates and signs in to it (his choice of account, his password). Then Claude submits these.
+Status: SUBMITTED 13 Dec 2026 (all 4, free queue; see RESEARCH.md). Was: drafted, not submitted. AlternativeTo needs an account; Jared creates and signs in to it (his choice of account, his password). Then Claude submits these.
 Glaze is left out while it is paused.
 Facts come from docs/<app>/facts.txt (checked against the store listings). Keep claims fair: no names of rival apps in our text, only AlternativeTo's "alternative to" tags.
 
