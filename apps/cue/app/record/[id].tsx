@@ -18,6 +18,7 @@ import { t } from '../../src/i18n';
 import { reason } from '../../src/native/errors';
 import { success, thud } from '../../src/native/haptics';
 import { useApp } from '../../src/state/AppState';
+import { askForRatingAfterGoodMoment } from '../../src/state/rating';
 import { FONT, PROMPTER, RADIUS, SPACE, STAGE, TYPE } from '../../src/theme/theme';
 import { Btn, Bar, IconBtn, Txt } from '../../src/ui/kit';
 import { Prompter, type PrompterHandle } from '../../src/ui/Prompter';
@@ -41,6 +42,14 @@ export default function RecordScreen() {
   const [recording, setRecording] = useState(false);
   const [section, setSection] = useState<number | null>(null);
   const [takes, setTakes] = useState(0);
+  const takesRef = useRef(0);
+  useEffect(() => {
+    takesRef.current = takes;
+  }, [takes]);
+  // Leaving Record after saving a take is a good moment for the (policy-limited) rating sheet.
+  useEffect(() => () => {
+    if (takesRef.current > 0) askForRatingAfterGoodMoment(undefined, 800);
+  }, []);
   const [secs, setSecs] = useState(0);
   const [count, setCount] = useState<number | null>(null);
   const facing = prefs.recordCamera;
