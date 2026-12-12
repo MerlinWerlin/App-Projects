@@ -32,13 +32,13 @@
     "ar"
    ],
    "screenshots": [
-    "apps/linework/store/jpg/a/01-trace.jpg",
-    "apps/linework/store/jpg/a/02-made-for.jpg",
-    "apps/linework/store/jpg/a/03-workshop.jpg",
-    "apps/linework/store/jpg/a/04-photo-sketch.jpg",
-    "apps/linework/store/jpg/a/05-templates.jpg",
-    "apps/linework/store/jpg/a/06-letters.jpg",
-    "apps/linework/store/jpg/a/07-lock.jpg",
+    "apps/linework/store/jpg/a/01-home.jpg",
+    "apps/linework/store/jpg/a/02-templates.jpg",
+    "apps/linework/store/jpg/a/03-letters.jpg",
+    "apps/linework/store/jpg/a/04-workshop.jpg",
+    "apps/linework/store/jpg/a/05-photo-sketch.jpg",
+    "apps/linework/store/jpg/a/06-lightbox.jpg",
+    "apps/linework/store/jpg/a/07-dark.jpg",
     "apps/linework/store/jpg/a/08-plus.jpg"
    ],
    "free": [
@@ -462,11 +462,13 @@
    "platformNote": "Not yet on iPhone or the App Store.",
    "screenshots": [
     "apps/backspin/store/jpg/ios/01-score.jpg",
-    "apps/backspin/store/jpg/ios/02-say-it.jpg",
-    "apps/backspin/store/jpg/ios/03-backwards.jpg",
-    "apps/backspin/store/jpg/ios/04-copy-it.jpg",
+    "apps/backspin/store/jpg/ios/02-say.jpg",
+    "apps/backspin/store/jpg/ios/03-listen.jpg",
+    "apps/backspin/store/jpg/ios/04-copy.jpg",
     "apps/backspin/store/jpg/ios/05-party.jpg",
-    "apps/backspin/store/jpg/ios/06-daily.jpg"
+    "apps/backspin/store/jpg/ios/06-home.jpg",
+    "apps/backspin/store/jpg/ios/07-packs.jpg",
+    "apps/backspin/store/jpg/ios/08-takes.jpg"
    ],
    "free": [
     "10 scored rounds with every pack, effect and party size switched on",
@@ -662,12 +664,12 @@
    "platformNote": "iPhone only (iOS 16.4 or later). Not on Android or Google Play.",
    "os": "iOS",
    "screenshots": [
-    "apps/couch/store/jpg/ios/01-every-tv.jpg",
-    "apps/couch/store/jpg/ios/03-find-tv.jpg",
-    "apps/couch/store/jpg/ios/04-search.jpg",
-    "apps/couch/store/jpg/ios/05-apps.jpg",
-    "apps/couch/store/jpg/ios/06-multi-tv.jpg",
-    "apps/couch/store/jpg/ios/02-trial.jpg"
+    "apps/couch/store/jpg/ios/01-remote.jpg",
+    "apps/couch/store/jpg/ios/02-remote-keys.jpg",
+    "apps/couch/store/jpg/ios/03-apps.jpg",
+    "apps/couch/store/jpg/ios/04-cast.jpg",
+    "apps/couch/store/jpg/ios/05-tvs.jpg",
+    "apps/couch/store/jpg/ios/06-themes.jpg"
    ],
    "free": [
     "Download and set-up",
