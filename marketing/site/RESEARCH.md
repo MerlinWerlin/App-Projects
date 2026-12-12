@@ -91,3 +91,11 @@ Method: about 30 web searches and page fetches on 10 Nov 2026. No Reddit or Goog
 ## Search Console
 - Property `https://merlinwerlin.github.io/App-Projects/` (signed in as Jared). 2026-11-12: submitted `sitemap.xml` for the first time. It showed "Couldn't fetch" straight after submitting; check it again on the next Sunday run, and if it still fails, use URL Inspection on the home page.
 - 2026-12-12: the sitemap still showed "Couldn't fetch" (0 pages) and was resubmitted. The file itself is fine: 200, application/xml, valid XML, allowed by robots.txt. URL Inspection showed the home page as "URL is unknown to Google", so Google had never crawled the site. Requested indexing for the home page plus the Linework, Couch, Cue and Backspin pages (not Glaze, which is paused). Next: on the next run, recheck the sitemap status and inspect the home page; once it is indexed, request the compare/ and faq/ pages (about 10 requests a day).
+
+## Bing Webmaster Tools
+- 2026-12-12: signed in with Jared's Google account and imported the property from Search Console (view-only Search Console access). The sitemap read straight away: Success, 22 URLs discovered.
+
+## Store website links (12 Dec 2026)
+- Google Play website field: Linework and Backspin changed from their support pages to the main site pages (contact details publish straight away, without review). Cue already pointed to /cue/.
+- App Store marketing URL: Linework, Couch and Cue already point to their site pages. Backspin changed from support.html to /backspin/ in #370; it applies with the next Backspin version. Glaze has none (paused).
+- Not touched: Backspin's 2 unsent Play description changes from 16 Nov (Linework also shows unsent changes). Those are for Apps master or Jared to send.
