@@ -4,9 +4,10 @@ import { Stack, useRouter } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { Platform, Settings, View } from 'react-native';
+import { AppState, Platform, Settings, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppProvider, useApp } from '../src/state/app.tsx';
+import { rating } from '../src/state/rating.ts';
 import { fam } from '../src/ui/theme.ts';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -29,6 +30,15 @@ export default function RootLayout() {
 function Shell() {
   const { ready, theme, prefs, t } = useApp();
   const router = useRouter();
+  // Counts app opens for the rating ask: this launch, and a return after a long time in the background.
+  useEffect(() => {
+    void rating.start();
+    const sub = AppState.addEventListener('change', (s) => {
+      if (s === 'background') rating.onBackground();
+      else if (s === 'active') void rating.onForeground();
+    });
+    return () => sub.remove();
+  }, []);
   useEffect(() => {
     if (!ready) return;
     SplashScreen.hideAsync().catch(() => {});
