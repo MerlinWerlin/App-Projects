@@ -17,7 +17,10 @@ CATS = [
   ["flip-bin-record-stand","zigzag-record-tower","v-cradle-record-rack","record-console","x-leg-record-table","tilted-record-cubby","stacking-lp-crates","cantilever-record-tower","hifi-record-bench","lp-speaker-stands"]),
  ("garden-plans", "Garden and outdoor woodworking plans", "Benches, planters, stores and more for outside",
   "Woodworking plans for the garden: benches, planters, a log store, deck box, bird table, gate, bin store and shed.",
-  ["four-board-bench","garden-bar","planter-bench","plant-ladder","log-store","arbour-bench","cushion-deck-box","spiral-plant-stand","tree-bench","z-brace-garden-gate","bird-feeding-table","three-bin-store","lean-to-tool-shed"]),
+  ["four-board-bench","garden-bar","planter-bench","plant-ladder","log-store","arbour-bench","cushion-deck-box","spiral-plant-stand","tree-bench","z-brace-garden-gate","bird-feeding-table","three-bin-store","lean-to-tool-shed","cubby-house-sandpit"]),
+ ("clothesline-plans", "DIY clothesline and airer plans", "Timber washing lines and a wall airer you can build",
+  "Woodworking plans for drying washing: a fold-down wall airer, a Y-post clothesline, a timber hoist clothesline and a pergola clothesline.",
+  ["fold-down-wall-airer","y-post-clothesline","timber-hoist-clothesline","pergola-clothesline"]),
  ("bed-plans", "DIY bed and bedroom plans", "Beds, a daybed and an end-of-bed bench",
   "Woodworking plans for the bedroom: a floating king bed, a king bed with slat headboard, a daybed and an end-of-bed bench.",
   ["floating-king-bed","king-bed-slat-headboard","slat-back-daybed","end-of-bed-shoe-bench"]),
@@ -31,6 +34,7 @@ assert sorted(s for c in CATS for s in c[4]) == sorted(by), set(by) ^ {s for c i
 for p in plans:
     p["title"] = NAMES.get(p["slug"], p["name"])
     p["inside"] = [b for b in p["inside"] if not BAN.search(b)]
+    p["intro"] = p["intro"].replace("cubby house for the kids with", "cubby house with")
     p["intro"] = " ".join(x for x in re.split(r"(?<=[.!?]) ", p["intro"]) if not re.search(r"\b(kids|safe\w*|certif\w*)\b", x, re.I))
     p["intro"] = re.sub(r"\bsturdy,? ", "", p["intro"]).replace("  ", " ").replace("Build a outdoor", "Build an outdoor")
     m = re.search(r"\((\d+) pages?\)", p["insideTitle"], re.I)
@@ -63,7 +67,9 @@ def page(path, title, desc, body, ld=None, img=None):
 def cards(slugs, up):
     return '<div class=grid>' + "".join(f'<a class=card href="{up}plans/{s}/"><img src="{up}img/{s}.jpg" alt="{E(by[s]["title"])} (AI rendering)" loading=lazy><b>{E(by[s]["title"])}</b><span>{E(by[s]["skill"].split(".")[0])}</span></a>' for s in slugs) + '</div>'
 
-if OUT.exists(): shutil.rmtree(OUT)
+if OUT.exists():
+    for x in OUT.iterdir():
+        if x.name != ".git": shutil.rmtree(x) if x.is_dir() else x.unlink()
 (OUT / "img").mkdir(parents=True)
 urls = []
 for p in plans:

@@ -3,11 +3,17 @@ import json, re, pathlib
 W = pathlib.Path(r"C:/Users/jared/Desktop/Woodworking project plans/woodworking-plans")
 ids = dict(re.findall(r"^\| ([a-z0-9-]+) \| (\d{8,}) \|", (W/"etsy-upload/_joint-audit/ETSY-LISTING-IDS.md").read_text(encoding="utf8"), re.M))
 ids.update({"cantilever-record-tower":"4638173722","honeycomb-wall-shelves":"4638177445","hifi-record-bench":"4638178713",
-            "lp-speaker-stands":"4638178330","three-bin-store":"4638179684","dollhouse-bookshelf":"4638182759","lean-to-tool-shed":"4638182338"})
+            "lp-speaker-stands":"4638178330","three-bin-store":"4638179684","dollhouse-bookshelf":"4638182759","lean-to-tool-shed":"4638182338",
+            "cubby-house-sandpit":"4638426157","fold-down-wall-airer":"4638426685","y-post-clothesline":"4638424670",
+            "timber-hoist-clothesline":"4638425098","pergola-clothesline":"4638425524"})
 r2 = json.loads((W/"etsy-upload/_publish_round2.json").read_text(encoding="utf8"))
 def parse(txt):
     sec = {}; cur = None
     for line in txt.splitlines():
+        if line.startswith("## "):
+            h = line[3:].split()[0].upper(); cur = h if h in ("TITLE","DESCRIPTION") else None
+            if cur: sec[cur] = []
+            continue
         if re.fullmatch(r"[A-Z][A-Z ()]+", line.strip()) and line.strip() in ("TITLE","PRICE","DESCRIPTION") or line.startswith("TAGS"):
             cur = line.split()[0]; sec[cur] = []; continue
         if cur: sec[cur].append(line)
@@ -22,7 +28,11 @@ for slug, lid in ids.items():
     else:
         miss.append(slug); continue
     lines = desc.splitlines()
-    intro = lines[0].strip() if lines else ""
+    para = []
+    for l in lines:
+        if not l.strip(): break
+        para.append(l.strip())
+    intro = " ".join(para)
     grab = lambda key: next((l.split(":",1)[1].strip() for l in lines if l.startswith(key+":")), "")
     inside_hdr = next((l for l in lines if l.startswith("WHAT'S INSIDE") or l.startswith("WHAT’S INSIDE")), "")
     inside = []
