@@ -11,6 +11,7 @@ import { useTrips } from '../state/trips.tsx';
 import { space } from '../theme/tokens.ts';
 import { ErrorNotice } from './ErrorNotice.tsx';
 import { Body, Button, Card, Label } from './kit.tsx';
+import { ratingGoodMoment } from '../state/rating.ts';
 
 type State = { kind: 'idle' } | { kind: 'busy' } | { kind: 'error'; reason: ImportFailure };
 
@@ -36,6 +37,8 @@ export function TripImport() {
           ? `${t('tripfile.imported')}. ${r.photosLeftOut === 1 ? t('tripfile.photos.leftOutOne') : t('tripfile.photos.leftOutMany', { n: r.photosLeftOut })}`
           : t('tripfile.imported'),
       );
+      // Rating ask (src/state/rating.ts): a trip file imported is a good moment.
+      ratingGoodMoment();
       // T68: the trip screen says how many journal photos the file didn't carry.
       router.push(r.photosLeftOut ? { pathname: '/trip/[id]', params: { id: r.tripId, photosLeftOut: String(r.photosLeftOut) } } : `/trip/${r.tripId}`);
       return;

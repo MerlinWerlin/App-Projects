@@ -46,6 +46,7 @@ import { FadeInView, IconBadge, toneColours, type Tone } from '../src/ui/hero.ts
 import { Body, Button, Chip, Label, PressableScale, Warning } from '../src/ui/kit.tsx';
 import { LOOK_ICON, LOOK_TONE, lookKey } from '../src/ui/timetable.tsx';
 import { RequireUnlock } from '../src/ui/RequireUnlock.tsx';
+import { ratingGoodMoment } from '../src/state/rating.ts';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -220,6 +221,8 @@ function ItineraryScreen() {
     haptic.success();
     AccessibilityInfo.announceForAccessibility(items.length === 1 ? t('itin.added.one') : t('itin.added.many', { n: items.length }));
     const first = [...toAdd].map((p) => p.draft.startDate).sort()[0];
+    // Rating ask (src/state/rating.ts): an itinerary import finished is a good moment.
+    ratingGoodMoment();
     router.replace({ pathname: '/today/[tripId]', params: { tripId: trip.id, day: first } });
   };
 
