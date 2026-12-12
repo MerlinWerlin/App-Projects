@@ -34,6 +34,7 @@ import {
 import { gridPreset, type GridPresetId } from '../src/core/grid';
 import { DEFAULT_SETTINGS, loadSettings } from '../src/native/settings';
 import { recordTraceSession } from '../src/native/progress';
+import { ratingAfterTrace, ratingGoodMoment } from '../src/native/rating';
 import { select, success, tap } from '../src/native/haptics';
 import { duration, easeOut, fadeTo, opacityDetents, useReduceMotion } from '../src/theme/motion';
 import { light, radius, space, touch } from '../src/theme/tokens';
@@ -164,6 +165,9 @@ export default function TraceScreen() {
     },
     [router, uri, template],
   );
+
+  // Rating ask (src/native/rating.ts): only once the trace screen has closed, never mid-trace.
+  useEffect(() => () => ratingAfterTrace(), []);
 
   const goBack = useCallback(() => {
     tap();
@@ -649,6 +653,8 @@ function TraceCamera({
             }
           : undefined,
     });
+    // A saved drawing is the good moment for the rating ask; it waits until the trace screen closes.
+    ratingGoodMoment();
   }, [paperCheck.photo, template, uri, base, view.width, view.height, shown.x, shown.y, shown.scale, shown.rotation, shown.mirror]);
   const touchLocked = state.touchLocked;
   // While touch-locked the buttons fade (they ignore taps) but the camera and overlay stay at full strength.

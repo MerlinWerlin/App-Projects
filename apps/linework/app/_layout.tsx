@@ -11,6 +11,7 @@ import { useTheme } from '../src/theme/useTheme';
 import { radius, space, touch } from '../src/theme/tokens';
 import { loadSettings } from '../src/native/settings';
 import { setHapticsEnabled } from '../src/native/haptics';
+import { useRatingOpens } from '../src/native/rating';
 import { pruneOutlineCache } from '../src/native/outlineDeps';
 import { initI18n, useDeviceLanguageWatcher, useT } from '../src/i18n';
 import { startupDirectionCheck } from '../src/i18n/direction';
@@ -32,6 +33,7 @@ export default function RootLayout() {
   const { c, isDark, typo } = useTheme();
   const { t } = useT(); // re-renders navigation titles when the language changes
   useDeviceLanguageWatcher();
+  useRatingOpens(); // counts app opens for the rating ask (src/core/ratingPolicy.ts)
   const [i18nReady, setI18nReady] = useState(false);
   useEffect(() => {
     initI18n()
