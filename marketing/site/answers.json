@@ -894,7 +894,7 @@
    "h1": "one remote for every TV in the house",
    "titleTail": "universal TV remote for iPhone with no ads and no subscription",
    "oneLine": "Couch is a universal TV remote for iPhone. It controls smart TVs and streaming players over your home Wi-Fi: power, d-pad, touchpad, keyboard, volume, channels, app launcher and casting, for as many TVs as you own.",
-   "metaDesc": "Universal TV remote for iPhone that works over Wi-Fi with Roku, Samsung Tizen, LG webOS and Google TV / Android TV. Try it free for 7 days, then one A$3.99 purchase. No ads, no subscription, no account.",
+   "metaDesc": "Universal TV remote for iPhone that works over Wi-Fi with Roku, Samsung Tizen, LG webOS and Google TV. Try it free for 7 days, then one A$3.99 purchase. No ads, no subscription, no account.",
    "priceLine": "Free download with a 7-day free trial of the full remote and casting. Couch Plus is a one-time A$3.99 that unlocks them for good. No ads, no subscription.",
    "platformNote": "iPhone only (iOS 16.4 or later). Not on Android or Google Play.",
    "os": "iOS",
@@ -930,7 +930,7 @@
     "Your button presses and typing go straight from your phone to your TV over your home network, not through a server.",
     "Couch asks for Photos access only when you tap to pick something to cast."
    ],
-   "notClaimed": "Couch needs the phone and TV on the same Wi-Fi; it is not an infrared remote. Supported: Roku, Samsung Tizen, LG webOS and Google TV / Android TV, with Fire TV in beta. Some TVs ask you to press Allow or enter a code on the TV the first time, which can need the physical remote. Couch is an independent app, not affiliated with any TV maker. It is designed for iPhone and is not on Android.",
+   "notClaimed": "Couch needs the phone and TV on the same Wi-Fi; it is not an infrared remote. Supported: Roku, Samsung Tizen, LG webOS and Google TV. Some TVs ask you to press Allow or enter a code on the TV the first time, which can need the physical remote. Couch is an independent app, not affiliated with any TV maker. It is designed for iPhone and is not on Android.",
    "lead": [
     [
      "One purchase, not a weekly plan",
@@ -938,7 +938,7 @@
     ],
     [
      "Every TV in the house",
-     "Roku, Samsung Tizen, LG webOS and Google TV / Android TV (Fire TV in beta). Couch finds them on your Wi-Fi and switches between them in one tap."
+     "Roku, Samsung Tizen, LG webOS and Google TV. Couch finds them on your Wi-Fi and switches between them in one tap."
     ],
     [
      "Easy for everyone",
@@ -999,7 +999,7 @@
     ],
     "notFor": [
      "You use Android: Couch is iPhone only.",
-     "Your TV isn't on Wi-Fi, or isn't a Roku, Samsung Tizen, LG webOS or Google TV / Android TV set: Couch doesn't use infrared, and Fire TV support is still in beta.",
+     "Your TV isn't on Wi-Fi, or isn't a Roku, Samsung Tizen, LG webOS or Google TV set: Couch doesn't use infrared and can't control Fire TV.",
      "You only have one brand of TV and want it free: your TV maker's own app may be free for that brand.",
      "Your physical remote is lost and your TV asks you to press Allow on it the first time: some TVs need that once before any phone app can connect."
     ]
@@ -1039,7 +1039,7 @@
      "Does it need an account, and what data does it collect?",
      "Does it offer Family Sharing?"
     ],
-    "fit": "Couch is a universal TV remote for iPhone that works over Wi-Fi with Roku, Samsung Tizen, LG webOS and Google TV / Android TV (Fire TV in beta). Try the full remote and casting free for 7 days, then Couch Plus is A$3.99 once, with Family Sharing. No ads, no subscription, no account, no data collected."
+    "fit": "Couch is a universal TV remote for iPhone that works over Wi-Fi with Roku, Samsung Tizen, LG webOS and Google TV. Try the full remote and casting free for 7 days, then Couch Plus is A$3.99 once, with Family Sharing. No ads, no subscription, no account, no data collected."
    },
    "faqTitleTail": "universal TV remote for iPhone",
    "faqDesc": "Answers about Couch for iPhone: price and trial, which TVs it works with, casting, setup without the remote, privacy and Android availability.",
@@ -1050,7 +1050,7 @@
     ],
     [
      "Which TVs does Couch work with?",
-     "TVs and streaming players running Roku, Samsung Tizen, LG webOS and Google TV / Android TV, with Fire TV in beta. They need to be on the same Wi-Fi as your iPhone."
+     "TVs and streaming players running Roku, Samsung Tizen, LG webOS and Google TV. They need to be on the same Wi-Fi as your iPhone."
     ],
     [
      "How does the free trial work?",
