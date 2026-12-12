@@ -15,7 +15,7 @@ const EXPO_GO_OK = new Set([
   'expo-file-system', 'expo-haptics', 'expo-keep-awake', 'react-native-gesture-handler', 'react-native-reanimated',
   'react-native-worklets', 'react-native-svg', '@react-native-async-storage/async-storage', '@expo/vector-icons',
   'expo-font', 'expo-constants', 'expo-linking', 'expo-splash-screen', 'expo-status-bar', 'expo-media-library',
-  'react-native-safe-area-context', 'react-native-screens', 'expo-localization',
+  'react-native-safe-area-context', 'react-native-screens', 'expo-localization', 'expo-store-review',
   // pure JS
   'jpeg-js', 'upng-js', '@noble/hashes',
   // web renderer peer that SDK 57 installs alongside react (pure JS, unused on the phone)
