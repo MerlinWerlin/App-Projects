@@ -250,6 +250,89 @@
      "Privacy (Android)",
      "play-privacy.html"
     ]
+   ],
+   "guides": [
+    {
+     "path": "how-to-trace-a-photo/",
+     "blurb": "Step by step, with your phone and a pencil",
+     "title": "How to trace a photo onto paper with your phone | Linework",
+     "metaDesc": "Step-by-step: trace any photo onto real paper using your phone's camera view, a stand and a pencil. Free with Linework, no subscription, no ads.",
+     "h1": "How to trace a photo onto paper with your phone",
+     "intro": "You don't need a projector or a lightbox. An AR tracing app shows your photo over the live camera view, so you can look at the screen and draw along the lines on the paper underneath.",
+     "sections": [
+      [
+       "What you need",
+       [
+        "Your phone with Linework",
+        "A stable stand: a glass, a stack of books or a phone stand",
+        "Paper and a pencil",
+        "Good light on the paper"
+       ]
+      ],
+      [
+       "Steps",
+       [
+        "Open your photo in Linework.",
+        "Stand the phone securely above the paper with the camera looking down.",
+        "Move, resize and rotate the picture until it sits where you want it on the page.",
+        "Lower the opacity until you can see both the picture and your pencil tip.",
+        "Tap Lock and turn on touch lock so the picture can't slide while your hand is near the screen.",
+        "Draw the big shapes first, then the details, checking the screen as you go."
+       ]
+      ],
+      [
+       "Tips for a clean trace",
+       "Most drift comes from the phone moving, so use a solid stand. Use the grid to check proportions, and mirror the image if you want it flipped. If a photo is busy, photo to outline (Linework Plus or the trial) turns it into line art first."
+      ],
+      [
+       "What it costs",
+       "Tracing your own photos with every tracing tool is free, with no ads. Linework Plus is a one-time A$2.99 for 1,900+ templates and photo to outline."
+      ]
+     ],
+     "faq": [
+      [
+       "Does the app project the photo onto the paper?",
+       "No. You see the picture on your phone screen over the camera view and draw on the paper underneath."
+      ],
+      [
+       "Is tracing cheating?",
+       "No. Artists have traced with projectors, lightboxes and grids for centuries. It builds proportion and line confidence."
+      ]
+     ]
+    },
+    {
+     "path": "phone-lightbox-for-tracing/",
+     "blurb": "Trace through thin paper laid on the screen",
+     "title": "Use your phone as a lightbox for tracing | Linework",
+     "metaDesc": "Turn your phone into a tracing lightbox: show a picture full-bright on a white screen and trace it through thin paper. Free in Linework, no camera needed.",
+     "h1": "Use your phone as a tracing lightbox",
+     "intro": "For small drawings, lettering and tattoo stencils, a lightbox is often quicker than the camera. Linework's lightbox mode turns the screen into one.",
+     "sections": [
+      [
+       "How it works",
+       [
+        "Open a picture or template in Linework and switch to lightbox mode.",
+        "The picture shows full-bright on a white screen.",
+        "Lay thin paper (tracing or printer paper) over the screen.",
+        "Trace the lines you can see through the paper with a light hand."
+       ]
+      ],
+      [
+       "When to use lightbox instead of the camera",
+       "Lightbox suits small pieces that fit on the screen, and it needs no camera access. For bigger drawings, the camera overlay lets you trace onto a full page."
+      ],
+      [
+       "What it costs",
+       "Lightbox mode is free, along with tracing your own photos and 24 starter templates. Linework Plus is a one-time A$2.99 for the full library of 1,900+ templates, including letters in 16 styles."
+      ]
+     ],
+     "faq": [
+      [
+       "Do I need to give the app camera access for lightbox mode?",
+       "No. Lightbox mode uses only the screen."
+      ]
+     ]
+    }
    ]
   },
   "cue": {
@@ -447,6 +530,83 @@
      "Can Cue make captions?",
      "With Cue Plus you can export a caption file for your script."
     ]
+   ],
+   "guides": [
+    {
+     "path": "teleprompter-no-watermark/",
+     "blurb": "Record to camera with your script, free",
+     "title": "Free teleprompter app for Android with no watermark | Cue",
+     "metaDesc": "Read a script while you record on Android, with no watermark and no subscription. Cue's teleprompter and recording are free; Plus is A$2.99 once.",
+     "h1": "A free Android teleprompter with no watermark",
+     "intro": "Many free teleprompter apps stamp a watermark on your videos or lock recording behind a subscription. In Cue, recording with your script beside the lens is free and never watermarked.",
+     "sections": [
+      [
+       "What's free",
+       [
+        "Unlimited scripts",
+        "Steady scrolling with adjustable speed and text size",
+        "Mirror or flip for a teleprompter rig",
+        "A countdown before you start",
+        "Video takes with the script near the camera, with no watermark",
+        "Importing scripts with the file picker"
+       ]
+      ],
+      [
+       "How to record a take",
+       [
+        "Write or import your script.",
+        "Set the scroll speed and text size.",
+        "Start recording; the words scroll near the lens so your eyes stay close to the camera.",
+        "Watch the take back and record again if you want."
+       ]
+      ],
+      [
+       "If you want more",
+       "Cue Plus is a one-time A$2.99 (Google Play shows your local price): Voice Pace, Voice Follow, caption-file export, prompter colours, Word import and rehearsal stats. There's an optional 7-day trial that doesn't charge automatically."
+      ]
+     ],
+     "faq": [
+      [
+       "Does Cue have ads or need an account?",
+       "No ads and no account. Your scripts and videos stay on your phone."
+      ],
+      [
+       "Is Cue on iPhone?",
+       "Not yet. Cue is Android only for now, on Google Play."
+      ]
+     ]
+    },
+    {
+     "path": "voice-teleprompter-android/",
+     "blurb": "A prompter that scrolls when you talk",
+     "title": "Teleprompter that follows your voice, for Android | Cue",
+     "metaDesc": "Cue Plus scrolls your script while you talk and waits when you pause, with optional on-device Voice Follow. One-time A$2.99, no subscription.",
+     "h1": "A teleprompter that moves with your voice",
+     "intro": "A fixed scroll speed means you either rush to keep up or wait for the words. With Cue Plus, the script moves while you talk and stops when you pause.",
+     "sections": [
+      [
+       "Two voice modes",
+       [
+        "Voice Pace: the script moves while you talk and waits when you pause.",
+        "Voice Follow: on-device speech recognition follows your actual words. It depends on your device and installed language support."
+       ]
+      ],
+      [
+       "What it costs",
+       "The teleprompter and watermark-free recording are free. Voice Pace and Voice Follow are part of Cue Plus, a one-time A$2.99, with an optional 7-day trial that doesn't charge automatically."
+      ],
+      [
+       "Privacy",
+       "Voice Follow uses on-device speech recognition, and Cue has no account. Your scripts and recordings stay on your phone."
+      ]
+     ],
+     "faq": [
+      [
+       "Will Voice Follow work on my phone?",
+       "It needs compatible on-device speech recognition and the language installed. Voice Pace doesn't rely on recognising words, so try both during the trial."
+      ]
+     ]
+    }
    ]
   },
   "backspin": {
@@ -649,6 +809,81 @@
      "Privacy",
      "privacy-android.html"
     ]
+   ],
+   "guides": [
+    {
+     "path": "reverse-singing-challenge/",
+     "blurb": "How it works, and how to get a good score",
+     "title": "How to do the reverse singing challenge | Backspin",
+     "metaDesc": "How the reverse singing challenge works: record a line, play it backwards, copy the backwards sound, flip it forwards. Backspin scores how close you got. No ads.",
+     "h1": "How to do the reverse singing challenge",
+     "intro": "The reverse singing challenge sounds impossible and comes out hilarious. You copy a line played backwards, then hear your copy flipped forwards to see how close you got.",
+     "sections": [
+      [
+       "The steps",
+       [
+        "Say or sing a short line.",
+        "Play it backwards.",
+        "Copy the backwards sound as closely as you can, odd noises and all.",
+        "Flip your copy forwards. The closer your copy, the more it sounds like the original line."
+       ]
+      ],
+      [
+       "Tips for a better score",
+       [
+        "Pick short lines; three to six words is plenty.",
+        "Loop or slow the backwards clip and copy it in small chunks.",
+        "Copy the sounds, not the words you expect to hear.",
+        "Keep your rhythm and length close to the clip."
+       ]
+      ],
+      [
+       "Doing it with Backspin",
+       "Backspin does the flipping for you and scores your copy on sound, rhythm and length. The first 10 scored rounds are free with everything on; Backspin Plus is a one-time A$1.99 for unlimited rounds. No ads, and recordings stay on your phone."
+      ]
+     ],
+     "faq": [
+      [
+       "Do I need song lyrics?",
+       "No. Say or sing your own lines, or use Backspin's built-in challenge lines."
+      ],
+      [
+       "Is Backspin on iPhone?",
+       "Not yet. It is Android only for now, on Google Play."
+      ]
+     ]
+    },
+    {
+     "path": "reverse-singing-party-game/",
+     "blurb": "Pass-the-phone party game for up to 8",
+     "title": "Reverse singing party game for groups | Backspin",
+     "metaDesc": "A pass-the-phone party game: copy lines played backwards, or guess the line from a backwards copy. Up to 8 players on one Android phone. No ads.",
+     "h1": "A reverse singing party game for groups",
+     "intro": "Reverse singing is better with friends. Backspin's party mode passes one phone around, so the whole room can play without anyone installing anything.",
+     "sections": [
+      [
+       "Two ways to play",
+       [
+        "Copy it: everyone copies the same backwards line, and the closest score wins.",
+        "Guess it: one player records a line in secret, and the others hear only the backwards copy and guess the line."
+       ]
+      ],
+      [
+       "What you need",
+       "One Android phone with Backspin and up to 8 players. No accounts and no ads."
+      ],
+      [
+       "What it costs",
+       "The first 10 scored rounds are free with everything on, party mode included. Backspin Plus is a one-time A$1.99 for unlimited rounds, every challenge pack (950+ lines) and all voice effects."
+      ]
+     ],
+     "faq": [
+      [
+       "Can we share the funniest attempts?",
+       "Yes. Save takes and share a four-part clip: the original, the backwards version, your copy and your copy flipped."
+      ]
+     ]
+    }
    ]
   },
   "couch": {
@@ -857,6 +1092,257 @@
      "Is Couch an infrared remote?",
      "No. Couch works over Wi-Fi, so your TV or streaming player needs to be on your home network."
     ]
+   ],
+   "guides": [
+    {
+     "path": "samsung-tv-remote-iphone/",
+     "blurb": "Control a Samsung Tizen TV from your iPhone",
+     "title": "Samsung TV remote app for iPhone, no subscription | Couch",
+     "metaDesc": "Control a Samsung TV from your iPhone over Wi-Fi with Couch: remote, keyboard, app launcher and casting. 7-day free trial, then A$3.99 once. No ads, no subscription.",
+     "h1": "A Samsung TV remote on your iPhone",
+     "intro": "Couch turns your iPhone into a remote for Samsung smart TVs running Tizen over your home Wi-Fi. It works alongside the remote that came with the TV, or instead of it if that one has gone missing.",
+     "sections": [
+      [
+       "How to set it up",
+       [
+        "Put your iPhone on the same Wi-Fi as the TV.",
+        "Open Couch. It looks for TVs and streaming players on your Wi-Fi; you can also add one by its address.",
+        "Tap your TV. The first time, some TVs ask you to press Allow or enter a code shown on the TV screen.",
+        "Use the remote: power, d-pad, touchpad, volume, channels and home, or type on the TV with your phone's keyboard."
+       ]
+      ],
+      [
+       "What you can do",
+       [
+        "Power, d-pad, touchpad, volume, channels and home",
+        "Type searches and passwords with your phone's keyboard",
+        "Open the TV's apps from an app launcher",
+        "Cast photos and videos from your phone to a TV with Chromecast built in, a Roku player or a DLNA TV",
+        "Switch between every TV in the house in one tap",
+        "Simple mode with big buttons for kids and grandparents"
+       ]
+      ],
+      [
+       "What it costs",
+       "Finding and adding TVs is free. Start a 7-day free trial of the full remote and casting when you choose; it never charges. After that, Couch Plus is A$3.99 once (the App Store shows your local price), with Family Sharing. No ads, no subscription, no account."
+      ],
+      [
+       "Good to know",
+       "Couch works over Wi-Fi, not infrared, so the Samsung TV needs to be on your home network. Couch is an independent app and is not made by or affiliated with Samsung. It is on iPhone only."
+      ]
+     ],
+     "faq": [
+      [
+       "Which Samsung TVs work?",
+       "Samsung smart TVs running Tizen that are on the same Wi-Fi as your iPhone. The first time, the TV may ask you to Allow the connection."
+      ],
+      [
+       "Is it free?",
+       "Setup and finding TVs are free, and the 7-day trial of the full remote never charges. Couch Plus is a one-time A$3.99 after that."
+      ],
+      [
+       "Does it need the same Wi-Fi?",
+       "Yes. Your iPhone and the TV need to be on the same home Wi-Fi network."
+      ]
+     ]
+    },
+    {
+     "path": "lg-tv-remote-iphone/",
+     "blurb": "Control an LG webOS TV from your iPhone",
+     "title": "LG TV remote app for iPhone, no subscription | Couch",
+     "metaDesc": "Control a LG TV from your iPhone over Wi-Fi with Couch: remote, keyboard, app launcher and casting. 7-day free trial, then A$3.99 once. No ads, no subscription.",
+     "h1": "A LG TV remote on your iPhone",
+     "intro": "Couch turns your iPhone into a remote for LG smart TVs running webOS over your home Wi-Fi. It works alongside the remote that came with the TV, or instead of it if that one has gone missing.",
+     "sections": [
+      [
+       "How to set it up",
+       [
+        "Put your iPhone on the same Wi-Fi as the TV.",
+        "Open Couch. It looks for TVs and streaming players on your Wi-Fi; you can also add one by its address.",
+        "Tap your TV. The first time, some TVs ask you to press Allow or enter a code shown on the TV screen.",
+        "Use the remote: power, d-pad, touchpad, volume, channels and home, or type on the TV with your phone's keyboard."
+       ]
+      ],
+      [
+       "What you can do",
+       [
+        "Power, d-pad, touchpad, volume, channels and home",
+        "Type searches and passwords with your phone's keyboard",
+        "Open the TV's apps from an app launcher",
+        "Cast photos and videos from your phone to a TV with Chromecast built in, a Roku player or a DLNA TV",
+        "Switch between every TV in the house in one tap",
+        "Simple mode with big buttons for kids and grandparents"
+       ]
+      ],
+      [
+       "What it costs",
+       "Finding and adding TVs is free. Start a 7-day free trial of the full remote and casting when you choose; it never charges. After that, Couch Plus is A$3.99 once (the App Store shows your local price), with Family Sharing. No ads, no subscription, no account."
+      ],
+      [
+       "Good to know",
+       "Couch works over Wi-Fi, not infrared, so the LG TV needs to be on your home network. Couch is an independent app and is not made by or affiliated with LG. It is on iPhone only."
+      ]
+     ],
+     "faq": [
+      [
+       "Which LG TVs work?",
+       "LG smart TVs running webOS that are on the same Wi-Fi as your iPhone. The first time, the TV may show a prompt or code to confirm."
+      ],
+      [
+       "Is it free?",
+       "Setup and finding TVs are free, and the 7-day trial of the full remote never charges. Couch Plus is a one-time A$3.99 after that."
+      ],
+      [
+       "Does it need the same Wi-Fi?",
+       "Yes. Your iPhone and the TV need to be on the same home Wi-Fi network."
+      ]
+     ]
+    },
+    {
+     "path": "roku-remote-iphone/",
+     "blurb": "Control a Roku TV or player from your iPhone",
+     "title": "Roku TV remote app for iPhone, no subscription | Couch",
+     "metaDesc": "Control a Roku TV from your iPhone over Wi-Fi with Couch: remote, keyboard, app launcher and casting. 7-day free trial, then A$3.99 once. No ads, no subscription.",
+     "h1": "A Roku TV remote on your iPhone",
+     "intro": "Couch turns your iPhone into a remote for Roku TVs and Roku streaming players over your home Wi-Fi. It works alongside the remote that came with the TV, or instead of it if that one has gone missing.",
+     "sections": [
+      [
+       "How to set it up",
+       [
+        "Put your iPhone on the same Wi-Fi as the TV.",
+        "Open Couch. It looks for TVs and streaming players on your Wi-Fi; you can also add one by its address.",
+        "Tap your TV. The first time, some TVs ask you to press Allow or enter a code shown on the TV screen.",
+        "Use the remote: power, d-pad, touchpad, volume, channels and home, or type on the TV with your phone's keyboard."
+       ]
+      ],
+      [
+       "What you can do",
+       [
+        "Power, d-pad, touchpad, volume, channels and home",
+        "Type searches and passwords with your phone's keyboard",
+        "Open the TV's apps from an app launcher",
+        "Cast photos and videos from your phone to a TV with Chromecast built in, a Roku player or a DLNA TV",
+        "Switch between every TV in the house in one tap",
+        "Simple mode with big buttons for kids and grandparents"
+       ]
+      ],
+      [
+       "What it costs",
+       "Finding and adding TVs is free. Start a 7-day free trial of the full remote and casting when you choose; it never charges. After that, Couch Plus is A$3.99 once (the App Store shows your local price), with Family Sharing. No ads, no subscription, no account."
+      ],
+      [
+       "Good to know",
+       "Couch works over Wi-Fi, not infrared, so the Roku TV needs to be on your home network. Couch is an independent app and is not made by or affiliated with Roku. It is on iPhone only."
+      ]
+     ],
+     "faq": [
+      [
+       "Does it work with Roku streaming sticks as well as Roku TVs?",
+       "Yes. Couch works with Roku TVs and Roku streaming players on the same Wi-Fi as your iPhone, and can cast photos and videos to them with Couch Plus."
+      ],
+      [
+       "Is it free?",
+       "Setup and finding TVs are free, and the 7-day trial of the full remote never charges. Couch Plus is a one-time A$3.99 after that."
+      ],
+      [
+       "Does it need the same Wi-Fi?",
+       "Yes. Your iPhone and the TV need to be on the same home Wi-Fi network."
+      ]
+     ]
+    },
+    {
+     "path": "google-tv-remote-iphone/",
+     "blurb": "Control Google TV or Android TV from your iPhone",
+     "title": "Google TV TV remote app for iPhone, no subscription | Couch",
+     "metaDesc": "Control a Google TV TV from your iPhone over Wi-Fi with Couch: remote, keyboard, app launcher and casting. 7-day free trial, then A$3.99 once. No ads, no subscription.",
+     "h1": "A Google TV TV remote on your iPhone",
+     "intro": "Couch turns your iPhone into a remote for Google TV and Android TV devices over your home Wi-Fi. It works alongside the remote that came with the TV, or instead of it if that one has gone missing.",
+     "sections": [
+      [
+       "How to set it up",
+       [
+        "Put your iPhone on the same Wi-Fi as the TV.",
+        "Open Couch. It looks for TVs and streaming players on your Wi-Fi; you can also add one by its address.",
+        "Tap your TV. The first time, some TVs ask you to press Allow or enter a code shown on the TV screen.",
+        "Use the remote: power, d-pad, touchpad, volume, channels and home, or type on the TV with your phone's keyboard."
+       ]
+      ],
+      [
+       "What you can do",
+       [
+        "Power, d-pad, touchpad, volume, channels and home",
+        "Type searches and passwords with your phone's keyboard",
+        "Open the TV's apps from an app launcher",
+        "Cast photos and videos from your phone to a TV with Chromecast built in, a Roku player or a DLNA TV",
+        "Switch between every TV in the house in one tap",
+        "Simple mode with big buttons for kids and grandparents"
+       ]
+      ],
+      [
+       "What it costs",
+       "Finding and adding TVs is free. Start a 7-day free trial of the full remote and casting when you choose; it never charges. After that, Couch Plus is A$3.99 once (the App Store shows your local price), with Family Sharing. No ads, no subscription, no account."
+      ],
+      [
+       "Good to know",
+       "Couch works over Wi-Fi, not infrared, so the Google TV TV needs to be on your home network. Couch is an independent app and is not made by or affiliated with Google TV. It is on iPhone only."
+      ]
+     ],
+     "faq": [
+      [
+       "Does it work with Android TV as well as Google TV?",
+       "Yes. Couch supports Google TV and Android TV devices on the same Wi-Fi as your iPhone. The first time, the TV shows a code to enter on your phone."
+      ],
+      [
+       "Is it free?",
+       "Setup and finding TVs are free, and the 7-day trial of the full remote never charges. Couch Plus is a one-time A$3.99 after that."
+      ],
+      [
+       "Does it need the same Wi-Fi?",
+       "Yes. Your iPhone and the TV need to be on the same home Wi-Fi network."
+      ]
+     ]
+    },
+    {
+     "path": "lost-tv-remote/",
+     "blurb": "What to do when the TV remote has gone missing",
+     "title": "Lost your TV remote? Use your iPhone instead | Couch",
+     "metaDesc": "Lost the TV remote? Couch controls Roku, Samsung, LG and Google TV from your iPhone over Wi-Fi, with a keyboard and big Simple-mode buttons. Free 7-day trial.",
+     "h1": "Lost the TV remote? Use your iPhone",
+     "intro": "If the remote has slipped down the couch for good, your iPhone can usually take over, as long as the TV is a smart TV on your home Wi-Fi.",
+     "sections": [
+      [
+       "Will it work with my TV?",
+       "Couch works with TVs and streaming players running Roku, Samsung Tizen, LG webOS and Google TV / Android TV, with Fire TV in beta. The TV must already be connected to your home Wi-Fi."
+      ],
+      [
+       "Set it up without the remote",
+       [
+        "Put your iPhone on the same Wi-Fi as the TV.",
+        "Open Couch. It looks for TVs and streaming players on your Wi-Fi; you can also add one by its address.",
+        "Tap your TV. The first time, some TVs ask you to press Allow or enter a code shown on the TV screen.",
+        "Use the remote: power, d-pad, touchpad, volume, channels and home, or type on the TV with your phone's keyboard."
+       ]
+      ],
+      [
+       "The one catch",
+       "Some TVs ask you to press Allow or enter a code on the TV the first time a phone connects. If yours needs the physical remote for that step, you'll need it once; after that your iPhone does the job. Couch is a Wi-Fi remote, not an infrared one."
+      ],
+      [
+       "What it costs",
+       "Finding and adding TVs is free, and the 7-day trial of the full remote never charges. Couch Plus is then A$3.99 once. No ads, no subscription."
+      ]
+     ],
+     "faq": [
+      [
+       "Can I use my iPhone as a TV remote without the original remote?",
+       "Usually, if the TV is a supported smart TV already on your Wi-Fi. A few TVs need one button press on the TV the first time."
+      ],
+      [
+       "Does my TV need Wi-Fi?",
+       "Yes. Couch sends commands over your home network, so the TV or streaming player must be on the same Wi-Fi as your phone."
+      ]
+     ]
+    }
    ]
   },
   "glaze": {

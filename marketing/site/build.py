@@ -214,6 +214,15 @@ def more_links(x, here):
         f'<a href="{up}{p}">{E(t)}<span>{E(s)}</span></a>' for p, t, s in items if p != here) + "</div>"
 
 
+def guides_block(x, here):
+    gs = [g for g in x.get("guides", []) if g["path"] != here]
+    if not gs:
+        return ""
+    up = "../" if here else ""
+    return "<h2>Guides</h2><div class=more>" + "".join(
+        f'<a href="{up}{g["path"]}">{E(g["h1"])}<span>{E(g.get("blurb", ""))}</span></a>' for g in gs) + "</div>"
+
+
 def header(a, h1, sub):
     up = "../" if sub else ""
     return (f'<header><img src="{up}img/icon.png" alt="{E(a["name"])} app icon" width="80" height="80">'
@@ -263,7 +272,7 @@ def build_app(a):
 <p class=muted>Checked against public store listings on {E(checked)}. <a href="compare/">How we compared</a>.</p>
 <h2>Questions</h2>{faq_short}
 <p><a href="faq/">All {len(x['faq'])} questions</a></p>
-<h2>More about {E(a['name'])}</h2>{more_links(x, '')}"""
+{guides_block(x, '')}<h2>More about {E(a['name'])}</h2>{more_links(x, '')}"""
     write(out / "index.html", doc(a, x, "", f"{a['storeName'] or a['name']}: {x['titleTail']}", x["metaDesc"], body,
                                   [app, faq_ld(base, x["faq"][:6])], og))
 
@@ -311,6 +320,25 @@ def build_app(a):
     write(out / "faq" / "index.html", doc(a, x, "faq/", f"{a['name']} FAQ: {x['faqTitleTail']}", x["faqDesc"], body,
                                            [faq_ld(base + "faq/", x["faq"]), crumbs(a, base, "FAQ", "faq/")], og))
 
+    # Guides: one page per search people make (answers.json "guides")
+    for g in x.get("guides", []):
+        gp = g["path"]
+        secs = ""
+        for h, v in g["sections"]:
+            secs += f"<h2>{E(h)}</h2>" + (("<ol class=kinds>" + "".join(f"<li>{E(i)}</li>" for i in v) + "</ol>") if isinstance(v, list) else f"<p class=lede>{E(v)}</p>")
+        gfaq = "".join(f"<h3>{E(q)}</h3><p>{E(ans)}</p>" for q, ans in g.get("faq", []))
+        body = f"""{header(a, g['h1'], gp)}
+<p class=lede>{E(g['intro'])}</p>
+<div class=ctas>{store_buttons(a, slug + "-" + gp.strip("/"))}</div>
+{secs}
+<p class=price>{E(x['priceLine'])} {E(platforms_line(a, x))}</p>
+{('<h2>Questions</h2><div class=qa>' + gfaq + '</div>') if gfaq else ''}
+<div class=ctas>{store_buttons(a, slug + "-" + gp.strip("/") + "-end")}</div>
+{guides_block(x, gp)}
+<h2>More about {E(a['name'])}</h2>{more_links(x, gp)}"""
+        lds = [app, crumbs(a, base, g["h1"], gp)] + ([faq_ld(base + gp, g["faq"])] if g.get("faq") else [])
+        write(out / gp / "index.html", doc(a, x, gp, g["title"], g["metaDesc"], body, lds, og))
+
     # Plain-text facts
     s = stores(a)
     legal_txt = [f"{n}: {base}{h}" for n, h in x.get("legal", [["Support", "support.html"], ["Privacy policy", "privacy.html"]])]
@@ -331,8 +359,9 @@ def build_app(a):
         f"# {a['storeName'] or a['name']}", "", f"> {x['oneLine']} {x['priceLine']}", "",
         "## Pages", f"- [Facts (plain text)]({base}facts.txt): price, platforms, what's free, privacy",
         f"- [Overview]({base})", f"- [{c['title']}]({base}compare/)", f"- [{al['title']}]({base}alternatives/)",
-        f"- [FAQ]({base}faq/)", "", "## Stores"] + [f"- [{n} ({p})]({u})" for n, p, u in s]) + "\n")
+        f"- [FAQ]({base}faq/)"] + [f"- [{g['h1']}]({base}{g['path']})" for g in x.get("guides", [])] + ["", "## Stores"] + [f"- [{n} ({p})]({u})" for n, p, u in s]) + "\n")
     pages = [base, base + "compare/", base + "alternatives/", base + "faq/"]
+    pages += [base + g["path"] for g in x.get("guides", [])]
     if (out / "ideas" / "index.html").exists():
         pages.append(base + "ideas/")
     return slug, pages

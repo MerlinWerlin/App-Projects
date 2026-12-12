@@ -8,6 +8,8 @@
 - [Cue compared with typical teleprompter apps](https://merlinwerlin.github.io/App-Projects/cue/compare/)
 - [Alternatives to subscription teleprompter apps](https://merlinwerlin.github.io/App-Projects/cue/alternatives/)
 - [FAQ](https://merlinwerlin.github.io/App-Projects/cue/faq/)
+- [A free Android teleprompter with no watermark](https://merlinwerlin.github.io/App-Projects/cue/teleprompter-no-watermark/)
+- [A teleprompter that moves with your voice](https://merlinwerlin.github.io/App-Projects/cue/voice-teleprompter-android/)
 
 ## Stores
 - [Google Play (Android)](https://play.google.com/store/apps/details?id=com.jared797.cue)
