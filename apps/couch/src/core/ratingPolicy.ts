@@ -9,11 +9,13 @@ import type { KvStore } from './store';
  * sheet (Apple rate-limits it); we cannot know, so an ask is recorded before the sheet is requested.
  *
  * Ask only when ALL hold:
- * - the first launch was at least 7 days ago;
- * - at least 3 successful sessions, counting the current one. A session is successful when at least
- *   one key (or text / app launch) reached a TV, the demo MockTv included, and no driver error or
- *   failed connect happened in that session;
- * - the current session has a success and no error (never in the same session as an error);
+ * - Couch has been opened at least MIN_APP_OPENS (10) times, counting the current open (owner, 12 Dec
+ *   2026: "ask them if the app is opened 10 times", the same trigger as the other apps). An open is a
+ *   cold launch, or a return to the foreground after SESSION_GAP_MS away, so quick app switches don't
+ *   count. There is no days-since-install rule: ten real opens already take days, and an extra timer
+ *   would only delay the ask for the people using Couch the most;
+ * - the current open has a success (a key, text or app launch reached a TV, the demo MockTv included)
+ *   and no driver error or failed connect: the ask only ever follows a successful moment, never an error;
  * - the user is on the remote screen (never during onboarding / add-TV / settings sheets);
  * - not already asked for this app version (at most once per version), and at least
  *   MIN_DAYS_BETWEEN_ASKS since the last ask on any version (frequent releases must not re-ask).
@@ -24,8 +26,8 @@ import type { KvStore } from './store';
 export const RATING_KEY = 'couch.rating';
 export const RATING_VERSION = 1;
 const DAY_MS = 24 * 60 * 60 * 1000;
-export const MIN_DAYS_SINCE_FIRST_LAUNCH = 7;
-export const MIN_SUCCESSFUL_SESSIONS = 3;
+/** App opens (cold launches or returns after SESSION_GAP_MS), the current one included, before the first ask. */
+export const MIN_APP_OPENS = 10;
 export const MIN_DAYS_BETWEEN_ASKS = 90;
 /** Background time after which a return to the foreground starts a new session. */
 export const SESSION_GAP_MS = 30 * 60 * 1000;
@@ -40,8 +42,10 @@ export interface OpenSession {
 export interface RatingState {
   version: typeof RATING_VERSION;
   firstLaunchAt: number | null;
-  /** Finished sessions that were successful (the open one is not counted here). */
+  /** Finished sessions that were successful (the open one is not counted here). Kept for diagnostics. */
   successfulSessions: number;
+  /** App opens so far, the current one included. */
+  opens: number;
   askedVersions: string[];
   lastAskedAt: number | null;
   open: OpenSession | null;
@@ -51,8 +55,7 @@ export type RatingScreen = 'remote' | 'onboarding' | 'addTv' | 'other';
 
 export type AskVerdict =
   | 'ask'
-  | 'too_soon'
-  | 'few_sessions'
+  | 'few_opens'
   | 'no_success_now'
   | 'error_this_session'
   | 'wrong_screen'
@@ -60,7 +63,7 @@ export type AskVerdict =
   | 'asked_recently';
 
 export function emptyRatingState(): RatingState {
-  return { version: RATING_VERSION, firstLaunchAt: null, successfulSessions: 0, askedVersions: [], lastAskedAt: null, open: null };
+  return { version: RATING_VERSION, firstLaunchAt: null, successfulSessions: 0, opens: 0, askedVersions: [], lastAskedAt: null, open: null };
 }
 
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
@@ -73,10 +76,14 @@ export function parseRatingState(raw: string | null): RatingState {
     if (!v || typeof v !== 'object' || v['version'] !== RATING_VERSION) return emptyRatingState();
     const open = v['open'] as Record<string, unknown> | null | undefined;
     const asked = Array.isArray(v['askedVersions']) ? v['askedVersions'].filter((x): x is string => typeof x === 'string') : [];
+    const successfulSessions = isNum(v['successfulSessions']) && v['successfulSessions'] >= 0 ? Math.floor(v['successfulSessions']) : 0;
+    // State saved before opens were counted: its successful sessions are the best (lower-bound) guess.
+    const opens = isNum(v['opens']) && v['opens'] >= 0 ? Math.floor(v['opens']) : successfulSessions;
     return {
       version: RATING_VERSION,
       firstLaunchAt: isNum(v['firstLaunchAt']) ? v['firstLaunchAt'] : null,
-      successfulSessions: isNum(v['successfulSessions']) && v['successfulSessions'] >= 0 ? Math.floor(v['successfulSessions']) : 0,
+      successfulSessions,
+      opens,
       askedVersions: asked.slice(-MAX_ASKED_VERSIONS),
       lastAskedAt: isNum(v['lastAskedAt']) ? v['lastAskedAt'] : null,
       open: open && typeof open === 'object' ? { success: open['success'] === true, error: open['error'] === true } : null,
@@ -98,6 +105,7 @@ export function startSession(s: RatingState, now: number): RatingState {
     ...s,
     firstLaunchAt: s.firstLaunchAt ?? now,
     successfulSessions: s.successfulSessions + (sessionCounts(s.open) ? 1 : 0),
+    opens: s.opens + 1,
     open: { success: false, error: false },
   };
 }
@@ -140,9 +148,7 @@ export function ratingVerdict(s: RatingState, ctx: AskContext): AskVerdict {
   if (s.lastAskedAt !== null && ctx.now - s.lastAskedAt < MIN_DAYS_BETWEEN_ASKS * DAY_MS) return 'asked_recently';
   if (s.open?.error) return 'error_this_session';
   if (!s.open?.success) return 'no_success_now';
-  if (s.firstLaunchAt === null || ctx.now - s.firstLaunchAt < MIN_DAYS_SINCE_FIRST_LAUNCH * DAY_MS) return 'too_soon';
-  // The current session (successful, error-free so far) counts towards the 3.
-  if (s.successfulSessions + 1 < MIN_SUCCESSFUL_SESSIONS) return 'few_sessions';
+  if (s.opens < MIN_APP_OPENS) return 'few_opens';
   return 'ask';
 }
 
