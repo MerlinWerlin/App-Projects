@@ -8,6 +8,8 @@
 - [Linework compared with typical AR tracing apps](https://merlinwerlin.github.io/App-Projects/linework/compare/)
 - [Alternatives to subscription AR drawing apps](https://merlinwerlin.github.io/App-Projects/linework/alternatives/)
 - [FAQ](https://merlinwerlin.github.io/App-Projects/linework/faq/)
+- [How to trace a photo onto paper with your phone](https://merlinwerlin.github.io/App-Projects/linework/how-to-trace-a-photo/)
+- [Use your phone as a tracing lightbox](https://merlinwerlin.github.io/App-Projects/linework/phone-lightbox-for-tracing/)
 
 ## Stores
 - [App Store (iOS)](https://apps.apple.com/au/app/id6826041969)
