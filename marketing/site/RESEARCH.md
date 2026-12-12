@@ -94,6 +94,7 @@ Method: about 30 web searches and page fetches on 10 Nov 2026. No Reddit or Goog
 
 ## Bing Webmaster Tools
 - 2026-12-12: signed in with Jared's Google account and imported the property from Search Console (view-only Search Console access). The sitemap read straight away: Success, 22 URLs discovered.
+- 2026-12-12 later: Jared removed Bing's access to his Google account (it looked suspicious). Not re-added: Bing already has the sitemap (22 URLs), and IndexNow pings Bing directly with no account. Don't sign in to Bing with Google again without asking Jared first; if Bing needs verifying, use a BingSiteAuth.xml file in docs/ instead.
 
 ## Store website links (12 Dec 2026)
 - Google Play website field: Linework and Backspin changed from their support pages to the main site pages (contact details publish straight away, without review). Cue already pointed to /cue/.
