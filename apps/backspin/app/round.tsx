@@ -8,6 +8,7 @@ import type { Key } from '../src/i18n/en.ts';
 import { shareText } from '../src/native/device.ts';
 import { clearScratch, saveTakeFiles } from '../src/native/files.ts';
 import { useApp } from '../src/state/app.tsx';
+import { rating } from '../src/state/rating.ts';
 import { Button, Screen } from '../src/ui/kit.tsx';
 import { OutOfGoes } from '../src/ui/OutOfGoes.tsx';
 import { RoundEngine, type RoundResult } from '../src/ui/RoundEngine.tsx';
@@ -56,6 +57,8 @@ export default function Round() {
     setSaved(null);
     const { newBest } = recordRound(r.score.score, mode === 'daily' ? today : undefined);
     if (newBest) setSaved(t('round.newBest'));
+    // A good solo score sets up the rating ask, which only happens later, back on Home (src/core/rating.ts).
+    rating.onRoundScored(r.score.score, false);
   };
 
   const onSave = async (r: RoundResult) => {

@@ -1,9 +1,11 @@
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback } from 'react';
 import { View } from 'react-native';
 import { dailyLine, dayKey, liveStreak, titleFor } from '../../src/core/game.ts';
 import { PACKS, QUIPS } from '../../src/content/index.ts';
 import { LANG_NAMES } from '../../src/i18n/core.ts';
 import { useApp } from '../../src/state/app.tsx';
+import { rating } from '../../src/state/rating.ts';
 import { Button, Divider, Enter, Icon, Press, Screen, T, Wordmark, type IconName } from '../../src/ui/kit.tsx';
 import { R, SP } from '../../src/ui/theme.ts';
 
@@ -16,6 +18,13 @@ export default function Home() {
   const daily = dailyLine(PACKS, today);
   const doneToday = stats.daily[today];
   const streak = liveStreak(stats.streak, today);
+  // Back on Home after a good solo round: maybe hand over to Apple's own review sheet (rules in src/core/rating.ts).
+  useFocusEffect(
+    useCallback(() => {
+      const id = setTimeout(() => void rating.maybeAsk('home'), 600);
+      return () => clearTimeout(id);
+    }, []),
+  );
 
   return (
     <Screen>

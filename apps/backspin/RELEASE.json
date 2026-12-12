@@ -1,5 +1,5 @@
 {
   "mode": "build",
-  "note": "Backspin 1.0.2 resubmission build (App Review 3 Dec: 2.3.7 and 5.1.1(iv)): microphone explainer has one Continue button straight to the iOS prompt, no Skip; Open Settings after a refusal, including in Party. Packs show no Free badge with Plus. Version stays 1.0.2, new build number",
+  "note": "Backspin 1.0.3: after the app has been opened 10 times, a good solo score (70+) leads to Apple's own rating sheet back on Home; once per version, 90 days apart, never during a round, recording or Party. TestFlight only; 1.0.2 build 18 stays in review",
   "ascAppId": "6826553963"
 }
