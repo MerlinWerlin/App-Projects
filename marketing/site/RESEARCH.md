@@ -86,5 +86,8 @@ Method: about 30 web searches and page fetches on 10 Nov 2026. No Reddit or Goog
 - 2026-11-12 (after PR #278 deployed): all 18 sitemap URLs returned 200; `indexnow.py` answered 200 for 18 URLs, including the 4 Couch pages.
 - 2026-11-25: all 22 sitemap URLs returned 200; `indexnow.py` answered 200 for 22 URLs, including the 4 Glaze pages (never pinged before: the 15 Nov Sunday run skipped it and the 22 Nov run hit a usage limit).
 
+- 2026-12-12 (after #369 fixed the build): all 22 sitemap URLs returned 200; IndexNow answered 200 for 18 URLs. The 4 Glaze URLs were left out because Glaze is paused.
+
 ## Search Console
 - Property `https://merlinwerlin.github.io/App-Projects/` (signed in as Jared). 2026-11-12: submitted `sitemap.xml` for the first time. It showed "Couldn't fetch" straight after submitting; check it again on the next Sunday run, and if it still fails, use URL Inspection on the home page.
+- 2026-12-12: the sitemap still showed "Couldn't fetch" (0 pages) and was resubmitted. The file itself is fine: 200, application/xml, valid XML, allowed by robots.txt. URL Inspection showed the home page as "URL is unknown to Google", so Google had never crawled the site. Requested indexing for the home page plus the Linework, Couch, Cue and Backspin pages (not Glaze, which is paused). Next: on the next run, recheck the sitemap status and inspect the home page; once it is indexed, request the compare/ and faq/ pages (about 10 requests a day).
