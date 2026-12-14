@@ -124,3 +124,16 @@ Done:
 - AlternativeTo: pricing filled on all 4 (one-time; US$ Backspin 1-2, Cue 2, Linework 2, Couch 2-3) and Ad-free + No registration ticked where offered. No "missing" items left. Still in the free queue; paid review declined.
 
 Next (free): request indexing for cue/compare, backspin/compare, faq pages and plan pages (about 10 a day); after #377 merges, request the 4 new pages. Needs Jared: new accounts on SaaSHub and Slant; whether pins should link to plan pages instead of Etsy (Etsy is the sale, so left as is).
+
+### Directories and Gemini round 2 (14 Dec 2026, later)
+- PR #377 merged (71f96e93); 4 new pages live, IndexNow 200 for 7 URLs.
+- SaaSHub: not usable yet. Its submit rules reject "products using free subdomains", which includes github.io. Revisit once there is a custom domain. No account made.
+- Slant: www.slant.co and slant.co both return Cloudflare error 526 (bad SSL on their side). Retry later. No account made.
+- Gemini round 2 (chat "Indie App SEO Playbook"), useful free items:
+  1. Root page at merlinwerlin.github.io (now 404) linking both sites, plus a root robots.txt listing both sitemaps (robots.txt is only read at the host root). Files drafted; creating the public repo merlinwerlin.github.io needs Jared's OK.
+  2. Directories that accept github.io or store links: Product Hunt, Indie Hackers products, SideProjectors, Launching Next, AppBrain developer profile (Android), GitHub awesome-* lists for the 3 browser tools. All need new accounts or PRs to others' repos, so Jared's OK first.
+  3. Woodwork: Instructables brand account (free mini-project linking the timber guide), LumberJocks / Woodworking Talk brand profiles. No load or safety claims.
+  4. Etsy: put the plans site URL in Shop About / Announcement (not in listing descriptions). Changing shop settings needs Jared's OK.
+  5. Faceless YouTube Shorts on brand channels (tracing demo, reverse-voice demo, plan render clips).
+  6. Reddit brand accounts in weekly promo threads (r/SideProject, r/androidapps, r/BeginnerWoodWorking), following each sub's self-promo rules.
+  Skipped: Google Business Profile (needs a physical location), load/sag figures (woodwork rule), Product price schema on the plans site (no prices).
