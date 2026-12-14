@@ -1,0 +1,28 @@
+<section class="tool" aria-labelledby="tool-h">
+<h2 id="tool-h">Script length calculator</h2>
+<p class="tool-note">Your script is counted by this page in your browser. It is not uploaded or saved anywhere.</p>
+<label for="cue-script">Your script</label>
+<textarea id="cue-script" rows="10" placeholder="Paste or type your script here"></textarea>
+<div class="tool-controls">
+ <label>Speaking pace: <output id="cue-wpm-out" for="cue-wpm">150</output> words per minute
+  <input type="range" id="cue-wpm" min="80" max="220" step="5" value="150">
+ </label>
+ <label class="check"><input type="checkbox" id="cue-brackets" checked> Don't count [stage directions] in square brackets</label>
+</div>
+<div class="stats" aria-live="polite">
+ <div><b id="cue-words">0</b>words</div>
+ <div><b id="cue-time">0:00</b>estimated read time</div>
+ <div><b id="cue-chars">0</b>characters</div>
+</div>
+<h3>Words for a target length</h3>
+<div class="tbl"><table>
+ <thead><tr><th scope="col">Target length</th><th scope="col">Words at this pace</th><th scope="col">Your script</th></tr></thead>
+ <tbody id="cue-targets"></tbody>
+</table></div>
+<h3>Mirror preview</h3>
+<div class="tool-controls">
+ <label class="check"><input type="checkbox" id="cue-mirror"> Mirror the text, as it would show on teleprompter glass</label>
+ <label>Text size <input type="range" id="cue-size" min="18" max="64" value="32"></label>
+</div>
+<div id="cue-preview" class="prompter" aria-label="Script preview">Your script will show here.</div>
+</section>

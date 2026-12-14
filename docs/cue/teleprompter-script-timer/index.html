@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Teleprompter script timer: word count and reading time calculator | Cue</title><meta name="description" content="Paste a script to see its word count and read time at your pace, how many words fit 30 seconds to 5 minutes, and a mirrored preview. Free, runs in your browser.">
+<link rel="canonical" href="https://merlinwerlin.github.io/App-Projects/cue/teleprompter-script-timer/">
+<meta property="og:title" content="Teleprompter script timer: word count and reading time calculator | Cue"><meta property="og:description" content="Paste a script to see its word count and read time at your pace, how many words fit 30 seconds to 5 minutes, and a mirrored preview. Free, runs in your browser.">
+<meta property="og:url" content="https://merlinwerlin.github.io/App-Projects/cue/teleprompter-script-timer/"><meta property="og:image" content="https://merlinwerlin.github.io/App-Projects/cue/img/phone-03-prompter.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.png">
+<link rel="alternate" type="text/plain" href="https://merlinwerlin.github.io/App-Projects/cue/facts.txt" title="Cue facts">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--paper:#F7F3EE;--ink:#1C1E22;--muted:#5A5F68;--accent:#E8552B;--line:#DDD6CC;--card:#FFFDF9;
+--display:"Fraunces",Georgia,serif;--text:"Atkinson Hyperlegible",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--paper:#15171B;--ink:#ECEAE6;--muted:#A3A7AF;--line:#2C3037;--card:#1C1F24;--accent:#FF8A63}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--text)}
+.w{max-width:1040px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 16px;padding:18px 0 0;font-size:15px}
+nav.top a{color:var(--muted);text-decoration:none}nav.top a[aria-current]{color:var(--ink);font-weight:700}
+header{padding:34px 0 18px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+header img{width:80px;height:80px;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+h1{font:700 clamp(30px,5.4vw,52px)/1.05 var(--display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{font:500 clamp(18px,2.4vw,22px)/1.3 var(--display);color:var(--muted);margin:6px 0 0}
+.lede{max-width:68ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 8px}
+.cta{display:inline-block;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;border-radius:12px;padding:13px 20px}
+.cta.off{background:var(--line);color:var(--muted)}
+.muted,.price{color:var(--muted);font-size:15px}
+.shots{display:flex;gap:14px;overflow-x:auto;padding:22px 0 14px;scroll-snap-type:x mandatory}
+.shots img{height:min(540px,68vh);width:auto;border-radius:18px;scroll-snap-align:start;box-shadow:0 8px 24px rgba(0,0,0,.10)}
+h2{font:700 clamp(23px,3.2vw,30px)/1.15 var(--display);margin:44px 0 14px;text-wrap:balance}
+h3{font-size:18px;margin:22px 0 6px}
+.lead{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.lead div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.lead h3{margin:0 0 6px}.lead p{margin:0;color:var(--muted)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;font-size:14px;color:var(--muted)}tbody th{font-weight:700}td.us{font-weight:700}
+details{border-top:1px solid var(--line);padding:14px 0}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font-weight:700;cursor:pointer}details p{margin:8px 0 0;max-width:70ch;color:var(--muted)}
+.qa h3{margin-top:28px}.qa p{max-width:70ch;margin:6px 0 0}
+ul.kinds{padding-left:1.1em}ul.kinds li{margin:10px 0;max-width:72ch}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px}
+.facts dt{font-weight:700;margin-top:12px}.facts dd{margin:2px 0 12px;color:var(--muted)}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+.more a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.more a span{display:block;color:var(--muted);font-size:14px}
+footer{margin:56px 0 40px;color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 20px}
+a{color:var(--accent)}
+@media (max-width:600px){table{min-width:0;font-size:15px}th,td{padding:10px 8px}}
+</style><style>.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px 18px;margin:24px 0}
+.tool h2{margin-top:16px}.tool h3{margin-top:26px}
+.tool-note{color:var(--muted);font-size:15px;max-width:70ch}
+.tool-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 20px;margin:16px 0}
+.tool label{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700}
+.tool label.check{flex-direction:row;align-items:center;gap:8px;font-weight:400}
+.tool label.file{margin:12px 0}
+.tool input[type=number],.tool select,.tool textarea{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.tool input[type=color]{width:64px;height:38px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.tool input[type=file]{font:inherit;font-size:15px;font-weight:400}
+.tool input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+.tool input[type=range]{accent-color:var(--accent);width:100%}
+.tool textarea{width:100%;min-height:200px;resize:vertical;line-height:1.5}
+.tool-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tool button{font:inherit;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:12px 18px;cursor:pointer}
+.tool button:disabled{opacity:.45;cursor:not-allowed}
+.tool button:focus-visible,.tool input:focus-visible,.tool select:focus-visible,.tool textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tool-status{font-size:15px;color:var(--muted);min-height:1.5em}
+.tool canvas{display:block;max-width:100%;height:auto;margin:12px 0;border-radius:10px;border:1px solid var(--line);background:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.stats div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--muted);font-size:15px}
+.stats b{display:block;font:700 30px/1.1 var(--display);color:var(--ink)}
+.prompter{background:#000;color:#fff;padding:20px 24px;border-radius:10px;max-height:340px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:32px;line-height:1.4}
+.prompter.mirror{transform:scaleX(-1)}
+#print-area{display:none}
+@media print{body.printing>main{display:none}body.printing #print-area{display:block}#print-area img{display:block;width:100%;height:auto}}
+@media (prefers-color-scheme:dark){.tool button{color:#15171B}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Teleprompter script timer", "url": "https://merlinwerlin.github.io/App-Projects/cue/teleprompter-script-timer/", "description": "Paste a script to see its word count and read time at your pace, how many words fit 30 seconds to 5 minutes, and a mirrored preview. Free, runs in your browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (browser)", "browserRequirements": "Requires JavaScript and a current web browser", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "publisher": {"@type": "Organization", "name": "Astro Labs AU", "url": "https://merlinwerlin.github.io/App-Projects/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Apps", "item": "https://merlinwerlin.github.io/App-Projects/"}, {"@type": "ListItem", "position": 2, "name": "Cue", "item": "https://merlinwerlin.github.io/App-Projects/cue/"}, {"@type": "ListItem", "position": 3, "name": "Teleprompter script length and reading-time calculator", "item": "https://merlinwerlin.github.io/App-Projects/cue/teleprompter-script-timer/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://merlinwerlin.github.io/App-Projects/cue/teleprompter-script-timer/", "mainEntity": [{"@type": "Question", "name": "Is my script uploaded or saved?", "acceptedAnswer": {"@type": "Answer", "text": "No. The counting happens in your browser. Nothing is sent anywhere or saved, so keep a copy of your script before you close the tab."}}, {"@type": "Question", "name": "How many words is a 60-second script?", "acceptedAnswer": {"@type": "Answer", "text": "At 150 words per minute, about 150 words. At a slower 120 words per minute, about 120. Set the slider to your own pace for a closer estimate."}}, {"@type": "Question", "name": "What does the mirror preview do?", "acceptedAnswer": {"@type": "Answer", "text": "It flips the text left to right, the way a teleprompter that reflects the screen in glass needs it, so the reflection reads the right way round."}}, {"@type": "Question", "name": "Is Cue on iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Cue is on Google Play for Android."}}]}</script>
+</head><body><main class=w>
+<nav class=top aria-label="Cue pages"><a href="../">Overview</a><a href="../compare/">Compare</a><a href="../alternatives/">Alternatives</a><a href="../faq/">FAQ</a><a href="../facts.txt">Facts</a><a href="../../">More apps</a></nav>
+<header><img src="../img/icon.png" alt="Cue app icon" width="80" height="80"><div><h1>Teleprompter script length and reading-time calculator</h1><p class=sub>Cue: Teleprompter</p></div></header>
+<p class=lede>Paste your script to see how long it takes to read aloud. Set your speaking pace, check how many words fit a 30-second, 1-, 3- or 5-minute slot, and preview the text mirrored as it would look on teleprompter glass. The script stays in your browser.</p>
+<section class="tool" aria-labelledby="tool-h">
+<h2 id="tool-h">Script length calculator</h2>
+<p class="tool-note">Your script is counted by this page in your browser. It is not uploaded or saved anywhere.</p>
+<label for="cue-script">Your script</label>
+<textarea id="cue-script" rows="10" placeholder="Paste or type your script here"></textarea>
+<div class="tool-controls">
+ <label>Speaking pace: <output id="cue-wpm-out" for="cue-wpm">150</output> words per minute
+  <input type="range" id="cue-wpm" min="80" max="220" step="5" value="150">
+ </label>
+ <label class="check"><input type="checkbox" id="cue-brackets" checked> Don't count [stage directions] in square brackets</label>
+</div>
+<div class="stats" aria-live="polite">
+ <div><b id="cue-words">0</b>words</div>
+ <div><b id="cue-time">0:00</b>estimated read time</div>
+ <div><b id="cue-chars">0</b>characters</div>
+</div>
+<h3>Words for a target length</h3>
+<div class="tbl"><table>
+ <thead><tr><th scope="col">Target length</th><th scope="col">Words at this pace</th><th scope="col">Your script</th></tr></thead>
+ <tbody id="cue-targets"></tbody>
+</table></div>
+<h3>Mirror preview</h3>
+<div class="tool-controls">
+ <label class="check"><input type="checkbox" id="cue-mirror"> Mirror the text, as it would show on teleprompter glass</label>
+ <label>Text size <input type="range" id="cue-size" min="18" max="64" value="32"></label>
+</div>
+<div id="cue-preview" class="prompter" aria-label="Script preview">Your script will show here.</div>
+</section>
+
+<h2>How the estimate works</h2><p class=lede>Read time is the word count divided by your speaking pace. A common rule of thumb for speaking to camera is around 150 words per minute, so the calculator starts there. Your own pace may differ: read aloud for one minute, count the words, and set the slider to that number.</p><h2>Rough word counts at 150 words per minute</h2><ol class=kinds><li>30 seconds: about 75 words</li><li>1 minute: about 150 words</li><li>3 minutes: about 450 words</li><li>5 minutes: about 750 words</li></ol><h2>Tips for fitting a time slot</h2><ol class=kinds><li>Write for the ear: short sentences are easier to read aloud without stumbling.</li><li>Leave room for pauses and emphasis; a script that is exactly on time on paper often runs a little long.</li><li>Put stage directions in [square brackets] so they don&#x27;t count towards the time.</li><li>Do a timed read-through before you record.</li></ol>
+<h2>Read it from a teleprompter on your phone</h2><p class=lede>Cue is a teleprompter for Android phones. Paste or import your script, set the scrolling speed and text size, mirror or flip the text for a teleprompter rig, and record takes with the words near the camera and no watermark. Cue Plus adds Voice Pace, which moves the script while you talk and waits when you pause.</p>
+<div class=ctas><a class="cta" href="https://play.google.com/store/apps/details?id=com.jared797.cue&amp;referrer=utm_source%3Dweb%26utm_medium%3Dcue-teleprompter-script-timer%26utm_campaign%3Dcompare" rel="noopener">Get it on Google Play</a></div>
+<p class=price>Free download with unlimited scripts and watermark-free recording. Cue Plus is a one-time A$2.99 for Voice Pace, Voice Follow and extras. Available on Google Play (Android). Not yet on iPhone or the App Store.</p>
+<h2>Questions</h2><div class=qa><h3>Is my script uploaded or saved?</h3><p>No. The counting happens in your browser. Nothing is sent anywhere or saved, so keep a copy of your script before you close the tab.</p><h3>How many words is a 60-second script?</h3><p>At 150 words per minute, about 150 words. At a slower 120 words per minute, about 120. Set the slider to your own pace for a closer estimate.</p><h3>What does the mirror preview do?</h3><p>It flips the text left to right, the way a teleprompter that reflects the screen in glass needs it, so the reflection reads the right way round.</p><h3>Is Cue on iPhone?</h3><p>Not yet. Cue is on Google Play for Android.</p></div>
+<h2>Guides</h2><div class=more><a href="../teleprompter-no-watermark/">A free Android teleprompter with no watermark<span>Record to camera with your script, free</span></a><a href="../voice-teleprompter-android/">A teleprompter that moves with your voice<span>A prompter that scrolls when you talk</span></a></div>
+<h2>More about Cue</h2><div class=more><a href="../compare/">How it compares<span>Cue compared with typical teleprompter apps</span></a><a href="../alternatives/">Alternatives<span>Alternatives to subscription teleprompter apps</span></a><a href="../faq/">Questions<span>11 answers</span></a><a href="../facts.txt">Plain-text facts<span>Price, platforms, what&#x27;s free, privacy</span></a></div>
+<script>(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var script = $("cue-script"), wpmIn = $("cue-wpm"), wpmOut = $("cue-wpm-out"), brackets = $("cue-brackets"),
+      wordsOut = $("cue-words"), timeOut = $("cue-time"), charsOut = $("cue-chars"), targets = $("cue-targets"),
+      mirror = $("cue-mirror"), size = $("cue-size"), preview = $("cue-preview");
+  var TARGETS = [[30, "30 seconds"], [60, "1 minute"], [180, "3 minutes"], [300, "5 minutes"]];
+  var WORD = /[0-9A-Za-zÀ-ɏͰ-ϿЀ-ӿ֐-׿؀-ۿऀ-ॿ぀-ヿ一-鿿가-힯]/;
+
+  function countWords(text) {
+    if (brackets.checked) text = text.replace(/\[[^\]]*\]/g, " ");
+    var parts = text.split(/\s+/), n = 0;
+    for (var i = 0; i < parts.length; i++) if (WORD.test(parts[i])) n++;
+    return n;
+  }
+
+  function fmt(seconds) {
+    seconds = Math.round(seconds);
+    var m = Math.floor(seconds / 60), s = seconds % 60;
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function update() {
+    var text = script.value, wpm = Number(wpmIn.value) || 150, words = countWords(text);
+    wpmOut.textContent = wpm;
+    wordsOut.textContent = words.toLocaleString();
+    charsOut.textContent = text.length.toLocaleString();
+    timeOut.textContent = fmt(words / wpm * 60);
+    var rows = "";
+    for (var i = 0; i < TARGETS.length; i++) {
+      var need = Math.round(wpm * TARGETS[i][0] / 60), diff = words - need, note;
+      if (!words) note = "";
+      else if (Math.abs(diff) <= Math.max(3, need * 0.05)) note = "About right";
+      else if (diff > 0) note = "Cut about " + diff.toLocaleString() + " words";
+      else note = "Add about " + (-diff).toLocaleString() + " words";
+      rows += "<tr><th scope=\"row\">" + TARGETS[i][1] + "</th><td>" + need.toLocaleString() + "</td><td>" + note + "</td></tr>";
+    }
+    targets.innerHTML = rows; // only numbers and fixed text, never the script itself
+    preview.textContent = text.trim() ? text : "Your script will show here.";
+  }
+
+  function look() {
+    preview.classList.toggle("mirror", mirror.checked);
+    preview.style.fontSize = size.value + "px";
+  }
+
+  script.addEventListener("input", update);
+  wpmIn.addEventListener("input", update);
+  brackets.addEventListener("change", update);
+  mirror.addEventListener("change", look);
+  size.addEventListener("input", look);
+  update();
+  look();
+})();
+</script>
+<footer><span>Cue: Teleprompter by Astro Labs AU</span><a href="https://play.google.com/store/apps/details?id=com.jared797.cue&amp;referrer=utm_source%3Dweb%26utm_medium%3Dcue-teleprompter-script-timer%26utm_campaign%3Dcompare" rel="noopener">Cue on Google Play</a><a href="../support.html">Support</a><a href="../privacy.html">Privacy</a><a href="../../">More apps</a></footer>
+</main></body></html>

@@ -1,0 +1,30 @@
+<section class="tool" aria-labelledby="tool-h">
+<h2 id="tool-h">Grid and outline previewer</h2>
+<p class="tool-note">Your photo is opened and drawn by this page in your browser. It is not uploaded anywhere.</p>
+<label class="file">Choose a photo from your device <input type="file" id="lg-file" accept="image/*"></label>
+<div class="tool-controls">
+ <label>Rows <input type="number" id="lg-rows" min="1" max="40" value="4" inputmode="numeric"></label>
+ <label>Columns <input type="number" id="lg-cols" min="1" max="40" value="4" inputmode="numeric"></label>
+ <label class="check"><input type="checkbox" id="lg-square" checked> Square cells (columns follow the rows)</label>
+ <label>Line colour <input type="color" id="lg-color" value="#e0245e"></label>
+ <label>Grid opacity <input type="range" id="lg-opacity" min="10" max="100" value="80"></label>
+ <label>Line width <input type="range" id="lg-width" min="1" max="8" value="2"></label>
+ <label class="check"><input type="checkbox" id="lg-labels" checked> Number the rows and columns</label>
+ <label>View
+  <select id="lg-view">
+   <option value="original">Original colours</option>
+   <option value="grey">Greyscale</option>
+   <option value="contrast">High contrast</option>
+   <option value="edges">Outline preview (edges)</option>
+  </select>
+ </label>
+ <label>Outline strength <input type="range" id="lg-edge" min="1" max="100" value="50"></label>
+</div>
+<p class="tool-status" id="lg-status" role="status">Pick a photo to start.</p>
+<canvas id="lg-canvas" width="800" height="600" aria-label="Your photo with a drawing grid"></canvas>
+<div class="tool-actions">
+ <button type="button" id="lg-download" disabled>Download PNG</button>
+ <button type="button" id="lg-print" disabled>Print photo with grid</button>
+ <button type="button" id="lg-blank">Print matching blank grid</button>
+</div>
+</section>

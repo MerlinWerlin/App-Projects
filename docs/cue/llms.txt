@@ -10,6 +10,7 @@
 - [FAQ](https://merlinwerlin.github.io/App-Projects/cue/faq/)
 - [A free Android teleprompter with no watermark](https://merlinwerlin.github.io/App-Projects/cue/teleprompter-no-watermark/)
 - [A teleprompter that moves with your voice](https://merlinwerlin.github.io/App-Projects/cue/voice-teleprompter-android/)
+- [Teleprompter script length and reading-time calculator (free browser tool)](https://merlinwerlin.github.io/App-Projects/cue/teleprompter-script-timer/): Word count, read time and words for 30 s to 5 min
 
 ## Stores
 - [Google Play (Android)](https://play.google.com/store/apps/details?id=com.jared797.cue)

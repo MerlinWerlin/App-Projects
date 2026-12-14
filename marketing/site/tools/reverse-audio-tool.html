@@ -1,0 +1,16 @@
+<section class="tool" aria-labelledby="tool-h">
+<h2 id="tool-h">Reverse audio player</h2>
+<p class="tool-note"><b>Your audio never leaves your device.</b> Recording, reversing and the WAV download all happen inside this browser tab. Nothing is uploaded, and nothing is kept after you close the page.</p>
+<div class="tool-actions">
+ <button type="button" id="bs-rec">Record from microphone</button>
+ <button type="button" id="bs-stop" disabled>Stop recording</button>
+</div>
+<label class="file">Or choose an audio file from your device <input type="file" id="bs-file" accept="audio/*"></label>
+<p class="tool-status" id="bs-status" role="status">Record a short line (up to 60 seconds) or pick an audio file.</p>
+<div class="tool-actions">
+ <button type="button" id="bs-play-rev" disabled>Play reversed</button>
+ <button type="button" id="bs-play-fwd" disabled>Play normal</button>
+ <button type="button" id="bs-halt" disabled>Stop playback</button>
+ <button type="button" id="bs-dl" disabled>Download reversed WAV</button>
+</div>
+</section>
