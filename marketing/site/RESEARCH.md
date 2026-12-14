@@ -138,3 +138,4 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
   6. Reddit brand accounts in weekly promo threads (r/SideProject, r/androidapps, r/BeginnerWoodWorking), following each sub's self-promo rules.
   Skipped: Google Business Profile (needs a physical location), load/sag figures (woodwork rule), Product price schema on the plans site (no prices).
 - Root homepage live (14 Dec 2026, Jared OK): repo MerlinWerlin/merlinwerlin.github.io, https://merlinwerlin.github.io/ with root robots.txt listing both sitemaps.
+- Fern & Fable decor site live (14 Dec 2026, Jared asked "also create these for our general etsy"): https://merlinwerlin.github.io/fernandfable/ , 31 URLs all 200, IndexNow 202, linked from the root homepage, root robots.txt and the plans home page. Source in marketing/decor-site/. Not yet in Search Console as its own property; Google finds it via the root robots.txt sitemap line.

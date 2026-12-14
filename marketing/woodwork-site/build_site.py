@@ -107,7 +107,7 @@ body = ("<h1>Woodworking plans by Fern &amp; Fable</h1><p class=lede>Step-by-ste
 ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Fern & Fable", "url": SITE,
        "sameAs": ["https://www.etsy.com/shop/fernfableau", "https://www.pinterest.com/fernandfableau/"]}
 body += '<h2><a href="timber-sizes-compared/">Timber sizes compared: US, Australia, UK and Europe</a></h2><p>Which local timber matches a 2x4, a 4x8 sheet or a 1x4, and which mattress sizes the bed plans use.</p>'
-body += '<p>Find every plan in the <a href="https://www.etsy.com/shop/fernfableau?utm_source=fernfable-site&amp;utm_medium=web&amp;utm_campaign=home" rel=noopener>Fern &amp; Fable Etsy shop</a> and new designs on <a href="https://www.pinterest.com/fernandfableau/" rel=noopener>Pinterest</a>.</p>'
+body += '<p>Find every plan in the <a href="https://www.etsy.com/shop/fernfableau?utm_source=fernfable-site&amp;utm_medium=web&amp;utm_campaign=home" rel=noopener>Fern &amp; Fable Etsy shop</a> and new designs on <a href="https://www.pinterest.com/fernandfableau/" rel=noopener>Pinterest</a>.</p> + '<p>We also make <a href="https://merlinwerlin.github.io/fernandfable/">handmade lanterns, fairy-door switch covers and bonsai pots</a>.</p>'
 urls.insert(0, page("", "Woodworking Plans (PDF) for Furniture, Records and Garden | Fern & Fable", "Step-by-step woodworking plans in PDF: record storage, garden benches and planters, beds and furniture. Metric and imperial editions.", body, [ORG]))
 def uses(*pats):
     hit = [p for p in plans if any(re.search(x, " ".join(p["editions"]), re.I) for x in pats)]
