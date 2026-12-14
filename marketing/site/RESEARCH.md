@@ -110,3 +110,17 @@ Method: about 30 web searches and page fetches on 10 Nov 2026. No Reddit or Goog
 - Free review queue: AlternativeTo says it holds several thousand apps and most "will not be looked at for a very long time". It offers paid priority review (US$25, or US$35 with their edits) per app. Declined each time: paying is Jared's call.
 - Pricing model / US price left blank (the form wants whole US dollars; not guessed).
 - Glaze not submitted (paused).
+
+## Free search push (14 Dec 2026)
+
+Search Console, 28 days: apps site 8 impressions, 0 clicks, avg position 20.9. Queries: "lonework app", "teleprompter cue", "how to project an image from your phone onto paper", "how to trace a drawing from phone". 9 app pages indexed. Plans site started getting impressions on 12 Dec.
+
+Second opinion from Gemini (Jared's account, chat "GitHub Pages SEO"). Used: browser micro-tools as "information gain", a page per real query, breadcrumbs, Organization sameAs to Etsy and Pinterest, a metric/imperial timber guide. Not used: Bing import (Jared removed Bing's Google access), shelf-sag and load figures (woodwork rule: no load claims), Product price/offers schema (no prices on the plans site).
+
+Done:
+- Apps site PR #377 (branch marketing/site-tools): free tools linework/tracing-grid-tool, cue/teleprompter-script-timer, backspin/reverse-audio-tool (all in-browser, nothing uploaded), plus guide linework/how-to-project-an-image-onto-paper. Needs Jared's OK to merge; then ping IndexNow for the 4 URLs and request indexing.
+- Plans site commit 131ca99: timber-sizes-compared/ (US vs AU vs UK vs EU timber and mattress sizes, linked from every plan's Editions), visible and JSON-LD breadcrumbs on plan pages, Organization schema with sameAs etsy.com/shop/fernfableau and pinterest.com/fernandfableau. 47 URLs, IndexNow 200. Builder copied to marketing/woodwork-site/build_site.py.
+- Google "Request indexing" (daily quota hit after 12): apps couch lg/roku/google-tv guides, linework phone-lightbox, cue voice-teleprompter, backspin party game, linework/compare, couch/compare; plans clothesline-plans, bed-plans, furniture-plans, timber-sizes-compared.
+- AlternativeTo: pricing filled on all 4 (one-time; US$ Backspin 1-2, Cue 2, Linework 2, Couch 2-3) and Ad-free + No registration ticked where offered. No "missing" items left. Still in the free queue; paid review declined.
+
+Next (free): request indexing for cue/compare, backspin/compare, faq pages and plan pages (about 10 a day); after #377 merges, request the 4 new pages. Needs Jared: new accounts on SaaSHub and Slant; whether pins should link to plan pages instead of Etsy (Etsy is the sale, so left as is).

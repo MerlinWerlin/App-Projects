@@ -78,17 +78,21 @@ for p in plans:
     ins = "".join(f"<li>{E(b)}</li>" for b in p["inside"])
     eds = "".join(f"<li>{E(b)}</li>" for b in p["editions"])
     desc = f"{p['title']} woodworking plan (PDF): {p['intro'][:120].rsplit(' ',1)[0]}..."
-    body = f"""<h1>{E(p['title'])} woodworking plan</h1>
+    body = f"""<p class=cap><a href="../../">All plans</a> &rsaquo; <a href="../../{p['cat'][0]}/">{E(p['cat'][1])}</a></p><h1>{E(p['title'])} woodworking plan</h1>
 <img class=hero src="../../img/{p['slug']}.jpg" alt="{E(p['title'])}, AI rendering of the finished design"><p class=cap>AI rendering of the finished design.</p>
 <p class=lede>{E(p['intro'])}</p>
 <a class=btn href="{E(p['etsy'])}" rel=noopener>See the plan and price on Etsy</a>
 {f'<h2>At a glance</h2><dl>{dl}</dl>' if dl else ''}
 {f'<h2>{E(p["insideH"])}</h2><ul>{ins}</ul>' if ins else ''}
-{f'<h2>Editions</h2><ul>{eds}</ul>' if eds else ''}
+{f'<h2>Editions</h2><ul>{eds}</ul><p>Not sure which edition matches your local timber? See <a href="../../timber-sizes-compared/">timber sizes compared: US, Australia, UK and Europe</a>.</p>' if eds else ''}
 <a class=btn href="{E(p['etsy'])}" rel=noopener>Get the {E(p['title'])} plan on Etsy</a>
 <h2>More {E(p['cat'][1][0].lower()+p['cat'][1][1:])}</h2>{cards([s for s in p['cat'][4] if s != p['slug']][:6], '../../')}"""
     ld = [{"@context": "https://schema.org", "@type": "Product", "name": f"{p['title']} woodworking plan (PDF)", "description": p["intro"],
-           "image": f"{SITE}img/{p['slug']}.jpg", "brand": {"@type": "Brand", "name": "Fern & Fable"}, "url": p["url"]}]
+           "image": f"{SITE}img/{p['slug']}.jpg", "brand": {"@type": "Brand", "name": "Fern & Fable"}, "url": p["url"]},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Fern & Fable plans", "item": SITE},
+            {"@type": "ListItem", "position": 2, "name": p["cat"][1], "item": f"{SITE}{p['cat'][0]}/"},
+            {"@type": "ListItem", "position": 3, "name": p["title"], "item": f"{SITE}plans/{p['slug']}/"}]}]
     urls.append(page(f"plans/{p['slug']}/", f"{p['title']} Woodworking Plan (PDF) | Fern & Fable", desc, body, ld, f"img/{p['slug']}.jpg"))
 for path, h1, sub, desc, slugs in CATS:
     body = f"<h1>{E(h1)}</h1><p class=lede>{E(desc)} Each plan is a step-by-step PDF with a shopping list, cut list and drawings, sold on Etsy.</p>{cards(slugs, '../')}"
@@ -100,7 +104,48 @@ urls.append(page("beginner-woodworking-plans/", "Beginner Woodworking Plans (PDF
 body = ("<h1>Woodworking plans by Fern &amp; Fable</h1><p class=lede>Step-by-step PDF plans for furniture, record storage and garden projects. "
         "Most come in editions sized to the timber sold in your country, in inches or millimetres.</p>" +
         "".join(f'<h2><a href="{c[0]}/">{E(c[1])}</a></h2>{cards(c[4], "")}' for c in CATS))
-urls.insert(0, page("", "Woodworking Plans (PDF) for Furniture, Records and Garden | Fern & Fable", "Step-by-step woodworking plans in PDF: record storage, garden benches and planters, beds and furniture. Metric and imperial editions.", body))
+ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Fern & Fable", "url": SITE,
+       "sameAs": ["https://www.etsy.com/shop/fernfableau", "https://www.pinterest.com/fernandfableau/"]}
+body += '<h2><a href="timber-sizes-compared/">Timber sizes compared: US, Australia, UK and Europe</a></h2><p>Which local timber matches a 2x4, a 4x8 sheet or a 1x4, and which mattress sizes the bed plans use.</p>'
+body += '<p>Find every plan in the <a href="https://www.etsy.com/shop/fernfableau?utm_source=fernfable-site&amp;utm_medium=web&amp;utm_campaign=home" rel=noopener>Fern &amp; Fable Etsy shop</a> and new designs on <a href="https://www.pinterest.com/fernandfableau/" rel=noopener>Pinterest</a>.</p>'
+urls.insert(0, page("", "Woodworking Plans (PDF) for Furniture, Records and Garden | Fern & Fable", "Step-by-step woodworking plans in PDF: record storage, garden benches and planters, beds and furniture. Metric and imperial editions.", body, [ORG]))
+def uses(*pats):
+    hit = [p for p in plans if any(re.search(x, " ".join(p["editions"]), re.I) for x in pats)]
+    return ", ".join(f'<a href="../plans/{p["slug"]}/">{E(p["title"])}</a>' for p in hit[:8]) or "-"
+ROWS = [
+ ("2x4 (actual 1.5 × 3.5 in)", "90 × 45 mm (MGP10 or treated pine)", "47 × 100 mm, or 38 × 89 mm CLS", "44 × 94 mm planed", [r"2x4", r"90 × 45"]),
+ ("2x3", "70 × 35 mm", "44 × 69 mm planed", "44 × 69 mm planed spruce", [r"2x3", r"70 × 35"]),
+ ("2x6", "140 × 45 mm", "47 × 150 mm", "planed timber of about 44 × 144 mm", [r"2x6", r"140 × 45"]),
+ ("4x4 post", "90 × 90 mm post", "100 × 100 or 75 × 75 mm post", "90 × 90 or 70 × 70 mm post", [r"4x4", r"90 × 90"]),
+ ("2x2", "42 × 42 mm", "44 × 44 mm", "44 × 44 mm", [r"2x2", r"42 × 42"]),
+ ("1x4 board", "90 × 19 mm DAR pine", "18 × 94 mm PAR", "24 × 94 mm", [r"1x4", r"90 × 19"]),
+ ("1x6 board", "140 × 19 mm dressed pine", "18 × 144 mm PAR", "18 × 140 mm planed", [r"1x6", r"140 × 19"]),
+ ("1x2 strip", "42 × 19 mm DAR pine", "18 × 44 mm PAR", "24 × 44 mm", [r"1x2", r"42 × 19"]),
+ ("4 × 8 ft sheet of 3/4 in plywood", "2400 or 2440 × 1200/1220 mm, 18 mm", "2440 × 1220 mm, 18 mm", "2500 × 1250 mm, 18 mm", [r"4 × 8 ft", r"2440 × 1220", r"2400 × 1200"]),
+ ("3/4 in × 16 in edge-glued panel", "18 × 405 mm laminated pine panel", "18 × 400 mm pine furniture board", "18 mm glued spruce or pine panel", [r"edge-glued", r"laminated pine panel"]),
+ ("8 ft length", "2.4 m length", "2.4 m length", "2.5 m length", []),
+]
+tb = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td><td>{E(d)}</td><td>{uses(*pt) if pt else '-'}</td></tr>" for a, b, c, d, pt in ROWS)
+MAT = [("King", "US King 76 × 80 in", "Australian King 1830 × 2030 mm", "UK Super King 180 × 200 cm (a UK King is 150 × 200 cm)"),
+       ("Single / twin", "US Twin 38 × 75 in", "Australian Single 920 × 1880 mm", "UK Single 90 × 190 cm")]
+mb = "".join(f"<tr><td>{a}</td><td>{E(b)}</td><td>{E(c)}</td><td>{E(d)}</td></tr>" for a, b, c, d in MAT)
+TS = "<style>table{border-collapse:collapse;width:100%;font:15px system-ui,sans-serif;background:#fff}td,th{border:1px solid #e3dccf;padding:6px 8px;text-align:left;vertical-align:top}.tw{overflow-x:auto}</style>"
+body = (TS + "<h1>Timber sizes compared: US, Australia, UK and Europe</h1>"
+ "<p class=lede>Most woodworking plans online are written for US lumber. A US 2x4 isn't sold in Australia, the UK or Germany, so here is what to buy instead, "
+ "and which size each Fern &amp; Fable plan edition is drawn for.</p>"
+ "<h2>Why the numbers don't match</h2><p>US lumber is named by its rough-sawn size, so a 2x4 is really about 1.5 × 3.5 inches (38 × 89 mm). "
+ "Australia, the UK and Europe sell timber by its metric size, and each market has its own common sizes: 90 × 45 mm in Australia, 47 × 100 mm or 38 × 89 mm CLS in the UK, "
+ "and 44 × 94 mm planed timber in much of Europe. They are close but not identical, so a cut list written for one country can come out a few millimetres off in another. "
+ "That is why each plan comes in separate editions with the measurements worked out for the local timber.</p>"
+ "<h2>Common timber sizes side by side</h2><div class=tw><table><tr><th>US (inches)</th><th>Australia (Bunnings, Mitre 10)</th><th>UK (Wickes, B&amp;Q)</th><th>Europe / Germany (OBI, Hornbach)</th><th>Plans that use it</th></tr>" + tb + "</table></div>"
+ "<p class=cap>These are the common equivalents used in the plan editions. Stock varies by store, so check what your local yard carries.</p>"
+ "<h2>Bed and mattress sizes</h2><p>The bed plans are sized to each country's mattress, because a King is a different size in each place.</p><div class=tw><table><tr><th></th><th>US</th><th>Australia</th><th>UK</th></tr>" + mb + "</table></div>"
+ "<h2>Which edition should I pick?</h2><ul><li><b>US</b> (also suits Canada): inches and US lumber names.</li><li><b>Australia</b> (also suits New Zealand): millimetres and Bunnings / Mitre 10 sizes.</li>"
+ "<li><b>UK</b> (also suits Ireland): millimetres and UK timber sizes.</li><li><b>Europe (in English)</b>: millimetres and European planed timber.</li><li><b>Deutsch</b>: fully in German, with German timber names.</li></ul>"
+ "<p>Each plan page lists its editions. <a href=\"../\">Browse all plans</a> or start with the <a href=\"../beginner-woodworking-plans/\">beginner plans</a>.</p>")
+art = {"@context": "https://schema.org", "@type": "Article", "headline": "Timber sizes compared: US, Australia, UK and Europe", "author": {"@type": "Organization", "name": "Fern & Fable"}, "url": f"{SITE}timber-sizes-compared/"}
+urls.append(page("timber-sizes-compared/", "Timber Sizes Compared: US 2x4 vs Australia, UK and Europe | Fern & Fable",
+                 "What to buy instead of a US 2x4, 1x4 or 4x8 sheet in Australia, the UK and Europe, with mattress sizes for bed plans.", body, [art]))
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf8")
 KEY = "312b0e34adcbf754230d51cadef7735b"
 (OUT / f"{KEY}.txt").write_text(KEY, encoding="utf8")

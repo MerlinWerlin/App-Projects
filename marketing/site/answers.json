@@ -332,6 +332,137 @@
        "No. Lightbox mode uses only the screen."
       ]
      ]
+    },
+    {
+     "path": "how-to-project-an-image-onto-paper/",
+     "blurb": "What works, since a phone can't project onto paper",
+     "title": "How to project an image from your phone onto paper (and what works instead) | Linework",
+     "metaDesc": "A phone can't project onto paper by itself. Four ways to get a picture from your phone onto paper: camera overlay tracing, phone lightbox, grid method or a projector.",
+     "h1": "How to project an image from your phone onto paper",
+     "intro": "Short answer: an ordinary phone has no projector built in, so it can't throw an image onto paper, and no app can add one. What you can do is get the picture onto paper another way. Here are four methods that work, from the quickest with just a phone to the setup for big wall pieces.",
+     "sections": [
+      [
+       "1. Trace through the camera view",
+       "A camera overlay tracing app such as Linework shows your picture on the phone screen on top of the live camera view of your paper. You look at the screen and draw along the lines with your pencil on the real paper underneath. Nothing is projected; your hand follows the lines you see on the screen."
+      ],
+      [
+       "Steps: camera overlay",
+       [
+        "Open your photo in Linework.",
+        "Stand the phone securely above the paper with the camera looking down: a glass, a stack of books or a phone stand works.",
+        "Move, resize and rotate the picture until it sits where you want it on the page.",
+        "Lower the opacity until you can see the picture and your pencil tip together.",
+        "Turn on picture lock and touch lock so the picture stays put while your hand is near the screen.",
+        "Trace the big shapes first, then the details, checking the screen as you go."
+       ]
+      ],
+      [
+       "2. Use the phone as a lightbox",
+       "For small drawings, lay thin paper straight on the screen and trace the lines that show through. Linework's lightbox mode does this with no camera needed. It suits pictures about the size of your screen."
+      ],
+      [
+       "Steps: phone lightbox",
+       [
+        "Open the picture in lightbox mode and turn the screen brightness up.",
+        "Use picture lock and touch lock so the image can't move while paper rests on the screen.",
+        "Lay thin paper, such as tracing paper or printer paper, over the screen. Hold it, or use a little low-tack tape at the edges.",
+        "Trace gently with a pencil. Pressing hard can dent the paper and isn't kind to the screen.",
+        "Dim the room if the lines are hard to see through the paper."
+       ]
+      ],
+      [
+       "3. The grid method",
+       "Draw a grid over the picture and a matching grid on your paper, then copy one square at a time. It needs no special app and works at any size. The free grid tool on this site puts a grid on your photo in the browser and prints a matching blank grid for your paper."
+      ],
+      [
+       "4. A real projector",
+       "If you truly need the image projected, for a mural or a large canvas, you need a projector: a small portable projector connected to your phone, or a projector made for artists. Darken the room, fix the projector and the surface so neither moves, and trace the projected lines. It costs more and takes more setting up than the phone-only methods."
+      ],
+      [
+       "Which one should you pick?",
+       "For a drawing on an ordinary sheet of paper, camera overlay tracing is the quickest with just a phone. For small pieces with clean lines, the lightbox is the simplest. For practising proportions or working big without equipment, use a grid. For walls and large canvases, use a projector."
+      ],
+      [
+       "What it costs",
+       "Tracing your own photos with every Linework tracing tool is free, with no ads, including lightbox mode and the grid. Linework Plus is a one-time A$2.99 for 1,900+ templates and photo to outline, with a free 14-day trial that does not charge when it ends."
+      ]
+     ],
+     "faq": [
+      [
+       "Can my phone project an image onto paper?",
+       "No. Ordinary phones don't have a projector built in, and an app can't add one. Tracing apps show the picture on your screen instead, either over the camera view of your paper or under thin paper laid on the screen."
+      ],
+      [
+       "Is there an app that projects an image onto paper?",
+       "Not literally. Apps described as projecting show the picture on your screen over the camera view of your paper, so it looks as if the image is on the page while you draw. Linework works this way and says so plainly."
+      ],
+      [
+       "How do I trace a drawing from my phone?",
+       "Either stand the phone above the paper and trace while watching the camera view with the picture on top, or lay thin paper over the screen in lightbox mode and trace the lines that show through."
+      ],
+      [
+       "What paper works for tracing on a phone screen?",
+       "Thin paper, such as tracing paper or ordinary printer paper. Thick drawing paper blocks too much light for lightbox tracing; for thick paper use camera overlay tracing, the grid method or a projector."
+      ],
+      [
+       "Can I trace onto a canvas or a wall?",
+       "Yes, with camera overlay tracing for smaller pieces, the grid method, or a projector for large ones. None of these need light to shine through the surface."
+      ]
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "path": "tracing-grid-tool/",
+     "widget": "tracing-grid-tool",
+     "appName": "Photo grid and outline previewer",
+     "category": "DesignApplication",
+     "blurb": "Put a drawing grid on any photo, in your browser",
+     "title": "Free photo grid tool for drawing: grid and outline previewer | Linework",
+     "metaDesc": "Put a drawing grid on your photo, preview it in greyscale, high contrast or outline, then print or download it. Free, runs in your browser, nothing uploaded.",
+     "h1": "Free photo grid and outline previewer for drawing",
+     "intro": "Choose a photo, set the rows and columns, and see it with a drawing grid on top. Switch to greyscale, high contrast or an outline preview to see the shapes more clearly, then download or print it. Everything happens in your browser; the photo is never uploaded.",
+     "sections": [
+      [
+       "How the grid method works",
+       [
+        "Put a grid over your reference photo. This tool does that part.",
+        "Draw the same number of rows and columns lightly on your paper. The squares on paper must have the same proportions as the squares on the photo; Print matching blank grid makes this easy.",
+        "Copy one square at a time: look at where lines enter and leave each square, and draw them in the matching square on the paper.",
+        "Work from the big shapes to the small details, then rub out the grid lines."
+       ]
+      ],
+      [
+       "Tips",
+       "More squares means more accuracy but more lines to rub out: 4 to 6 rows suits a simple subject, 8 or more suits a face or a detailed scene. Greyscale and high contrast help you judge light and dark. If the grid is hard to see, change the line colour or raise the opacity."
+      ],
+      [
+       "What this tool doesn't do",
+       "It is a preview and printing aid. It can't put the image onto your paper, and the outline preview is a simple edge filter rather than finished line art, so busy photos give busy outlines."
+      ]
+     ],
+     "cta": [
+      "Trace it onto paper with your phone",
+      "If you'd rather trace than grid, Linework shows your photo over your phone's live camera view so you can draw it onto real paper with your own pencil, or turns the screen into a lightbox so you can trace through thin paper laid on it. The grid, mirror, picture lock and touch lock are free tools in the app, and photo to outline (Linework Plus, or the free 14-day trial) turns a photo into line art on the phone."
+     ],
+     "faq": [
+      [
+       "Is my photo uploaded?",
+       "No. The page reads the photo with your browser and draws it on your screen. It isn't sent to us or anyone else, and it's gone when you close the tab."
+      ],
+      [
+       "How many squares should I use?",
+       "Start with 4 to 6 rows for a simple subject. Use more for faces and detailed scenes, where small mistakes in proportion show."
+      ],
+      [
+       "Why don't my squares on paper match?",
+       "The grid on paper must have the same proportions as the grid on the photo. Use Print matching blank grid, or keep Square cells on and draw square cells on your paper too."
+      ],
+      [
+       "Does it work on a phone?",
+       "Yes, in a current phone browser. To trace with the phone itself, Linework is on iPhone and Android."
+      ]
+     ]
     }
    ]
   },
@@ -604,6 +735,65 @@
       [
        "Will Voice Follow work on my phone?",
        "It needs compatible on-device speech recognition and the language installed. Voice Pace doesn't rely on recognising words, so try both during the trial."
+      ]
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "path": "teleprompter-script-timer/",
+     "widget": "teleprompter-script-timer",
+     "appName": "Teleprompter script timer",
+     "category": "UtilitiesApplication",
+     "blurb": "Word count, read time and words for 30 s to 5 min",
+     "title": "Teleprompter script timer: word count and reading time calculator | Cue",
+     "metaDesc": "Paste a script to see its word count and read time at your pace, how many words fit 30 seconds to 5 minutes, and a mirrored preview. Free, runs in your browser.",
+     "h1": "Teleprompter script length and reading-time calculator",
+     "intro": "Paste your script to see how long it takes to read aloud. Set your speaking pace, check how many words fit a 30-second, 1-, 3- or 5-minute slot, and preview the text mirrored as it would look on teleprompter glass. The script stays in your browser.",
+     "sections": [
+      [
+       "How the estimate works",
+       "Read time is the word count divided by your speaking pace. A common rule of thumb for speaking to camera is around 150 words per minute, so the calculator starts there. Your own pace may differ: read aloud for one minute, count the words, and set the slider to that number."
+      ],
+      [
+       "Rough word counts at 150 words per minute",
+       [
+        "30 seconds: about 75 words",
+        "1 minute: about 150 words",
+        "3 minutes: about 450 words",
+        "5 minutes: about 750 words"
+       ]
+      ],
+      [
+       "Tips for fitting a time slot",
+       [
+        "Write for the ear: short sentences are easier to read aloud without stumbling.",
+        "Leave room for pauses and emphasis; a script that is exactly on time on paper often runs a little long.",
+        "Put stage directions in [square brackets] so they don't count towards the time.",
+        "Do a timed read-through before you record."
+       ]
+      ]
+     ],
+     "cta": [
+      "Read it from a teleprompter on your phone",
+      "Cue is a teleprompter for Android phones. Paste or import your script, set the scrolling speed and text size, mirror or flip the text for a teleprompter rig, and record takes with the words near the camera and no watermark. Cue Plus adds Voice Pace, which moves the script while you talk and waits when you pause."
+     ],
+     "faq": [
+      [
+       "Is my script uploaded or saved?",
+       "No. The counting happens in your browser. Nothing is sent anywhere or saved, so keep a copy of your script before you close the tab."
+      ],
+      [
+       "How many words is a 60-second script?",
+       "At 150 words per minute, about 150 words. At a slower 120 words per minute, about 120. Set the slider to your own pace for a closer estimate."
+      ],
+      [
+       "What does the mirror preview do?",
+       "It flips the text left to right, the way a teleprompter that reflects the screen in glass needs it, so the reflection reads the right way round."
+      ],
+      [
+       "Is Cue on iPhone?",
+       "Not yet. Cue is on Google Play for Android."
       ]
      ]
     }
@@ -881,6 +1071,68 @@
       [
        "Can we share the funniest attempts?",
        "Yes. Save takes and share a four-part clip: the original, the backwards version, your copy and your copy flipped."
+      ]
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "path": "reverse-audio-tool/",
+     "widget": "reverse-audio-tool",
+     "appName": "Reverse audio tool",
+     "category": "MultimediaApplication",
+     "blurb": "Record or pick a clip, hear it backwards, save a WAV",
+     "title": "Reverse your voice online: free reverse audio tool | Backspin",
+     "metaDesc": "Record your voice or pick an audio file, play it backwards, replay it normally and download the reversed WAV. Free, in your browser; audio never leaves your device.",
+     "h1": "Reverse your voice online",
+     "intro": "Record a short line with your microphone, or choose an audio file, and hear it played backwards. Replay it normally to compare, and download the reversed version as a WAV file. It all runs in your browser: your audio never leaves your device.",
+     "sections": [
+      [
+       "How to use it",
+       [
+        "Press Record from microphone and allow microphone access when your browser asks.",
+        "Say a short line, then press Stop recording. Recording stops by itself after 60 seconds.",
+        "Press Play reversed to hear it backwards, or Play normal to hear the original.",
+        "Press Download reversed WAV to save the backwards version to your device."
+       ]
+      ],
+      [
+       "How it works",
+       "Your browser records the clip and decodes it into raw audio samples. The tool copies the samples in the opposite order, last to first, which is all reversing is. Playback and the WAV file both use that reversed copy. No server is involved, so nothing is uploaded and nothing is kept after you close the tab."
+      ],
+      [
+       "Try the reverse challenge",
+       [
+        "Record a short phrase and play it reversed.",
+        "Listen a few times and copy the backwards sound with your own voice.",
+        "Record your copy and play it reversed. If you copied it well, your original phrase comes back."
+       ]
+      ],
+      [
+       "If recording doesn't work",
+       "Your browser needs permission to use the microphone. If you blocked it, allow the microphone in your browser's site settings and reload the page. You can always choose an audio file instead."
+      ]
+     ],
+     "cta": [
+      "Play it as a scored game",
+      "Backspin turns this into a reverse-voice party game for Android: say a short line, hear it backwards, copy the backwards sound, and Backspin flips your copy forwards and scores how close it is. There's a quick round, a daily challenge, freestyle and party mode, and you can loop or slow down the backwards clip while you practise. The first 10 scored rounds are free with everything switched on; Backspin Plus is optional, a one-time A$1.99 for unlimited rounds."
+     ],
+     "faq": [
+      [
+       "Is my recording uploaded?",
+       "No. Recording, reversing and the download all happen inside your browser on your device. Nothing is sent to us or anyone else."
+      ],
+      [
+       "What audio files can I use?",
+       "Any audio file your browser can play, up to 50 MB. MP3, WAV and M4A files usually work."
+      ],
+      [
+       "Why does my reversed voice sound so strange?",
+       "Each sound in a word has a start and a fade. Reversed, they swap places, so even simple words become hard to recognise. That's what makes copying them a fun challenge."
+      ],
+      [
+       "Is Backspin on iPhone?",
+       "Not yet. Backspin is on Google Play for Android."
       ]
      ]
     }

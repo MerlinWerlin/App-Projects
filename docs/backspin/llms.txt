@@ -10,6 +10,7 @@
 - [FAQ](https://merlinwerlin.github.io/App-Projects/backspin/faq/)
 - [How to do the reverse singing challenge](https://merlinwerlin.github.io/App-Projects/backspin/reverse-singing-challenge/)
 - [A reverse singing party game for groups](https://merlinwerlin.github.io/App-Projects/backspin/reverse-singing-party-game/)
+- [Reverse your voice online (free browser tool)](https://merlinwerlin.github.io/App-Projects/backspin/reverse-audio-tool/): Record or pick a clip, hear it backwards, save a WAV
 
 ## Stores
 - [Google Play (Android)](https://play.google.com/store/apps/details?id=com.jared797.backspin)

@@ -10,6 +10,9 @@ https://merlinwerlin.github.io/App-Projects/<slug>/):
   faq/index.html      every question, with FAQPage structured data
   facts.txt           plain-text facts (price, platforms, what's free, privacy) for people and AI crawlers
   llms.txt            short index of the above for language-model crawlers
+  <guide>/            one page per answers.json "guides" entry
+  <tool>/             free in-browser tools from answers.json "tools": markup, script and CSS in
+                      marketing/site/tools/ (static HTML + vanilla JS; nothing is uploaded, no network calls)
 
 and at the site root: index.html (app list), llms.txt, sitemap.xml, robots.txt, .nojekyll.
 
@@ -28,6 +31,7 @@ DOCS = ROOT / "docs"
 SITE = REG["site"].rstrip("/") + "/"
 E = html.escape
 PUBLISHER = ANS["publisher"]
+TOOLS_DIR = ROOT / "marketing" / "site" / "tools"
 
 
 def img(src, dst, width):
@@ -127,7 +131,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 SECTIONS = [("", "Overview"), ("compare/", "Compare"), ("alternatives/", "Alternatives"), ("faq/", "FAQ"), ("facts.txt", "Facts")]
 
 
-def doc(a, x, sub, title, desc, body, lds, og_image):
+def doc(a, x, sub, title, desc, body, lds, og_image, head_extra=""):
     """One HTML page. sub is the path below docs/<slug>/ ('' for the product page)."""
     slug = a["slug"]
     url = f"{SITE}{slug}/{sub}"
@@ -150,7 +154,7 @@ def doc(a, x, sub, title, desc, body, lds, og_image):
 <link rel="alternate" type="text/plain" href="{SITE}{slug}/facts.txt" title="{E(a['name'])} facts">
 {smart}
 {FONTS}
-<style>{css}</style>
+<style>{css}</style>{head_extra}
 {ld}
 </head><body><main class=w>
 <nav class=top aria-label="{E(a['name'])} pages">{nav}<a href="{up}../">More apps</a></nav>
@@ -223,6 +227,30 @@ def guides_block(x, here):
         f'<a href="{up}{g["path"]}">{E(g["h1"])}<span>{E(g.get("blurb", ""))}</span></a>' for g in gs) + "</div>"
 
 
+def tools_block(x, here):
+    ts = [t for t in x.get("tools", []) if t["path"] != here]
+    if not ts:
+        return ""
+    up = "../" if here else ""
+    return "<h2>Free tools</h2><div class=more>" + "".join(
+        f'<a href="{up}{t["path"]}">{E(t["h1"])}<span>{E(t.get("blurb", ""))}</span></a>' for t in ts) + "</div>"
+
+
+def tool_ld(t, url):
+    return {"@context": "https://schema.org", "@type": "WebApplication", "name": t["appName"], "url": url,
+            "description": t["metaDesc"], "applicationCategory": t["category"], "operatingSystem": "Any (browser)",
+            "browserRequirements": "Requires JavaScript and a current web browser",
+            "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"},
+            "publisher": {"@type": "Organization", "name": PUBLISHER["name"], "url": SITE}}
+
+
+def sections_html(sections):
+    out = ""
+    for h, v in sections:
+        out += f"<h2>{E(h)}</h2>" + (("<ol class=kinds>" + "".join(f"<li>{E(i)}</li>" for i in v) + "</ol>") if isinstance(v, list) else f"<p class=lede>{E(v)}</p>")
+    return out
+
+
 def header(a, h1, sub):
     up = "../" if sub else ""
     return (f'<header><img src="{up}img/icon.png" alt="{E(a["name"])} app icon" width="80" height="80">'
@@ -272,7 +300,7 @@ def build_app(a):
 <p class=muted>Checked against public store listings on {E(checked)}. <a href="compare/">How we compared</a>.</p>
 <h2>Questions</h2>{faq_short}
 <p><a href="faq/">All {len(x['faq'])} questions</a></p>
-{guides_block(x, '')}<h2>More about {E(a['name'])}</h2>{more_links(x, '')}"""
+{tools_block(x, '')}{guides_block(x, '')}<h2>More about {E(a['name'])}</h2>{more_links(x, '')}"""
     write(out / "index.html", doc(a, x, "", f"{a['storeName'] or a['name']}: {x['titleTail']}", x["metaDesc"], body,
                                   [app, faq_ld(base, x["faq"][:6])], og))
 
@@ -323,9 +351,7 @@ def build_app(a):
     # Guides: one page per search people make (answers.json "guides")
     for g in x.get("guides", []):
         gp = g["path"]
-        secs = ""
-        for h, v in g["sections"]:
-            secs += f"<h2>{E(h)}</h2>" + (("<ol class=kinds>" + "".join(f"<li>{E(i)}</li>" for i in v) + "</ol>") if isinstance(v, list) else f"<p class=lede>{E(v)}</p>")
+        secs = sections_html(g["sections"])
         gfaq = "".join(f"<h3>{E(q)}</h3><p>{E(ans)}</p>" for q, ans in g.get("faq", []))
         body = f"""{header(a, g['h1'], gp)}
 <p class=lede>{E(g['intro'])}</p>
@@ -334,10 +360,34 @@ def build_app(a):
 <p class=price>{E(x['priceLine'])} {E(platforms_line(a, x))}</p>
 {('<h2>Questions</h2><div class=qa>' + gfaq + '</div>') if gfaq else ''}
 <div class=ctas>{store_buttons(a, slug + "-" + gp.strip("/") + "-end")}</div>
-{guides_block(x, gp)}
+{tools_block(x, gp)}{guides_block(x, gp)}
 <h2>More about {E(a['name'])}</h2>{more_links(x, gp)}"""
         lds = [app, crumbs(a, base, g["h1"], gp)] + ([faq_ld(base + gp, g["faq"])] if g.get("faq") else [])
         write(out / gp / "index.html", doc(a, x, gp, g["title"], g["metaDesc"], body, lds, og))
+
+    # Free tools: static HTML + vanilla JS that runs only in the visitor's browser (answers.json "tools")
+    tool_css = (TOOLS_DIR / "tools.css").read_text(encoding="utf-8") if x.get("tools") else ""
+    for t in x.get("tools", []):
+        tp = t["path"]
+        widget = (TOOLS_DIR / (t["widget"] + ".html")).read_text(encoding="utf-8")
+        js = (TOOLS_DIR / (t["widget"] + ".js")).read_text(encoding="utf-8")
+        assert "</script" not in js.lower(), t["widget"]
+        tfaq = "".join(f"<h3>{E(q)}</h3><p>{E(ans)}</p>" for q, ans in t.get("faq", []))
+        tag = slug + "-" + tp.strip("/")
+        body = f"""{header(a, t['h1'], tp)}
+<p class=lede>{E(t['intro'])}</p>
+{widget}
+{sections_html(t['sections'])}
+<h2>{E(t['cta'][0])}</h2><p class=lede>{E(t['cta'][1])}</p>
+<div class=ctas>{store_buttons(a, tag)}</div>
+<p class=price>{E(x['priceLine'])} {E(platforms_line(a, x))}</p>
+{('<h2>Questions</h2><div class=qa>' + tfaq + '</div>') if tfaq else ''}
+{tools_block(x, tp)}{guides_block(x, tp)}
+<h2>More about {E(a['name'])}</h2>{more_links(x, tp)}
+<script>{js}</script>"""
+        lds = [tool_ld(t, base + tp), crumbs(a, base, t["h1"], tp)] + ([faq_ld(base + tp, t["faq"])] if t.get("faq") else [])
+        write(out / tp / "index.html", doc(a, x, tp, t["title"], t["metaDesc"], body, lds, og,
+                                           head_extra=f"<style>{tool_css}</style>"))
 
     # Plain-text facts
     s = stores(a)
@@ -359,9 +409,11 @@ def build_app(a):
         f"# {a['storeName'] or a['name']}", "", f"> {x['oneLine']} {x['priceLine']}", "",
         "## Pages", f"- [Facts (plain text)]({base}facts.txt): price, platforms, what's free, privacy",
         f"- [Overview]({base})", f"- [{c['title']}]({base}compare/)", f"- [{al['title']}]({base}alternatives/)",
-        f"- [FAQ]({base}faq/)"] + [f"- [{g['h1']}]({base}{g['path']})" for g in x.get("guides", [])] + ["", "## Stores"] + [f"- [{n} ({p})]({u})" for n, p, u in s]) + "\n")
+        f"- [FAQ]({base}faq/)"] + [f"- [{g['h1']}]({base}{g['path']})" for g in x.get("guides", [])]
+        + [f"- [{t['h1']} (free browser tool)]({base}{t['path']}): {t['blurb']}" for t in x.get("tools", [])] + ["", "## Stores"] + [f"- [{n} ({p})]({u})" for n, p, u in s]) + "\n")
     pages = [base, base + "compare/", base + "alternatives/", base + "faq/"]
     pages += [base + g["path"] for g in x.get("guides", [])]
+    pages += [base + t["path"] for t in x.get("tools", [])]
     if (out / "ideas" / "index.html").exists():
         pages.append(base + "ideas/")
     return slug, pages
