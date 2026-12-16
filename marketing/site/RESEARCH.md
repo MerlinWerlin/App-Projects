@@ -139,3 +139,11 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
   Skipped: Google Business Profile (needs a physical location), load/sag figures (woodwork rule), Product price schema on the plans site (no prices).
 - Root homepage live (14 Dec 2026, Jared OK): repo MerlinWerlin/merlinwerlin.github.io, https://merlinwerlin.github.io/ with root robots.txt listing both sitemaps.
 - Fern & Fable decor site live (14 Dec 2026, Jared asked "also create these for our general etsy"): https://merlinwerlin.github.io/fernandfable/ , 31 URLs all 200, IndexNow 202, linked from the root homepage, root robots.txt and the plans home page. Source in marketing/decor-site/. Not yet in Search Console as its own property; Google finds it via the root robots.txt sitemap line.
+
+### Check-up (16 Dec 2026)
+- Link crawl of all four sites: 236 internal URLs, 0 broken; 24 Etsy product images all load. External failures were a DNS blip (Play links re-checked 200) and font preconnect hosts (expected).
+- Ran the three browser tools live: script timer (301 words -> 2:00, brackets skipped, target table right), grid tool (image loads, outline view and labelled grid draw), reverse tool (file decodes, downloaded WAV is the input reversed).
+- Search Console, 28 days: apps 38 impressions (was 8), avg position 17 (was 21), new queries "how to trace a picture from your phone to paper", "linework app". Plans 3 clicks / 24 impressions, all record-storage queries ("vinyl record storage plans pdf", "record player cabinet plans"); 4 plans pages indexed.
+- Improvement: every plans category page now has a compare table (plan, skill, finished size, from the listings); record storage page title now "DIY Record Storage Plans (PDF): Vinyl LP Towers, Racks, Consoles and Crates". Re-index requested; IndexNow 200 for the 5 category pages.
+- Indexing requested: the 4 new app pages (projector guide, grid tool, script timer, reverse tool) and record-storage-plans.
+- Play Console, 28 days: Linework 37 installs / 23 active, Cue 12 / 9, Backspin 7 / 3, no revenue. Linework and Backspin have changes "not yet sent for review" (16 Nov) - for Apps master / Jared.

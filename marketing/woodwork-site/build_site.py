@@ -94,9 +94,13 @@ for p in plans:
             {"@type": "ListItem", "position": 2, "name": p["cat"][1], "item": f"{SITE}{p['cat'][0]}/"},
             {"@type": "ListItem", "position": 3, "name": p["title"], "item": f"{SITE}plans/{p['slug']}/"}]}]
     urls.append(page(f"plans/{p['slug']}/", f"{p['title']} Woodworking Plan (PDF) | Fern & Fable", desc, body, ld, f"img/{p['slug']}.jpg"))
+CATTITLE = {"record-storage-plans": "DIY Record Storage Plans (PDF): Vinyl LP Towers, Racks, Consoles and Crates | Fern & Fable"}
+TS = "<style>table{border-collapse:collapse;width:100%;font:15px system-ui,sans-serif;background:#fff}td,th{border:1px solid #e3dccf;padding:6px 8px;text-align:left;vertical-align:top}.tw{overflow-x:auto}</style>"
 for path, h1, sub, desc, slugs in CATS:
-    body = f"<h1>{E(h1)}</h1><p class=lede>{E(desc)} Each plan is a step-by-step PDF with a shopping list, cut list and drawings, sold on Etsy.</p>{cards(slugs, '../')}"
-    urls.append(page(f"{path}/", f"{h1} (PDF) | Fern & Fable", desc, body))
+    rows = "".join(f'<tr><td><a href="../plans/{s}/">{E(by[s]["title"])}</a></td><td>{E(by[s]["skill"].split(".")[0])}</td><td>{E(by[s]["size"])}</td></tr>' for s in slugs)
+    table = f"<h2>Compare the {E(h1[0].lower()+h1[1:])}</h2><div class=tw><table><tr><th>Plan</th><th>Skill</th><th>Finished size</th></tr>{rows}</table></div><p class=cap>Sizes and skill levels are from each plan's Etsy listing. Most plans come in US, Australian, UK and European editions; see <a href=\"../timber-sizes-compared/\">timber sizes compared</a>.</p>"
+    body = f"{TS}<h1>{E(h1)}</h1><p class=lede>{E(desc)} Each plan is a step-by-step PDF with a shopping list, cut list and drawings, sold on Etsy.</p>{cards(slugs, '../')}{table}"
+    urls.append(page(f"{path}/", CATTITLE.get(path, f"{h1} (PDF) | Fern & Fable"), desc, body))
 beg = [p["slug"] for p in plans if p["beginner"]]
 body = ("<h1>Beginner woodworking plans</h1><p class=lede>These plans are marked Beginner in their Etsy listings. Each listing says which tools you need, "
         "so check the Skill line on the plan page before you start.</p>" + cards(beg, "../"))
