@@ -9,6 +9,7 @@ import { useReducedMotion } from 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { t } from '../src/i18n';
 import { AppStateProvider, useApp } from '../src/state/AppState';
+import { startRatingTracking } from '../src/state/rating';
 import { FONT, PROMPTER } from '../src/theme/theme';
 import { LaunchIntro } from '../src/ui/LaunchIntro';
 
@@ -20,6 +21,8 @@ try {
 }
 
 export default function RootLayout() {
+  // Counts app opens for the polite rating request (src/core/ratingPolicy.ts). Never shows anything itself.
+  useEffect(() => startRatingTracking(), []);
   const [fontsLoaded, fontError] = useFonts({
     AtkinsonHyperlegible_400Regular,
     AtkinsonHyperlegible_700Bold,
