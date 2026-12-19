@@ -22,6 +22,27 @@
       "env": {
         "SATCHEL_NATIVE": "1"
       }
+    },
+    "play-preview": {
+      "distribution": "internal",
+      "environment": "preview",
+      "env": {
+        "PLAY_VARIANT": "preview"
+      },
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "play-production": {
+      "distribution": "store",
+      "environment": "production",
+      "autoIncrement": true,
+      "env": {
+        "PLAY_VARIANT": "production"
+      },
+      "android": {
+        "buildType": "app-bundle"
+      }
     }
   },
   "submit": {

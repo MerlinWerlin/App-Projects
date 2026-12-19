@@ -2,9 +2,11 @@
 // (haptics, appearance), Reduce Motion, and the ready flag that holds the splash until prefs have loaded (no blank
 // first frame, and no flash of the wrong theme).
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { AccessibilityInfo, useColorScheme } from 'react-native';
+import { AccessibilityInfo, Platform, useColorScheme } from 'react-native';
 import { CATALOGS } from '../i18n/catalogs.ts';
+import { ANDROID_EN } from '../i18n/android.ts';
 import { makeT, type Lang, type T } from '../i18n/core.ts';
+import { setMapsOs } from '../core/mapLinks.ts';
 import { languageHintVisible, resolveLang, shippedLangs } from '../core/languageHint.ts';
 import { applySystemAppearance } from '../native/appearance.ts';
 import { loadJson, phoneLanguages, saveJson, setHapticsEnabled } from '../native/device.ts';
@@ -14,6 +16,9 @@ import { dark, light, type Theme } from '../theme/tokens.ts';
 export type Prefs = AppPrefs;
 const DEFAULT_PREFS: Prefs = DEFAULT_APP_PREFS;
 const PREFS_KEY = 'satchel.prefs.v1';
+// Android: Google Play / maps app / phone lock wording, and Google Maps links (iOS unchanged).
+const PLATFORM_TEXT = Platform.OS === 'android' ? ANDROID_EN : null;
+setMapsOs(Platform.OS);
 
 type AppState = {
   ready: boolean;
@@ -44,7 +49,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // seenBefore is what storage said at launch, so the line stays for this whole first session (until tapped).
   const [seenBefore, setSeenBefore] = useState(true);
   const [hintTapped, setHintTapped] = useState(false);
-  const t = useMemo(() => makeT(CATALOGS[lang] ?? null), [lang]);
+  const t = useMemo(() => makeT(CATALOGS[lang] ?? null, PLATFORM_TEXT), [lang]);
 
   useEffect(() => {
     let alive = true;
