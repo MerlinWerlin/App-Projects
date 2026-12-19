@@ -14,7 +14,7 @@ Draft only; R4 finalises copy and screenshot captions. "Couch" is a working titl
 
 Couch is a universal remote for the TVs and streaming players in your home. Every button is free, forever: power, d-pad, touchpad, keyboard, volume, channels, app launcher and as many TVs as you own. No ads, no trials, no weekly plans, no tracking.
 
-- Works over your Wi-Fi with TVs and players running Roku, Samsung Tizen, LG webOS and Google TV / Android TV, with Fire TV in beta.
+- Works over your Wi-Fi with TVs and players running Roku, Samsung Tizen, LG webOS and Google TV.
 - Fast: a persistent connection, auto-reconnect when you come back to the app, and Wake-on-LAN for TVs that support it.
 - Type with your phone's keyboard, swipe on the touchpad, open apps in one tap.
 - Simple mode: big power, volume, channel and home buttons for kids and grandparents.
