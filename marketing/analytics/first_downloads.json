@@ -16,6 +16,31 @@
   "notified": [
    "first"
   ],
-  "note": "First Android download for any app. Told to Jared in chat on 13 Nov (phone push is off). Next milestone: 10."
+  "note": "First Android download for any app. Told to Jared in chat on 13 Nov (phone push is off). Next milestone: 10.",
+  "latest": {
+   "date": "2026-12-19",
+   "installs": 8,
+   "period": "last_28d"
+  }
+ },
+ "googleplay:linework": {
+  "first_seen": "2026-12-19",
+  "installs_at_first_seen": 36,
+  "period": "last_28d (Play Console home, Device acquisitions)",
+  "notified": [
+   "first",
+   "10"
+  ],
+  "note": "First recorded on 19 Dec: the daily run hadn't logged Play readings since 13 Nov, so the real first install was earlier. Already past 10. Next milestone: 50."
+ },
+ "googleplay:cue": {
+  "first_seen": "2026-12-19",
+  "installs_at_first_seen": 13,
+  "period": "last_28d (Play Console home, Device acquisitions)",
+  "notified": [
+   "first",
+   "10"
+  ],
+  "note": "First recorded on 19 Dec (no Play reading logged since 13 Nov). Already past 10. Next milestone: 50."
  }
 }

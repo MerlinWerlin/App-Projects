@@ -40,6 +40,9 @@ PINS = [
  ("WW-P27", "z-brace-garden-gate", "upload-jpg/00-main-square.jpg", "Z-Brace Garden Gate", "For the gate posts you already have"),
  ("WW-P28", "cushion-deck-box", "upload-jpg/00-main-square.jpg", "Cushion Deck Box", "Light slatted storage for garden cushions"),
  ("WW-P29", "rolling-kitchen-island", "upload-jpg/00-main-square.jpg", "Rolling Kitchen Island", "Two slatted shelves, a pine top, locking castors"),
+ ("WW-P30", "tilted-record-cubby", "00-main-square.jpg", "Tilted Record Cubby", "A plywood LP box that leans back on X legs"),
+ ("WW-P31", "cat-nook-side-table", "00-main-square.jpg", "Cat Nook Side Table", "A bedside table with a cushioned cat nook inside"),
+ ("WW-P32", "log-store", "00-main-square.jpg", "Firewood Log Store", "Keeps a winter of firewood dry, with a kindling shelf"),
 ]
 
 def centred(d, y, text, font, fill, maxw=900):

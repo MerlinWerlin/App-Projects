@@ -70,7 +70,7 @@
   {
    "id": "co-r01",
    "app": "couch",
-   "file": "marketing/couch/media/2026-11-12/co-r01.mp4",
+   "file": "marketing/couch/media/2026-12-19/co-r01.mp4",
    "caption": "Your iPhone as the TV remote: Couch finds your TV on Wi-Fi, lets you type searches on your phone and switches TVs in one tap. Works with Roku, Samsung Tizen, LG webOS and Google TV / Android TV. Couch: TV Remote, on iPhone. Try it free for 7 days, then A$3.99 once. No ads, no subscription.",
    "hashtags": [
     "#tvremote",
@@ -79,11 +79,15 @@
     "#techtok"
    ],
    "tiktok": {
-    "status": "queued"
+    "status": "scheduled",
+    "date": "2026-12-21",
+    "time": "19:30",
+    "scheduled_on": "2026-12-19"
    },
    "instagram": {
     "status": "queued"
-   }
+   },
+   "note": "Re-rendered 19 Dec from the current Couch store screenshots (the 12 Nov set was replaced); not posted anywhere before."
   },
   {
    "id": "gl-r01",
@@ -105,6 +109,48 @@
     "url": "https://www.instagram.com/fernandfableau/reel/Df0Vxr2MPCE/",
     "posted": "2026-11-17",
     "deleted": "2026-11-17"
+   }
+  },
+  {
+   "id": "cu-r02",
+   "app": "cue",
+   "file": "marketing/cue/media/2026-12-19/cu-r02.mp4",
+   "caption": "Big, clear text that scrolls at a steady speed you choose. Cue: Teleprompter gives you unlimited scripts, mirror and flip, a countdown and recording with no watermark, all free. Optional Cue Plus adds Voice Pace, which scrolls while you talk. Now on Android, on Google Play.",
+   "hashtags": [
+    "#teleprompter",
+    "#contentcreator",
+    "#creatortips",
+    "#videotips"
+   ],
+   "tiktok": {
+    "status": "scheduled",
+    "date": "2026-12-23",
+    "time": "19:30",
+    "scheduled_on": "2026-12-19"
+   },
+   "instagram": {
+    "status": "queued"
+   }
+  },
+  {
+   "id": "bs-r02",
+   "app": "backspin",
+   "file": "marketing/backspin/media/2026-12-19/bs-r02.mp4",
+   "caption": "A new line to flip every day: say it, hear it backwards, then copy the backwards sound. Backspin flips your copy forwards and scores sound, rhythm and length. First 10 scored rounds free, no ads, no account. Backspin: Reverse Your Voice, now on Android, on Google Play.",
+   "hashtags": [
+    "#reversechallenge",
+    "#partygames",
+    "#dailychallenge",
+    "#gamenight"
+   ],
+   "tiktok": {
+    "status": "scheduled",
+    "date": "2026-12-25",
+    "time": "19:30",
+    "scheduled_on": "2026-12-19"
+   },
+   "instagram": {
+    "status": "queued"
    }
   }
  ],

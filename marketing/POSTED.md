@@ -44,6 +44,17 @@ from the apps' real store screenshots, so no AI label (TikTok gets the "Your bra
 | 2026-11-19 19:00 | Glaze | GL-T02 | Pastel Pink Cloud iPhone Home Screen: Aesthetic Theme With Widgets | App Store | scheduled (re-made 17 Nov with new image) | (URL once live) |
 | 2026-11-20 19:00 | Glaze | GL-T03 | How to Get Matching App Icons on iPhone (and Undo Them Later) | App Store | scheduled (re-made 17 Nov with new image) | (URL once live) |
 
+| 2026-12-20 19:00 | Couch | CO-T01 | Lost the TV Remote? Use Your iPhone: Couch TV Remote (No Subscription) | App Store | scheduled (run 19 Dec) | (URL once live) |
+| 2026-12-21 19:00 | Cue | CU-C03 | Teleprompter App for Android: Steady Scroll, Mirror Mode, No Watermark | Google Play | scheduled (run 19 Dec) | (URL once live) |
+| 2026-12-22 19:00 | Backspin | BS-B03 | Daily Reverse Voice Challenge: Say It, Hear It Backwards, Copy It | Backspin compare page | scheduled (run 19 Dec) | (URL once live) |
+| 2026-12-20 12:00 | Woodwork plan: tilted-record-cubby | WW-P30 | Tilted Record Cubby Plan: Plywood LP Storage Box on X Legs (PDF) | Etsy listing | scheduled (DIY Woodworking Plans, AI-modified on) | (URL once live) |
+| 2026-12-21 12:00 | Woodwork plan: cat-nook-side-table | WW-P31 | Cat Nook Side Table Plan: Plywood Cat Bed & Nightstand (PDF) | Etsy listing | scheduled (DIY Woodworking Plans, AI-modified on) | (URL once live) |
+| 2026-12-22 12:00 | Woodwork plan: log-store | WW-P32 | Firewood Log Store Plans: DIY Wood Shed With Kindling Shelf (PDF) | Etsy listing | scheduled (DIY Woodworking Plans, AI-modified on) | (URL once live) |
+
+19 Dec 2026: every pin scheduled 11 Nov-11 Dec that went live now has its pin URL in `marketing/analytics/posts.csv`
+(45 rows backfilled) and `pin_url` in its pins JSON. WW-P25 (tree bench) never went live: reschedule it. Pinterest had
+no pins scheduled 12-19 Dec (the daily run hadn't logged anything since mid-Nov).
+
 Open app-pin days to fill: 21 Nov onward (17, 19 and 20 Nov went to the Glaze launch) (the daily run fills them, rotating Cue and Backspin first
 because Linework already has five queued).
 
@@ -54,6 +65,9 @@ because Linework already has five queued).
 | 2026-11-10 | Cue | cu-r01 | Read your script right by the lens… | live | https://www.tiktok.com/@fernandfableau/video/7706268997020290324 |
 | 2026-11-10 | Backspin | bs-r01 | Say a line, hear it backwards… | live | https://www.tiktok.com/@fernandfableau/video/7706269324368989461 |
 | 2026-11-17 | Glaze | gl-r01 | Your whole iPhone Home Screen from one theme… | held: Jared pulled the store-screenshot images on 17 Nov; don't post this video | |
+| 2026-12-21 19:30 | Couch | co-r01 (re-rendered 19 Dec from current store shots) | Your iPhone as the TV remote… | scheduled (TikTok Studio, Your brand on, AI label off) | (URL once live) |
+| 2026-12-23 19:30 | Cue | cu-r02 | Big, clear text that scrolls at a steady speed… | scheduled (TikTok Studio, Your brand on, AI label off) | (URL once live) |
+| 2026-12-25 19:30 | Backspin | bs-r02 | A new line to flip every day… | scheduled (TikTok Studio, Your brand on, AI label off) | (URL once live) |
 
 ## Instagram (Reels)
 | Date (Sydney) | App | Item | Caption start | Status | URL |

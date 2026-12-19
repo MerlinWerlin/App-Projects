@@ -1,6 +1,57 @@
 [
-{"id":"BS-B01","style":"shot","image":"apps/backspin/store/jpg/ios/01-score.jpg","palette":"lilac","kicker":"Now on Android","title":"Say it. Hear it backwards. Copy it.","foot":["10 free rounds"],"branded":true,"hs":72,
- "link":"https://play.google.com/store/apps/details?id=com.jared797.backspin","pin_title":"Reverse Your Voice Challenge: Backspin (Free Party Game App)","desc":"Say a short line, hear it backwards, then try copying that sound. Backspin flips your attempt forwards and scores its sound, rhythm and length. Your first 10 scored rounds are free, with no ads or subscription. Now on Android."},
-{"id":"BS-B02","style":"shot","image":"apps/backspin/store/jpg/ios/05-party.jpg","palette":"butter","kicker":"Party game idea","title":"A backwards voice game for game night","foot":["Pass one phone"],"branded":true,"hs":70,
- "link":"https://play.google.com/store/apps/details?id=com.jared797.backspin","pin_title":"Funny Party Game for Friends and Family: Backwards Voice Challenge","desc":"Pass one phone around in party mode: everyone copies a line backwards and Backspin scores who sounds closest. Pick a daily challenge or play freestyle, then share a four-part clip of the funniest attempts. No account needed. Now on Android."}
+ {
+  "id": "BS-B01",
+  "style": "shot",
+  "image": "apps/backspin/store/jpg/ios/01-score.jpg",
+  "palette": "lilac",
+  "kicker": "Now on Android",
+  "title": "Say it. Hear it backwards. Copy it.",
+  "foot": [
+   "10 free rounds"
+  ],
+  "branded": true,
+  "hs": 72,
+  "link": "https://play.google.com/store/apps/details?id=com.jared797.backspin",
+  "pin_title": "Reverse Your Voice Challenge: Backspin (Free Party Game App)",
+  "desc": "Say a short line, hear it backwards, then try copying that sound. Backspin flips your attempt forwards and scores its sound, rhythm and length. Your first 10 scored rounds are free, with no ads or subscription. Now on Android.",
+  "status": "live",
+  "pin_url": "https://au.pinterest.com/pin/1047298088374389015/"
+ },
+ {
+  "id": "BS-B02",
+  "style": "shot",
+  "image": "apps/backspin/store/jpg/ios/05-party.jpg",
+  "palette": "butter",
+  "kicker": "Party game idea",
+  "title": "A backwards voice game for game night",
+  "foot": [
+   "Pass one phone"
+  ],
+  "branded": true,
+  "hs": 70,
+  "link": "https://play.google.com/store/apps/details?id=com.jared797.backspin",
+  "pin_title": "Funny Party Game for Friends and Family: Backwards Voice Challenge",
+  "desc": "Pass one phone around in party mode: everyone copies a line backwards and Backspin scores who sounds closest. Pick a daily challenge or play freestyle, then share a four-part clip of the funniest attempts. No account needed. Now on Android.",
+  "status": "live",
+  "pin_url": "https://au.pinterest.com/pin/1047298088374490959/"
+ },
+ {
+  "id": "BS-B03",
+  "style": "shot",
+  "image": "apps/backspin/store/jpg/ios/06-home.jpg",
+  "palette": "lilac",
+  "kicker": "On Android",
+  "title": "A new backwards challenge every day",
+  "foot": [
+   "No ads"
+  ],
+  "branded": true,
+  "hs": 72,
+  "link": "https://merlinwerlin.github.io/App-Projects/backspin/compare/?utm_source=pinterest&utm_medium=pin&utm_campaign=compare-2026-11",
+  "pin_title": "Daily Reverse Voice Challenge: Say It, Hear It Backwards, Copy It",
+  "desc": "Backspin gives you a new line to flip every day. Say it, hear it backwards, then copy the backwards sound: Backspin flips your copy forwards and scores sound, rhythm and length. Your first 10 scored rounds are free, with no account and no ads. Party mode for 2 to 8 players. On Android.",
+  "status": "scheduled",
+  "date": "2026-12-22",
+  "time": "19:00"
+ }
 ]

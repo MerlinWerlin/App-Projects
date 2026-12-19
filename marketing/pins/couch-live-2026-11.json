@@ -2,7 +2,7 @@
  {
   "id": "CO-T01",
   "style": "shot",
-  "image": "apps/couch/store/jpg/ios/01-every-tv.jpg",
+  "image": "apps/couch/store/jpg/ios/01-remote.jpg",
   "palette": "sky",
   "kicker": "On iPhone",
   "title": "One remote for every TV",
@@ -13,12 +13,15 @@
   "hs": 76,
   "link": "https://apps.apple.com/au/app/couch-tv-remote/id6826135134?ct=pinterest-live-2026-11",
   "pin_title": "Lost the TV Remote? Use Your iPhone: Couch TV Remote (No Subscription)",
-  "desc": "Couch turns your iPhone into a remote for the smart TVs and streaming players on your Wi-Fi: Roku, Samsung Tizen, LG webOS and Google TV / Android TV, with Fire TV in beta. Power, d-pad, touchpad, keyboard, volume and your TV's apps. Try it free for 7 days, then Couch Plus is A$3.99 once. No ads, no subscription, no account."
+  "desc": "Couch turns your iPhone into a remote for the smart TVs and streaming players on your Wi-Fi: Roku, Samsung Tizen, LG webOS and Google TV / Android TV, with Fire TV in beta. Power, d-pad, touchpad, keyboard, volume and your TV's apps. Try it free for 7 days, then Couch Plus is A$3.99 once. No ads, no subscription, no account.",
+  "status": "scheduled",
+  "date": "2026-12-20",
+  "time": "19:00"
  },
  {
   "id": "CO-T02",
   "style": "shot",
-  "image": "apps/couch/store/jpg/ios/06-multi-tv.jpg",
+  "image": "apps/couch/store/jpg/ios/05-tvs.jpg",
   "palette": "ink",
   "kicker": "On iPhone",
   "title": "Switch TVs in one tap",
@@ -34,7 +37,7 @@
  {
   "id": "CO-T03",
   "style": "shot",
-  "image": "apps/couch/store/jpg/ios/04-search.jpg",
+  "image": "apps/couch/store/jpg/ios/02-remote-keys.jpg",
   "palette": "butter",
   "kicker": "TV tip",
   "title": "Type TV searches on your phone",

@@ -1,0 +1,44 @@
+{
+ "id": "cu-r02",
+ "app": "cue",
+ "title": "Cue reel 2: steady scroll, unlimited scripts, no watermark",
+ "source": "real store screenshots (no AI images)",
+ "shots": [
+  {
+   "fit": "contain",
+   "image": "../../../../apps/cue/store/jpg/ios/07-controls.jpg",
+   "caption": "Big text, your speed",
+   "seconds": 3,
+   "motion": "in"
+  },
+  {
+   "fit": "contain",
+   "image": "../../../../apps/cue/store/jpg/ios/06-library.jpg",
+   "caption": "Unlimited scripts, all free",
+   "seconds": 2.6,
+   "motion": "up"
+  },
+  {
+   "fit": "contain",
+   "image": "../../../../apps/cue/store/jpg/ios/03-record.jpg",
+   "caption": "Record with no watermark",
+   "seconds": 2.6,
+   "motion": "in"
+  },
+  {
+   "fit": "contain",
+   "image": "../../../../apps/cue/store/jpg/ios/01-waits-for-you.jpg",
+   "caption": "Talk and it scrolls",
+   "seconds": 2.6,
+   "motion": "down",
+   "sub": "Voice Pace, in Cue Plus"
+  }
+ ],
+ "end": {
+  "title": "Cue",
+  "line": "Now on Android",
+  "sub": "Teleprompter. No watermark."
+ },
+ "accent": "#E8552B",
+ "branded": true
+}

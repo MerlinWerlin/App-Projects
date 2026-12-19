@@ -83,3 +83,6 @@ captured_at,scope,channel,account,app,post_id,metric,value,period,source
 2026-11-13,app,googleplay,Astro Labs AU,backspin,,installs,1,last_28d,Play Console home: Device acquisitions
 2026-11-13,account,appstore,Astro Labs AU,,,installs,16,2026-11-05..2026-11-11,App Store Connect app Units 7D (Free iOS; Linework + Couch combined; from Jared's phone screenshot)
 2026-11-13,account,appstore,Astro Labs AU,,,trial_starts,1,2026-11-05..2026-11-11,App Store Connect app Units 7D (In-App iOS = 1; Jared checked: the free Trial item; app not noted)
+2026-12-19,app,googleplay,Astro Labs AU,linework,,installs,36,last_28d,Play Console home: Device acquisitions (read 19 Dec 18:55 Sydney)
+2026-12-19,app,googleplay,Astro Labs AU,cue,,installs,13,last_28d,Play Console home: Device acquisitions (read 19 Dec 18:55 Sydney)
+2026-12-19,app,googleplay,Astro Labs AU,backspin,,installs,8,last_28d,Play Console home: Device acquisitions (read 19 Dec 18:55 Sydney)
