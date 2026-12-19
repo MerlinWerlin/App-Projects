@@ -12,6 +12,7 @@ import { AppProvider, useApp } from '../src/state/app.tsx';
 import { CountryThemeProvider } from '../src/state/countryTheme.tsx';
 import { usePrivacyGuarded } from '../src/state/privacyGuard.ts';
 import { useTripReminders } from '../src/state/reminders.ts';
+import { useRatingOpens } from '../src/state/rating.ts';
 import { TripsProvider, useTrips } from '../src/state/trips.tsx';
 import { fonts } from '../src/theme/tokens.ts';
 import { PrivacyCover } from '../src/ui/PrivacyCover.tsx';
@@ -48,6 +49,8 @@ function Shell() {
   const show = ready && loaded && fontsDone;
   // Trip reminders (docs/REMINDERS.md): re-planned when trips or the setting change; a tapped one opens its plan.
   useTripReminders(show);
+  // Counts app opens for the rating ask (src/state/rating.ts); the ask itself only follows a good moment.
+  useRatingOpens();
 
   useEffect(() => {
     if (show) SplashScreen.hideAsync().catch(() => {});

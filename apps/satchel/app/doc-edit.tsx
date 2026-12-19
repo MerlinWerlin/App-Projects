@@ -31,6 +31,7 @@ import { useDiscardConfirm } from '../src/ui/discardConfirm.ts';
 import { PermissionNotice } from '../src/ui/PermissionNotice.tsx';
 import { PrivacyCover } from '../src/ui/PrivacyCover.tsx';
 import { DOC_ICON, docKindKey, VaultLockGate } from '../src/ui/slots/WalletVaultSlot.tsx';
+import { ratingGoodMoment } from '../src/state/rating.ts';
 
 // T57: a native modal sits above the root layout's cover, so the editor carries its own privacy cover.
 export default function DocEditScreen() {
@@ -128,6 +129,8 @@ function DocEditForm() {
     // Copies removed from a saved document are deleted now (new, unsaved ones by the unmount cleanup).
     droppedFiles(prev?.attachments ?? [], doc.attachments).forEach((u) => removeFile(u));
     leaving();
+    // Rating ask (src/state/rating.ts): a document saved is a good moment; asks a moment later, if the rules allow.
+    ratingGoodMoment();
     router.back();
   };
 

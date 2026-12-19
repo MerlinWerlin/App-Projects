@@ -50,6 +50,7 @@ import { DateField, TimeField } from '../src/ui/DateTimeField.tsx';
 import { Body, Button, Chip, EmptyState, Label, Screen, TextField, Warning } from '../src/ui/kit.tsx';
 import { ZoneField } from '../src/ui/ZonePicker.tsx';
 import { RequireUnlock } from '../src/ui/RequireUnlock.tsx';
+import { ratingGoodMoment } from '../src/state/rating.ts';
 
 function ItemEditScreen() {
   const params = useLocalSearchParams<{ tripId: string; id?: string; kind?: string; date?: string; paste?: string; until?: string; tz?: string; openin?: string }>();
@@ -143,6 +144,8 @@ function ItemEditScreen() {
     }
     removeAppFiles(droppedFiles([...initialFiles, ...addedFiles.current], files));
     leaving();
+    // Rating ask (src/state/rating.ts): a booking saved is a good moment.
+    ratingGoodMoment();
     router.back();
   };
 
