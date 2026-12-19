@@ -1,4 +1,5 @@
-// Map adapter: react-native-maps with the phone's own map (Apple Maps), which loads while connected. A downloaded
+// Map adapter: react-native-maps with the phone's own map (Apple Maps on iOS, Google Maps on Android when the build
+// has a Maps key), which loads while connected. A downloaded
 // city map (T47, src/native/cityMaps.ts) is drawn on top as LocalTile raster tiles read from the phone, so that
 // city works in flight mode. The module is required lazily inside try/catch, and rendering sits behind an error
 // boundary, so a build without the native map shows a plain list of the same pins instead of crashing.
@@ -19,7 +20,8 @@
 // (src/core/citymaps.ts minCameraDistance) after the map is ready and after each move. maxZoomLevel stays as a backup.
 import { Ionicons } from '@expo/vector-icons';
 import { Component, useCallback, useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
-import { FlatList, Text, View } from 'react-native';
+import Constants from 'expo-constants';
+import { FlatList, Platform, Text, View } from 'react-native';
 import type MapViewType from 'react-native-maps';
 import { minCameraDistance, tilePathForScheme, zoomCapChanged, type OfflineTiles } from '../core/citymaps.ts';
 import { validLatLon, type LatLon, type Region } from '../core/poi.ts';
@@ -31,9 +33,23 @@ import { LiftGlyph } from '../ui/stepfreeIcons.tsx';
 
 type MapsModule = typeof import('react-native-maps');
 
+/**
+ * Android: react-native-maps draws with the Google Maps SDK, which stops the app at first draw when the build has no
+ * Maps API key. app.config.js sets extra.androidMaps only when SATCHEL_ANDROID_MAPS_KEY was given at build time;
+ * without it the map stays off and every map screen shows its plain list of the same places (as in Expo Go).
+ */
+function androidMapsReady(): boolean {
+  try {
+    return (Constants.expoConfig?.extra as { androidMaps?: unknown } | undefined)?.androidMaps === true;
+  } catch {
+    return false;
+  }
+}
+
 let cached: MapsModule | null | undefined;
 function loadMaps(): MapsModule | null {
   if (cached !== undefined) return cached;
+  if (Platform.OS === 'android' && !androidMapsReady()) return (cached = null);
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const mod = require('react-native-maps') as MapsModule & { default?: unknown };

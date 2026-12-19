@@ -1,15 +1,35 @@
-// The only door to the SatchelStore native module (modules/satchel-store, StoreKit 2). Never throws: every call
-// resolves with a plain answer. Where the module isn't built in (Expo Go, Android) kind is 'stub' and nothing is
-// limited (src/core/access.ts).
-import Native from '../../modules/satchel-store/index.ts';
+// The only door to the store: the SatchelStore native module on iOS (modules/satchel-store, StoreKit 2), and on
+// Android a Google Play Billing backend with the same contract (src/native/playStore.ts, expo-iap, as Linework and
+// Cue ship on Play). Never throws: every call resolves with a plain answer. Where neither is built in (Expo Go) kind
+// is 'stub' and nothing is limited (src/core/access.ts).
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Platform } from 'react-native';
+import IosNative, { type SatchelStoreNative } from '../../modules/satchel-store/index.ts';
 import { ACCESS_SKUS, fromTransactions, type Entitlements } from '../core/access.ts';
+import { createPlayBackend, type IapModule } from './playStore.ts';
+
+/** expo-iap is linked on Android only (package.json expo.autolinking.ios.exclude), so iOS never loads it. */
+function loadPlay(): SatchelStoreNative | null {
+  if (Platform.OS !== 'android') return null;
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const iap = require('expo-iap') as IapModule | null;
+    if (!iap || typeof iap.initConnection !== 'function' || typeof iap.requestPurchase !== 'function') return null;
+    return createPlayBackend(iap, AsyncStorage);
+  } catch {
+    // Expo Go and builds without the native half: stub, as before
+    return null;
+  }
+}
+
+const Native: SatchelStoreNative | null = Platform.OS === 'android' ? loadPlay() : IosNative;
 
 export type StoreProduct = { id: string; displayPrice: string; displayName: string };
 export type PurchaseResult = { status: 'purchased' | 'cancelled' | 'pending' | 'failed'; code?: string };
 
 // Simulator store screenshots only: .github/workflows/satchel-store-capture.yml sets this at bundle time for its
 // second build, because a simulator has no App Store products to start the trial with. No EAS profile sets it
-// (src/core/access.test.ts checks), so store and TestFlight builds always use StoreKit.
+// (src/core/access.test.ts checks), so store and TestFlight builds always use StoreKit (or Play Billing on Android).
 const CAPTURE = process.env.EXPO_PUBLIC_SATCHEL_CAPTURE === '1';
 export const storeKind: 'stub' | 'store' = Native && !CAPTURE ? 'store' : 'stub';
 

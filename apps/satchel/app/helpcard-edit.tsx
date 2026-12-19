@@ -14,7 +14,7 @@ import { unsavedHelpPhotos } from '../src/core/followups100.ts';
 import { newId } from '../src/core/model.ts';
 import { readCompanions } from '../src/core/together.ts';
 import type { Key } from '../src/i18n/en.ts';
-import { pickContact } from '../src/native/contacts.ts';
+import { contactPickerSupported, pickContact } from '../src/native/contacts.ts';
 import { haptic, openSettings } from '../src/native/device.ts';
 import { helpPhotoPath, pickHelpPhoto, removeHelpPhoto } from '../src/native/helpcardPhoto.ts';
 import { useApp } from '../src/state/app.tsx';
@@ -195,7 +195,7 @@ export default function HelpCardEditScreen() {
         <TextField label={t('helpcards.edit.name')} value={f.name} onChange={(v) => set({ name: v })} autoCapitalize="words" />
         <TextField label={t('helpcards.edit.callName')} value={f.callName} onChange={(v) => set({ callName: v })} placeholder={t('helpcards.edit.callNamePlaceholder')} autoCapitalize="words" />
         <TextField label={t('helpcards.edit.callPhone')} value={f.callPhone} onChange={(v) => set({ callPhone: v })} inputMode="tel" placeholder={t('helpcards.edit.callPhonePlaceholder')} />
-        <Button kind="quiet" icon="people-outline" label={t('helpcards.edit.fromContacts')} hint={t('helpcards.edit.fromContactsHint')} onPress={fromContacts} />
+        {contactPickerSupported ? <Button kind="quiet" icon="people-outline" label={t('helpcards.edit.fromContacts')} hint={t('helpcards.edit.fromContactsHint')} onPress={fromContacts} /> : null}
         <TextField label={t('helpcards.edit.meeting')} value={f.meetingPoint} onChange={(v) => set({ meetingPoint: v })} placeholder={t('helpcards.edit.meetingPlaceholder')} multiline />
         <Text style={[typeScale.small, { color: theme.muted }]}>{t('helpcards.edit.hotelNote')}</Text>
       </SectionCard>
