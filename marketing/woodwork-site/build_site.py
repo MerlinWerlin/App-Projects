@@ -96,10 +96,11 @@ for p in plans:
     urls.append(page(f"plans/{p['slug']}/", f"{p['title']} Woodworking Plan (PDF) | Fern & Fable", desc, body, ld, f"img/{p['slug']}.jpg"))
 CATTITLE = {"record-storage-plans": "DIY Record Storage Plans (PDF): Vinyl LP Towers, Racks, Consoles and Crates | Fern & Fable"}
 TS = "<style>table{border-collapse:collapse;width:100%;font:15px system-ui,sans-serif;background:#fff}td,th{border:1px solid #e3dccf;padding:6px 8px;text-align:left;vertical-align:top}.tw{overflow-x:auto}</style>"
+SIZE = '<p>Not sure how big to go? The <a href="../record-shelf-size-guide/">record shelf size guide</a> shows how much space your collection needs.</p>'
 for path, h1, sub, desc, slugs in CATS:
     rows = "".join(f'<tr><td><a href="../plans/{s}/">{E(by[s]["title"])}</a></td><td>{E(by[s]["skill"].split(".")[0])}</td><td>{E(by[s]["size"])}</td></tr>' for s in slugs)
     table = f"<h2>Compare the {E(h1[0].lower()+h1[1:])}</h2><div class=tw><table><tr><th>Plan</th><th>Skill</th><th>Finished size</th></tr>{rows}</table></div><p class=cap>Sizes and skill levels are from each plan's Etsy listing. Most plans come in US, Australian, UK and European editions; see <a href=\"../timber-sizes-compared/\">timber sizes compared</a>.</p>"
-    body = f"{TS}<h1>{E(h1)}</h1><p class=lede>{E(desc)} Each plan is a step-by-step PDF with a shopping list, cut list and drawings, sold on Etsy.</p>{cards(slugs, '../')}{table}"
+    body = f"{TS}<h1>{E(h1)}</h1><p class=lede>{E(desc)} Each plan is a step-by-step PDF with a shopping list, cut list and drawings, sold on Etsy.</p>{SIZE if path == "record-storage-plans" else ""}{cards(slugs, '../')}{table}"
     urls.append(page(f"{path}/", CATTITLE.get(path, f"{h1} (PDF) | Fern & Fable"), desc, body))
 beg = [p["slug"] for p in plans if p["beginner"]]
 body = ("<h1>Beginner woodworking plans</h1><p class=lede>These plans are marked Beginner in their Etsy listings. Each listing says which tools you need, "
@@ -111,6 +112,7 @@ body = ("<h1>Woodworking plans by Fern &amp; Fable</h1><p class=lede>Step-by-ste
 ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Fern & Fable", "url": SITE,
        "sameAs": ["https://www.etsy.com/shop/fernfableau", "https://www.pinterest.com/fernandfableau/"]}
 body += '<h2><a href="timber-sizes-compared/">Timber sizes compared: US, Australia, UK and Europe</a></h2><p>Which local timber matches a 2x4, a 4x8 sheet or a 1x4, and which mattress sizes the bed plans use.</p>'
+body += '<h2><a href="record-shelf-size-guide/">Record shelf size guide</a></h2><p>How deep and tall a vinyl shelf should be, with a calculator for your collection.</p>'
 body += '<p>Find every plan in the <a href="https://www.etsy.com/shop/fernfableau?utm_source=fernfable-site&amp;utm_medium=web&amp;utm_campaign=home" rel=noopener>Fern &amp; Fable Etsy shop</a> and new designs on <a href="https://www.pinterest.com/fernandfableau/" rel=noopener>Pinterest</a>.</p>' + '<p>We also make <a href="https://merlinwerlin.github.io/fernandfable/">handmade lanterns, fairy-door switch covers and bonsai pots</a>.</p>'
 urls.insert(0, page("", "Woodworking Plans (PDF) for Furniture, Records and Garden | Fern & Fable", "Step-by-step woodworking plans in PDF: record storage, garden benches and planters, beds and furniture. Metric and imperial editions.", body, [ORG]))
 def uses(*pats):
@@ -150,6 +152,33 @@ body = (TS + "<h1>Timber sizes compared: US, Australia, UK and Europe</h1>"
 art = {"@context": "https://schema.org", "@type": "Article", "headline": "Timber sizes compared: US, Australia, UK and Europe", "author": {"@type": "Organization", "name": "Fern & Fable"}, "url": f"{SITE}timber-sizes-compared/"}
 urls.append(page("timber-sizes-compared/", "Timber Sizes Compared: US 2x4 vs Australia, UK and Europe | Fern & Fable",
                  "What to buy instead of a US 2x4, 1x4 or 4x8 sheet in Australia, the UK and Europe, with mattress sizes for bed plans.", body, [art]))
+# Record storage sizing guide (capacities are the ones stated in each plan's listing)
+CAP = [("flip-bin-record-stand", 80, "2 flip bins, about 40 each"), ("v-cradle-record-rack", 62, "one open V"), ("lp-speaker-stands", 90, "about 45 in each of 2 stands"),
+       ("x-leg-record-table", 100, "one box under a turntable top"), ("record-console", 120, "3 bays under a turntable top"), ("zigzag-record-tower", 135, "3 diamond bays, about 45 each"),
+       ("cantilever-record-tower", 140, "4 trays, about 35 each"), ("stacking-lp-crates", 150, "3 crates, about 50 each"), ("hifi-record-bench", 228, "3 open bays")]
+for s, n, _ in CAP:
+    nums = [int(x) for x in re.findall(r"\d+", json.dumps([by[s]["intro"], by[s]["inside"]]))]
+    assert n in nums or any(n % x == 0 and x in nums for x in (35, 40, 45, 50)), s
+rows = "".join(f'<tr><td><a href="../plans/{s}/">{E(by[s]["title"])}</a></td><td>about {n}</td><td>{E(t)}</td><td>{E(by[s]["size"] or "See the plan page")}</td></tr>' for s, n, t in sorted(CAP, key=lambda x: x[1]))
+sp = "".join(f"<tr><td>{n}</td><td>{int(n*3.5/10+.5)} cm ({n*3.5/25.4:.0f} in)</td><td>{int(n*5/10+.5)} cm ({n*5/25.4:.0f} in)</td></tr>" for n in (25, 50, 100, 150, 200, 300, 500))
+faq = [("How deep should a record shelf be?", "An LP sleeve is about 315 mm (12-3/8 in) square. A shelf 320 to 350 mm (12-5/8 to 13-3/4 in) deep takes the whole sleeve; many people like the spines to sit near the front edge."),
+       ("How tall should the opening be?", "Aim for about 340 to 350 mm (13-3/8 to 13-3/4 in) inside. That clears an outer sleeve and leaves room for your fingers."),
+       ("How many records fit in 30 cm (12 in) of shelf?", "Roughly 60 to 85, depending on how many gatefolds, box sets and outer sleeves you have. Leave some room free so you can flip through them."),
+       ("Do 7-inch and 10-inch records fit an LP shelf?", "Yes, but they get lost behind LP sleeves. A small box inside the bay keeps them together.")]
+body = (TS + "<h1>How much space do vinyl records need?</h1><p class=lede>An LP sleeve is about 315 mm (12-3/8 in) square. Allow 340 to 350 mm of inside height, 320 to 350 mm of depth, and roughly 5 mm of shelf per record for a mixed collection in outer sleeves.</p>"
+ "<h2>Shelf length calculator</h2><p><label>Number of records <input id=n type=number min=1 max=20000 value=150 style=\"font:inherit;width:7em;padding:6px\"></label></p><p id=r role=status><b>150 records</b> need about 53 to 75 cm (21 to 30 in) of shelf.</p>"
+ "<script>(function(){var n=document.getElementById('n'),r=document.getElementById('r');n.addEventListener('input',function(){var v=Math.floor(+n.value);if(!(v>0)){r.textContent='Enter how many records you have.';return}"
+ "r.textContent=v+' records need about '+Math.round(v*.35)+' to '+Math.round(v*.5)+' cm ('+Math.round(v*3.5/25.4)+' to '+Math.round(v*5/25.4)+' in) of shelf.'})})()</script>"
+ "<p>The lower figure is mostly single LPs without outer sleeves (about 3.5 mm each). The higher one is a mixed collection with outer sleeves, some gatefolds and doubles (about 5 mm each). These are estimates: measure a stack of your own for an exact number.</p>"
+ f"<h2>Space for common collection sizes</h2><div class=tw><table><tr><th>Records</th><th>Mostly singles</th><th>Mixed, outer sleeves</th></tr>{sp}</table></div>"
+ "<h2>Inside sizes to aim for</h2><ul><li><b>Height:</b> 340 to 350 mm (13-3/8 to 13-3/4 in).</li><li><b>Depth:</b> 320 to 350 mm (12-5/8 to 13-3/4 in).</li><li><b>Bay width:</b> several narrower bays keep records upright better than one long run, because a half-empty long shelf lets them slump.</li><li><b>Flip-through bins:</b> leave a good part of the bin free, or you can't tip the front records forward to see the next cover.</li></ul>"
+ "<h2>Spines out or covers out?</h2><p>Spines out stores the most in the least space. Covers out, in a flip bin or tray, takes more room but you browse like a record shop. Some designs mix both.</p>"
+ f"<h2>Which plan fits your collection?</h2><div class=tw><table><tr><th>Plan</th><th>Records</th><th>Layout</th><th>Finished size</th></tr>{rows}</table></div><p class=cap>Record counts are from each plan's Etsy listing. See all <a href=\"../record-storage-plans/\">DIY record storage plans</a>.</p>"
+ "<h2>Questions</h2>" + "".join(f"<h3>{E(q)}</h3><p>{E(a)}</p>" for q, a in faq))
+lds = [{"@context": "https://schema.org", "@type": "Article", "headline": "How much space do vinyl records need?", "author": {"@type": "Organization", "name": "Fern & Fable"}, "url": f"{SITE}record-shelf-size-guide/"},
+       {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
+urls.append(page("record-shelf-size-guide/", "Record Shelf Size Guide: Dimensions and Space per LP | Fern & Fable",
+                 "How deep and tall a vinyl record shelf should be, how much shelf each LP needs, a quick calculator, and which plans hold 60 to 230 records.", body, lds))
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf8")
 KEY = "312b0e34adcbf754230d51cadef7735b"
 (OUT / f"{KEY}.txt").write_text(KEY, encoding="utf8")

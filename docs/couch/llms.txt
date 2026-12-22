@@ -11,8 +11,9 @@
 - [A Samsung TV remote on your iPhone](https://merlinwerlin.github.io/App-Projects/couch/samsung-tv-remote-iphone/)
 - [A LG TV remote on your iPhone](https://merlinwerlin.github.io/App-Projects/couch/lg-tv-remote-iphone/)
 - [A Roku TV remote on your iPhone](https://merlinwerlin.github.io/App-Projects/couch/roku-remote-iphone/)
-- [A Google TV TV remote on your iPhone](https://merlinwerlin.github.io/App-Projects/couch/google-tv-remote-iphone/)
+- [A Google TV remote on your iPhone](https://merlinwerlin.github.io/App-Projects/couch/google-tv-remote-iphone/)
 - [Lost the TV remote? Use your iPhone](https://merlinwerlin.github.io/App-Projects/couch/lost-tv-remote/)
+- [How to cast photos and videos from an iPhone to a TV](https://merlinwerlin.github.io/App-Projects/couch/cast-iphone-to-tv/)
 
 ## Stores
 - [App Store (iOS)](https://apps.apple.com/au/app/couch-tv-remote/id6826135134)

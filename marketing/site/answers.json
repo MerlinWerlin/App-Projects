@@ -409,6 +409,121 @@
        "Yes, with camera overlay tracing for smaller pieces, the grid method, or a projector for large ones. None of these need light to shine through the surface."
       ]
      ]
+    },
+    {
+     "path": "how-to-trace-from-ipad-to-paper/",
+     "blurb": "Use a tablet screen as a lightbox",
+     "title": "How to trace from an iPad onto paper (free, no lightbox) | Linework",
+     "metaDesc": "Trace a picture from an iPad or tablet onto paper: turn the screen into a lightbox, stop touches moving the picture, and handle drawings bigger than the screen.",
+     "h1": "How to trace from an iPad onto paper",
+     "intro": "Short answer: open the picture full screen, turn the brightness right up, lock the screen so touches do nothing, then lay thin paper on the glass and trace lightly. You don't need to buy an app for this. Linework isn't offered for iPad, so the steps below use what the iPad already has.",
+     "sections": [
+      [
+       "Steps: trace on the iPad screen",
+       [
+        "Open the picture in Photos and zoom until it's the size you want on paper.",
+        "Turn the brightness up in Control Centre and set Auto-Lock to a longer time so the screen doesn't go dark halfway.",
+        "Turn on Guided Access (Settings, Accessibility, Guided Access), start it from the picture, and switch Touch off in its options. Now your hand can't move the image.",
+        "Lay thin paper over the screen and hold the top edge with a little low-tack tape on the case, not the glass.",
+        "Trace with a soft pencil and very light pressure. Don't use a pen, a sharp point or anything wet on the screen.",
+        "Lift a corner to check for missed lines before you take the paper off."
+       ]
+      ],
+      [
+       "Which paper works",
+       "Tracing paper and ordinary printer paper usually show the lines well. Thick sketch, watercolour and coloured papers block too much light. For those, trace onto thin paper first, rub soft pencil over the back, then draw over the lines again to transfer them to the good paper."
+      ],
+      [
+       "When the picture is bigger than the screen",
+       "Split it into parts. Trace one section, mark two or three points near the edge, move the picture, line the marks up again and carry on. For anything much larger than the tablet, the grid method is easier: draw a grid over the picture and a bigger matching grid on the paper."
+      ],
+      [
+       "When a phone works better",
+       "A screen only shows through thin paper. To draw on thick paper, card, a canvas or a notebook, a camera overlay app does the job instead: the phone stands above the paper and shows your picture on top of the live camera view. Linework does this on iPhone and Android, and tracing your own photos is free."
+      ]
+     ],
+     "faq": [
+      [
+       "Will tracing scratch my iPad?",
+       "Light pencil pressure through paper is gentle, but a hard or sharp point can press through. Keep the pencil soft, press lightly and use a screen protector if you have one."
+      ],
+      [
+       "How do I stop the picture moving when I touch the screen?",
+       "Use Guided Access with Touch switched off. The screen then ignores your hand until you end the session."
+      ],
+      [
+       "Can I trace onto thick paper with an iPad?",
+       "Not by shining the screen through it. Trace onto thin paper and transfer the lines, or use a phone camera overlay."
+      ],
+      [
+       "Does Linework work on iPad?",
+       "No. Linework is for iPhone, Android phones and Macs with Apple silicon."
+      ]
+     ]
+    },
+    {
+     "path": "how-to-trace-without-tracing-paper/",
+     "blurb": "Six ways, most with things at home",
+     "title": "How to trace a picture without tracing paper or a lightbox | Linework",
+     "metaDesc": "Six ways to trace an image without tracing paper: a window, a phone or tablet screen, pencil transfer, baking paper, the grid method and a phone camera overlay.",
+     "h1": "How to trace a picture without tracing paper",
+     "intro": "Short answer: tape the picture to a bright window with your paper on top. If your paper is too thick for light to pass through, rub pencil on the back of a print and draw over it, or use a phone that shows the picture over its camera view. Here are six ways and when each one suits.",
+     "sections": [
+      [
+       "1. A window",
+       [
+        "Print the picture and tape it to a window in daylight.",
+        "Tape your paper over it.",
+        "Trace the lines that show through. Take breaks, since drawing upright is tiring."
+       ]
+      ],
+      [
+       "2. A phone or tablet screen",
+       "Open the picture, turn the brightness up and lay thin paper on the glass. It suits small drawings. Lock the screen first so touches don't move the picture; Linework's free lightbox mode has a touch lock for this."
+      ],
+      [
+       "3. Pencil transfer",
+       [
+        "Shade the back of a printed picture with a soft pencil.",
+        "Put it shaded side down on your drawing paper and tape one edge.",
+        "Draw over the lines with a ballpoint or hard pencil. A faint copy appears underneath."
+       ]
+      ],
+      [
+       "4. Baking paper",
+       "Plain baking or parchment paper is thin enough to see through and takes soft pencil. Trace onto it, then use the pencil transfer above to move the lines to better paper."
+      ],
+      [
+       "5. The grid method",
+       "Draw a grid on the picture and a matching grid on your paper, then copy one square at a time. This is the one to use when the drawing needs to be bigger than the original. Our free grid tool puts a numbered grid on any photo in your browser and prints a matching blank one."
+      ],
+      [
+       "6. A phone camera overlay",
+       "Stand the phone above the paper. An app such as Linework shows your picture over the live camera view, and you follow the lines with your pencil on the real paper. It needs a steady stand, but it works on thick paper, card and canvas because no light has to pass through."
+      ],
+      [
+       "Which one to pick",
+       "Thin paper and a small picture: window or screen. Thick paper at the same size: pencil transfer or camera overlay. Making it bigger: grid method. No printer: screen, grid tool or camera overlay."
+      ]
+     ],
+     "faq": [
+      [
+       "What can I use instead of tracing paper?",
+       "Printer paper on a window or bright screen, or plain baking paper. Both are thin enough to see lines through."
+      ],
+      [
+       "How do I trace onto thick paper?",
+       "Use pencil transfer from a print, or a phone camera overlay. Light won't pass through thick paper well enough to trace."
+      ],
+      [
+       "How do I trace a picture and make it bigger?",
+       "Use the grid method with larger squares on your paper than on the picture."
+      ],
+      [
+       "Is there a free app for tracing?",
+       "Linework lets you trace your own photos free on iPhone and Android, with no ads and no account. Its template library is a one-time purchase."
+      ]
+     ]
     }
    ],
    "tools": [
@@ -1073,6 +1188,108 @@
        "Yes. Save takes and share a four-part clip: the original, the backwards version, your copy and your copy flipped."
       ]
      ]
+    },
+    {
+     "path": "reverse-singing-phrases/",
+     "blurb": "Easy to hard phrases, and why they work",
+     "title": "40 phrases for the reverse singing challenge, easy to hard | Backspin",
+     "metaDesc": "40 short phrases to say or sing backwards, sorted from easy to hard, with tips on which sounds reverse well and how to play it with friends.",
+     "h1": "40 phrases for the reverse singing challenge",
+     "intro": "Pick a phrase, record it, play it backwards, copy the backwards sound, then reverse your copy. If you got it right, the phrase comes back. Start with the easy list: short words with long open vowels are much simpler to copy than ones packed with hard consonants.",
+     "sections": [
+      [
+       "Easy: long, open sounds",
+       [
+        "Hello",
+        "Oh no",
+        "Banana",
+        "See you",
+        "I love you",
+        "Good morning",
+        "No more",
+        "Yellow moon",
+        "Hey you",
+        "We are home"
+       ]
+      ],
+      [
+       "Medium: a few more syllables",
+       [
+        "Happy birthday",
+        "Where are you now",
+        "Pizza for dinner",
+        "Open the window",
+        "I need a holiday",
+        "Rolling down the hill",
+        "My dog is hungry",
+        "Come over later",
+        "Rainy Monday morning",
+        "Who ate my lunch"
+       ]
+      ],
+      [
+       "Hard: quick consonants",
+       [
+        "Chocolate biscuits",
+        "Crispy potato chips",
+        "Don't touch the kettle",
+        "Stop at the traffic lights",
+        "Pack the picnic basket",
+        "Backwards is tricky",
+        "Quick, catch that chicken",
+        "Purple sticky tape",
+        "Black cat, white socks",
+        "Extra crunchy toast"
+       ]
+      ],
+      [
+       "Very hard: say it in one breath",
+       [
+        "Six thick socks stuck in a sack",
+        "Which witch switched the biscuits",
+        "Peter packed a plastic paddle",
+        "Strictly scratchy sweaters",
+        "Twelve clocks ticked past midnight",
+        "Fresh fish and crispy chips",
+        "The skunk sat on a stump",
+        "Great grey goats eat grapes",
+        "Kick the plastic bucket quickly",
+        "Three free throws from the left"
+       ]
+      ],
+      [
+       "Why some phrases are easier",
+       "Vowels sound much the same in both directions, so phrases full of them are simple to copy. Sounds like P, T and K start with a sharp burst and fade. Reversed, they swell up and stop dead, which your mouth isn't used to making. That's why the hard list trips people up."
+      ],
+      [
+       "Tips for a better copy",
+       [
+        "Keep it under three seconds to begin with.",
+        "Listen three or four times before you record.",
+        "Copy the tune and rhythm first, then the individual sounds.",
+        "Breathe out slowly through the backwards version; it often starts soft and ends hard.",
+        "Sing the phrase to a simple tune. A melody gives you something to follow."
+       ]
+      ],
+      [
+       "Play it with friends",
+       "Let one person choose the phrase in secret and record it. Everyone else hears only the backwards version, copies it, and the group guesses the phrase from the flipped copies. Our free browser tool reverses your voice for this. Backspin on Android does the same with a score for how close you got."
+      ]
+     ],
+     "faq": [
+      [
+       "What is the easiest phrase to sing backwards?",
+       "Short ones with open vowels, such as \"hello\", \"oh no\" or \"banana\"."
+      ],
+      [
+       "Do I need an app for the reverse singing challenge?",
+       "No. The free reverse audio tool on this site records and reverses your voice in the browser. An app helps if you want scoring and rounds."
+      ],
+      [
+       "How long should the phrase be?",
+       "Two to three seconds. Longer phrases are hard to remember once they're backwards."
+      ]
+     ]
     }
    ],
    "tools": [
@@ -1505,9 +1722,9 @@
     {
      "path": "google-tv-remote-iphone/",
      "blurb": "Control Google TV or Android TV from your iPhone",
-     "title": "Google TV TV remote app for iPhone, no subscription | Couch",
-     "metaDesc": "Control a Google TV TV from your iPhone over Wi-Fi with Couch: remote, keyboard, app launcher and casting. 7-day free trial, then A$3.99 once. No ads, no subscription.",
-     "h1": "A Google TV TV remote on your iPhone",
+     "title": "Google TV remote app for iPhone, no subscription | Couch",
+     "metaDesc": "Control a Google TV from your iPhone over Wi-Fi with Couch: remote, keyboard, app launcher and casting. 7-day free trial, then A$3.99 once. No ads, no subscription.",
+     "h1": "A Google TV remote on your iPhone",
      "intro": "Couch turns your iPhone into a remote for Google TV and Android TV devices over your home Wi-Fi. It works alongside the remote that came with the TV, or instead of it if that one has gone missing.",
      "sections": [
       [
@@ -1536,7 +1753,7 @@
       ],
       [
        "Good to know",
-       "Couch works over Wi-Fi, not infrared, so the Google TV TV needs to be on your home network. Couch is an independent app and is not made by or affiliated with Google TV. It is on iPhone only."
+       "Couch works over Wi-Fi, not infrared, so the Google TV needs to be on your home network. Couch is an independent app and is not made by or affiliated with Google TV. It is on iPhone only."
       ]
      ],
      "faq": [
@@ -1592,6 +1809,69 @@
       [
        "Does my TV need Wi-Fi?",
        "Yes. Couch sends commands over your home network, so the TV or streaming player must be on the same Wi-Fi as your phone."
+      ]
+     ]
+    },
+    {
+     "path": "cast-iphone-to-tv/",
+     "blurb": "Photos and videos on a Chromecast, Roku or DLNA TV",
+     "title": "How to cast photos and videos from iPhone to a TV | Couch",
+     "metaDesc": "Put iPhone photos and videos on a TV: AirPlay, Chromecast, Roku, DLNA or a cable. How to tell which one your TV has, the steps, and fixes when it won't connect.",
+     "h1": "How to cast photos and videos from an iPhone to a TV",
+     "intro": "Short answer: if your TV supports AirPlay, use the share button in Photos; it's built into the iPhone and free. If it doesn't, you need an app that can send to Chromecast, Roku or DLNA, or a cable. Your phone and TV need to be on the same Wi-Fi.",
+     "sections": [
+      [
+       "Check what your TV has",
+       [
+        "Open a photo on the iPhone, tap Share, then AirPlay. If your TV is in the list, use that.",
+        "If it isn't listed, look for \"Chromecast built-in\" or \"Google Cast\" on the TV, its box or its settings.",
+        "If you have a Roku player or Roku TV, casting apps can send to it.",
+        "Many other smart TVs support DLNA, sometimes called media sharing or media renderer in the settings."
+       ]
+      ],
+      [
+       "Casting with Couch",
+       [
+        "Join the iPhone to the same Wi-Fi as the TV.",
+        "Open Couch and pick your TV from the ones it finds.",
+        "Tap to choose a photo or video. Couch asks for Photos access only at this point.",
+        "Send it to the TV."
+       ]
+      ],
+      [
+       "What Couch can cast to",
+       "Couch casts photos and videos from your phone to a TV with Chromecast built in, a Roku player or a DLNA TV. It doesn't mirror the whole phone screen. Casting is part of the 7-day free trial, then Couch Plus, a one-time purchase with no subscription."
+      ],
+      [
+       "If the TV doesn't show up",
+       [
+        "Check both are on the same network. A guest network or a separate extender network often keeps them apart.",
+        "On the iPhone, open Settings, Privacy & Security, Local Network and make sure the app is switched on.",
+        "Turn off any VPN on the phone while you cast.",
+        "Restart the TV fully at the power point, then try again."
+       ]
+      ],
+      [
+       "No Wi-Fi? Use a cable",
+       "A USB-C or Lightning to HDMI adapter shows the iPhone's screen on almost any TV with an HDMI port, with no network needed."
+      ]
+     ],
+     "faq": [
+      [
+       "Can I cast from iPhone without Apple TV?",
+       "Yes. Many smart TVs have AirPlay built in, and apps can send photos and videos to Chromecast, Roku and DLNA TVs."
+      ],
+      [
+       "Can Couch mirror my iPhone screen?",
+       "No. It sends photos and videos you pick. For full screen mirroring use AirPlay or an HDMI adapter."
+      ],
+      [
+       "Why can't my iPhone find my TV?",
+       "Usually they're on different networks, or the app doesn't have Local Network permission in the iPhone's settings."
+      ],
+      [
+       "Is Couch a subscription?",
+       "No. There's a 7-day free trial that never charges, then a one-time purchase."
       ]
      ]
     }
