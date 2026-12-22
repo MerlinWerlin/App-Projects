@@ -147,3 +147,12 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 - Improvement: every plans category page now has a compare table (plan, skill, finished size, from the listings); record storage page title now "DIY Record Storage Plans (PDF): Vinyl LP Towers, Racks, Consoles and Crates". Re-index requested; IndexNow 200 for the 5 category pages.
 - Indexing requested: the 4 new app pages (projector guide, grid tool, script timer, reverse tool) and record-storage-plans.
 - Play Console, 28 days: Linework 37 installs / 23 active, Cue 12 / 9, Backspin 7 / 3, no revenue. Linework and Backspin have changes "not yet sent for review" (16 Nov) - for Apps master / Jared.
+
+### Search-led pages (22 Dec 2026)
+- Jared, 22 Dec: keep growing views for the apps, plans and Etsy store; app downloads have stagnated, so no further money goes into the apps for now. Free work only.
+- Search Console, 28 days to 20 Dec: apps 405 impressions (38 at the 16 Dec check), 2 clicks, position 10.3; top pages linework/ 89, projector guide 80 (1 click), reverse-audio-tool 66, how-to-trace-a-photo 43 (1 click). Plans 151 impressions (24), 7 clicks (3), position 12.5; record-storage-plans is 142 of the 151 and 6 of the 7 clicks.
+- New app guides from queries seen: linework/how-to-trace-from-ipad-to-paper, linework/how-to-trace-without-tracing-paper, couch/cast-iphone-to-tv, backspin/reverse-singing-phrases. Fixed "Google TV TV" in the Couch copy.
+- New plans page: record-shelf-size-guide (calculator, sizes, capacity table from the listings), linked from the home and record storage pages.
+- Search Console: added and verified the root property https://merlinwerlin.github.io/ (covers all sites, incl. the store, which Google had never seen). Keep google64fc2cf9ad130184.html in the root repo.
+- Sitemaps: every one shows "Couldn't fetch" in Search Console although the files are valid and return 200. Added root sitemap-index.xml and submitted it and the store sitemap; both also showed "Couldn't fetch" minutes later. Recheck.
+- Indexing requested (10): the 4 new app guides, record-shelf-size-guide, root home, store home, lanterns, switch-covers, bonsai-pots. IndexNow 200.
