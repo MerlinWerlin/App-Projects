@@ -16,18 +16,34 @@ CATS = [
   "Woodworking plans for record storage: towers, crates, consoles, racks and stands for vinyl LPs.",
   ["flip-bin-record-stand","zigzag-record-tower","v-cradle-record-rack","record-console","x-leg-record-table","tilted-record-cubby","stacking-lp-crates","cantilever-record-tower","hifi-record-bench","lp-speaker-stands"]),
  ("garden-plans", "Garden and outdoor woodworking plans", "Benches, planters, stores and more for outside",
-  "Woodworking plans for the garden: benches, planters, a log store, deck box, bird table, gate, bin store and shed.",
-  ["four-board-bench","garden-bar","planter-bench","plant-ladder","log-store","arbour-bench","cushion-deck-box","spiral-plant-stand","tree-bench","z-brace-garden-gate","bird-feeding-table","three-bin-store","lean-to-tool-shed","cubby-house-sandpit"]),
+  "Woodworking plans for the garden: benches, fire pit seating, planters, a tool cart, hose box, log store, bird feeders, gate, bin store and shed.",
+  ["four-board-bench","garden-bar","planter-bench","plant-ladder","log-store","arbour-bench","cushion-deck-box","spiral-plant-stand","tree-bench","z-brace-garden-gate","bird-feeding-table","three-bin-store","lean-to-tool-shed","cubby-house-sandpit","hose-box-seat","fire-pit-benches","garden-tool-cart","trellis-privacy-planter","bird-feeding-station"]),
  ("clothesline-plans", "DIY clothesline and airer plans", "Timber washing lines and a wall airer you can build",
-  "Woodworking plans for drying washing: a fold-down wall airer, a Y-post clothesline, a timber hoist clothesline and a pergola clothesline.",
-  ["fold-down-wall-airer","y-post-clothesline","timber-hoist-clothesline","pergola-clothesline"]),
+  "Woodworking plans for drying washing: a fold-down wall airer, a Y-post clothesline, a timber hoist, a pergola clothesline and an old-fashioned post clothesline.",
+  ["fold-down-wall-airer","y-post-clothesline","timber-hoist-clothesline","pergola-clothesline","timber-clothesline"]),
  ("bed-plans", "DIY bed and bedroom plans", "Beds, a daybed and an end-of-bed bench",
-  "Woodworking plans for the bedroom: a floating king bed, a king bed with slat headboard, a daybed and an end-of-bed bench.",
-  ["floating-king-bed","king-bed-slat-headboard","slat-back-daybed","end-of-bed-shoe-bench"]),
+  "Woodworking plans for the bedroom: a floating king bed, a queen bed with bookcase headboard, a Montessori floor bed, a daybed and an end-of-bed bench.",
+  ["floating-king-bed","king-bed-slat-headboard","slat-back-daybed","end-of-bed-shoe-bench","bookcase-headboard-bed","montessori-floor-bed"]),
  ("furniture-plans", "Living room and home furniture plans", "Tables, shelves and storage for inside",
-  "Woodworking plans for the home: coffee and side tables, a leaning bookcase, wall shelves, a kitchen island and a bookshelf.",
-  ["waterfall-stack-table","leaning-bookcase","cross-panel-side-table","cat-nook-side-table","rolling-kitchen-island","honeycomb-wall-shelves","dollhouse-bookshelf"]),
+  "Woodworking plans for the home: a trestle desk, corner banquette, folding low table, coffee and side tables, bookcases, wall shelves and a kitchen island.",
+  ["waterfall-stack-table","leaning-bookcase","cross-panel-side-table","rolling-kitchen-island","honeycomb-wall-shelves","dollhouse-bookshelf","trestle-desk","chabudai-low-table","corner-banquette","slatted-bath-bench","toddler-kitchen-tower"]),
+ ("pet-furniture-plans", "Pet furniture plans", "Cabinets, steps and a hutch for cats, dogs and rabbits",
+  "Woodworking plans for pet owners: a hidden litter box cabinet, pet steps for the bed, a rabbit hutch with run and a side table with a cat nook.",
+  ["litter-box-cabinet","pet-steps","rabbit-hutch-run","cat-nook-side-table"]),
 ]
+# Things a buyer should know before building, from each listing
+NOTES = {"montessori-floor-bed": "Always supervise young children, and check every joint and screw now and then. The mattress is not included.",
+ "toddler-kitchen-tower": "Always supervise your child on the tower, and check every joint before each use.",
+ "bookcase-headboard-bed": "The bookcase headboard is screwed to the wall through its back. The plan covers stud walls and masonry.",
+ "fire-pit-benches": "Keep the benches well back from the fire and follow the distance your fire pit's maker gives. The fire pit is not part of the plan.",
+ "slatted-bath-bench": "This bench stands beside the bath or shower, not in it. It is not made for daily soaking under a shower head.",
+ "litter-box-cabinet": "Measure your litter tray before you build. Let the finish cure fully, about 7 days, before your cat uses the cabinet.",
+ "pet-steps": "Beds differ, so measure from the floor to the top of your mattress first. The plan covers mattress tops from 450 to 800 mm (18 to 32 in).",
+ "rabbit-hutch-run": "This is a home base, not all the room a rabbit needs, so read the space advice of an animal welfare group near you first. The run has no floor: check it and move it often. Rabbits cannot be kept as pets in Queensland, Australia.",
+ "garden-tool-cart": "The wheels are ordinary 16 in (400 mm) wheelbarrow wheels, bought separately. Measure your widest tool before you build.",
+ "chabudai-low-table": "You need 4 locking folding table-leg brackets, sold online. The plan tells you what to check before you buy.",
+ "corner-banquette": "Each box is screwed to the wall studs from inside. The plan has options for brick or concrete walls.",
+ "bird-feeding-station": "Feeders and the water dish aren't part of the plan's materials; use your own hanging feeders."}
 BAN = re.compile(r"\b(kg|lb|lbs|load|strong|sturd|holds? up|weight|wind|safe|safety|certif|rated|bear|kids?|child)", re.I)
 by = {p["slug"]: p for p in plans}
 assert sorted(s for c in CATS for s in c[4]) == sorted(by), set(by) ^ {s for c in CATS for s in c[4]}
@@ -56,7 +72,7 @@ def page(path, title, desc, body, ld=None, img=None):
     url = SITE + path
     up = "../" * path.count("/")
     lds = "".join(f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False)}</script>' for o in (ld or []))
-    nav = "".join(f'<a href="{up}{c[0]}/">{E(c[1].split(" plans")[0].replace("DIY ",""))}</a>' for c in CATS) + f'<a href="{up}beginner-woodworking-plans/">Beginner plans</a>'
+    nav = "".join(f'<a href="{up}{c[0]}/">{E((lambda t: t[0].upper()+t[1:])(c[1].split(" plans")[0].replace("DIY ","")))}</a>' for c in CATS) + f'<a href="{up}beginner-woodworking-plans/">Beginner plans</a>'
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">{f'<meta property="og:image" content="{SITE}{img}">' if img else ''}
@@ -84,6 +100,7 @@ for p in plans:
 <a class=btn href="{E(p['etsy'])}" rel=noopener>See the plan and price on Etsy</a>
 {f'<h2>At a glance</h2><dl>{dl}</dl>' if dl else ''}
 {f'<h2>{E(p["insideH"])}</h2><ul>{ins}</ul>' if ins else ''}
+{f'<h2>Good to know</h2><p>{E(NOTES[p["slug"]])}</p>' if p["slug"] in NOTES else ''}
 {f'<h2>Editions</h2><ul>{eds}</ul><p>Not sure which edition matches your local timber? See <a href="../../timber-sizes-compared/">timber sizes compared: US, Australia, UK and Europe</a>.</p>' if eds else ''}
 <a class=btn href="{E(p['etsy'])}" rel=noopener>Get the {E(p['title'])} plan on Etsy</a>
 <h2>More {E(p['cat'][1][0].lower()+p['cat'][1][1:])}</h2>{cards([s for s in p['cat'][4] if s != p['slug']][:6], '../../')}"""
@@ -106,7 +123,7 @@ beg = [p["slug"] for p in plans if p["beginner"]]
 body = ("<h1>Beginner woodworking plans</h1><p class=lede>These plans are marked Beginner in their Etsy listings. Each listing says which tools you need, "
         "so check the Skill line on the plan page before you start.</p>" + cards(beg, "../"))
 urls.append(page("beginner-woodworking-plans/", "Beginner Woodworking Plans (PDF) | Fern & Fable", "Woodworking plans marked Beginner in their listings, with the tools each one needs.", body))
-body = ("<h1>Woodworking plans by Fern &amp; Fable</h1><p class=lede>Step-by-step PDF plans for furniture, record storage and garden projects. "
+body = ("<h1>Woodworking plans by Fern &amp; Fable</h1><p class=lede>Step-by-step PDF plans for furniture, record storage, pets and garden projects. "
         "Most come in editions sized to the timber sold in your country, in inches or millimetres.</p>" +
         "".join(f'<h2><a href="{c[0]}/">{E(c[1])}</a></h2>{cards(c[4], "")}' for c in CATS))
 ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Fern & Fable", "url": SITE,

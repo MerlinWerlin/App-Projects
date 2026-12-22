@@ -156,3 +156,9 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 - Search Console: added and verified the root property https://merlinwerlin.github.io/ (covers all sites, incl. the store, which Google had never seen). Keep google64fc2cf9ad130184.html in the root repo.
 - Sitemaps: every one shows "Couldn't fetch" in Search Console although the files are valid and return 200. Added root sitemap-index.xml and submitted it and the store sitemap; both also showed "Couldn't fetch" minutes later. Recheck.
 - Indexing requested (10): the 4 new app guides, record-shelf-size-guide, root home, store home, lanterns, switch-covers, bonsai-pots. IndexNow 200.
+
+## 16 new plans on the plans site (23 Dec 2026)
+- Added pages for the 16 plans that went live on Etsy on 23 Dec (all 16 confirmed on the shop page first). Site is now 65 pages, 55 plans.
+- New category page: pet-furniture-plans (litter box cabinet, pet steps, rabbit hutch, cat nook table).
+- New "Good to know" line on 12 plan pages, taken from each listing (supervision, wall fixing, fire distance and so on).
+- garden-bar-cart is not live yet: do not add it until it is.
