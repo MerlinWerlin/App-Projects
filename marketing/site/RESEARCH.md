@@ -162,3 +162,9 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 - New category page: pet-furniture-plans (litter box cabinet, pet steps, rabbit hutch, cat nook table).
 - New "Good to know" line on 12 plan pages, taken from each listing (supervision, wall fixing, fire distance and so on).
 - garden-bar-cart is not live yet: do not add it until it is.
+
+## 13 more plans on the plans site (26 Dec 2026)
+- Added the 13 plans that went live on Etsy on 26 Dec (all 13 seen on the shop page). Site is now 80 pages, 68 plans.
+- Two new categories: bird house, feeder and beehive plans; garage, shed and workshop plans. The bird feeders, tool shed and tool cart moved there from the garden page.
+- Two page addresses differ from the plan folders on purpose: possum-proof-veggie-box is raised-garden-bed-mesh-lid (the plan makes no promise about animals) and esky-cabinet is cooler-cabinet (Esky is a brand name).
+- Still to do: Google indexing requests for the new pages, a few a day.
