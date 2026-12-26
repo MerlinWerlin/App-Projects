@@ -50,6 +50,7 @@ from the apps' real store screenshots, so no AI label (TikTok gets the "Your bra
 | 2026-12-20 12:00 | Woodwork plan: tilted-record-cubby | WW-P30 | Tilted Record Cubby Plan: Plywood LP Storage Box on X Legs (PDF) | Etsy listing | scheduled (DIY Woodworking Plans, AI-modified on) | (URL once live) |
 | 2026-12-21 12:00 | Woodwork plan: cat-nook-side-table | WW-P31 | Cat Nook Side Table Plan: Plywood Cat Bed & Nightstand (PDF) | Etsy listing | scheduled (DIY Woodworking Plans, AI-modified on) | (URL once live) |
 | 2026-12-22 12:00 | Woodwork plan: log-store | WW-P32 | Firewood Log Store Plans: DIY Wood Shed With Kindling Shelf (PDF) | Etsy listing | scheduled (DIY Woodworking Plans, AI-modified on) | (URL once live) |
+| 2026-12-26 | Woodwork plan REEL: litter-box-cabinet | WW-R01 | Hidden Litter Box Cabinet Plan: A Sideboard Your Cat Can Use (PDF) | Etsy listing | live (DIY Woodworking Plans; first video pin, 27 s, calm Google voice; Pinterest showed no AI-modified switch for the video, so the AI note is on screen and in the description; compare views on 2 Jan before making more) | https://au.pinterest.com/pin/1047298088375784088/ |
 
 19 Dec 2026: every pin scheduled 11 Nov-11 Dec that went live now has its pin URL in `marketing/analytics/posts.csv`
 (45 rows backfilled) and `pin_url` in its pins JSON. WW-P25 (tree bench) never went live: reschedule it. Pinterest had
