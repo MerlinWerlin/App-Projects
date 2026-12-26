@@ -1,4 +1,5 @@
 import {
+  MIN_APP_OPENS,
   MIN_DAYS_BETWEEN_ASKS,
   RATING_KEY,
   RatingController,
@@ -20,9 +21,9 @@ import { MemoryKv, type KvStore } from './store';
 const DAY = 24 * 60 * 60 * 1000;
 const T0 = 1_760_000_000_000;
 
-/** n finished successful sessions, first launch at T0, plus an open session. */
+/** n app opens (the current one included), first launch at T0, with the current open's state. */
 function grown(n: number, open = { success: true, error: false }): RatingState {
-  return { ...emptyRatingState(), firstLaunchAt: T0, successfulSessions: n, open };
+  return { ...emptyRatingState(), firstLaunchAt: T0, opens: n, open };
 }
 
 const ctx = (days: number, over: Partial<{ appVersion: string; screen: 'remote' | 'addTv' | 'onboarding' | 'other' }> = {}) => ({
@@ -33,35 +34,32 @@ const ctx = (days: number, over: Partial<{ appVersion: string; screen: 'remote' 
 });
 
 describe('ratingVerdict', () => {
-  it('asks after 7 days and 3 successful sessions (current one included)', () => {
-    expect(ratingVerdict(grown(2), ctx(7))).toBe('ask');
-    expect(shouldAskForRating(grown(2), ctx(30))).toBe(true);
+  it('asks on the 10th app open (current one included), with no days-since-install wait', () => {
+    expect(MIN_APP_OPENS).toBe(10);
+    expect(ratingVerdict(grown(10), ctx(0.5))).toBe('ask');
+    expect(shouldAskForRating(grown(25), ctx(30))).toBe(true);
+    expect(ratingVerdict({ ...grown(10), firstLaunchAt: null }, ctx(0))).toBe('ask');
   });
 
-  it('waits 7 days after the first launch', () => {
-    expect(ratingVerdict(grown(10), ctx(6.9))).toBe('too_soon');
-    expect(ratingVerdict({ ...grown(10), firstLaunchAt: null }, ctx(100))).toBe('too_soon');
-  });
-
-  it('needs 3 successful sessions', () => {
-    expect(ratingVerdict(grown(1), ctx(30))).toBe('few_sessions');
-    expect(ratingVerdict(grown(0), ctx(30))).toBe('few_sessions');
+  it('waits for 10 opens', () => {
+    expect(ratingVerdict(grown(9), ctx(300))).toBe('few_opens');
+    expect(ratingVerdict(grown(0), ctx(300))).toBe('few_opens');
   });
 
   it('never in a session with an error, or before a success this session', () => {
-    expect(ratingVerdict(grown(5, { success: true, error: true }), ctx(30))).toBe('error_this_session');
-    expect(ratingVerdict(grown(5, { success: false, error: false }), ctx(30))).toBe('no_success_now');
-    expect(ratingVerdict({ ...grown(5), open: null }, ctx(30))).toBe('no_success_now');
+    expect(ratingVerdict(grown(12, { success: true, error: true }), ctx(30))).toBe('error_this_session');
+    expect(ratingVerdict(grown(12, { success: false, error: false }), ctx(30))).toBe('no_success_now');
+    expect(ratingVerdict({ ...grown(12), open: null }, ctx(30))).toBe('no_success_now');
   });
 
   it('only on the remote screen (never onboarding / add-TV)', () => {
-    expect(ratingVerdict(grown(5), ctx(30, { screen: 'addTv' }))).toBe('wrong_screen');
-    expect(ratingVerdict(grown(5), ctx(30, { screen: 'onboarding' }))).toBe('wrong_screen');
-    expect(ratingVerdict(grown(5), ctx(30, { screen: 'other' }))).toBe('wrong_screen');
+    expect(ratingVerdict(grown(12), ctx(30, { screen: 'addTv' }))).toBe('wrong_screen');
+    expect(ratingVerdict(grown(12), ctx(30, { screen: 'onboarding' }))).toBe('wrong_screen');
+    expect(ratingVerdict(grown(12), ctx(30, { screen: 'other' }))).toBe('wrong_screen');
   });
 
   it('at most once per version, and not again within 90 days on a new version', () => {
-    const asked = markAsked(grown(5), '1.0.0', T0 + 30 * DAY);
+    const asked = markAsked(grown(12), '1.0.0', T0 + 30 * DAY);
     expect(ratingVerdict(asked, ctx(400))).toBe('asked_this_version');
     expect(ratingVerdict(asked, ctx(31, { appVersion: '1.1.0' }))).toBe('asked_recently');
     expect(ratingVerdict(asked, ctx(30 + MIN_DAYS_BETWEEN_ASKS, { appVersion: '1.1.0' }))).toBe('ask');
@@ -69,13 +67,14 @@ describe('ratingVerdict', () => {
 });
 
 describe('session bookkeeping', () => {
-  it('counts a finished session only if it had a success and no error', () => {
+  it('counts every open, and a finished session as successful only with a success and no error', () => {
     let s = startSession(emptyRatingState(), T0);
     expect(s.firstLaunchAt).toBe(T0);
     s = startSession(recordSuccess(s), T0 + DAY); // success
     s = startSession(recordError(recordSuccess(s)), T0 + 2 * DAY); // success + error: not counted
     s = startSession(s, T0 + 3 * DAY); // nothing sent: not counted
     expect(s.successfulSessions).toBe(1);
+    expect(s.opens).toBe(4);
     expect(s.firstLaunchAt).toBe(T0);
     expect(s.open).toEqual({ success: false, error: false });
   });
@@ -86,8 +85,14 @@ describe('session bookkeeping', () => {
     for (const raw of [null, '', '{', 'null', '[]', '{"version":99}', '{"version":1,"successfulSessions":-3,"askedVersions":[1,"a"]}']) {
       const p = parseRatingState(raw);
       expect(p.successfulSessions).toBeGreaterThanOrEqual(0);
+      expect(p.opens).toBeGreaterThanOrEqual(0);
       expect(p.askedVersions.every((v) => typeof v === 'string')).toBe(true);
     }
+  });
+
+  it('state saved before opens were counted starts from its successful sessions', () => {
+    const old = '{"version":1,"firstLaunchAt":1,"successfulSessions":6,"askedVersions":[],"lastAskedAt":null,"open":null}';
+    expect(parseRatingState(old).opens).toBe(6);
   });
 });
 
@@ -138,14 +143,21 @@ describe('RatingController', () => {
     return c;
   }
 
-  it('asks once on the 3rd good launch after a week, and never again for this version', async () => {
-    const env = setup();
+  /** n launches a few hours apart; returns the last controller. */
+  async function launches(env: ReturnType<typeof setup>, n: number) {
     let c = await launch(env);
-    expect(await c.maybeAsk('remote')).toBe('too_soon');
-    env.advance(3 * DAY);
-    c = await launch(env);
-    expect(await c.maybeAsk('remote')).toBe('too_soon');
-    env.advance(4 * DAY);
+    for (let i = 1; i < n; i++) {
+      env.advance(3 * 60 * 60 * 1000);
+      c = await launch(env);
+    }
+    return c;
+  }
+
+  it('asks once on the 10th launch, and never again for this version', async () => {
+    const env = setup();
+    let c = await launches(env, 9);
+    expect(await c.maybeAsk('remote')).toBe('few_opens');
+    env.advance(DAY);
     c = await launch(env);
     expect(await c.maybeAsk('addTv')).toBe('wrong_screen');
     expect(await c.maybeAsk('remote')).toBe('ask');
@@ -158,16 +170,11 @@ describe('RatingController', () => {
     expect(JSON.parse((await env.kv.getItem(RATING_KEY)) ?? '{}').askedVersions).toEqual(['1.0.0']);
   });
 
-  it('a launch with an error neither counts nor asks', async () => {
+  it('never asks in an open with an error', async () => {
     const env = setup();
-    await launch(env);
+    await launches(env, 9);
     env.advance(DAY);
-    await launch(env, { error: true });
-    env.advance(DAY);
-    let c = await launch(env);
-    env.advance(7 * DAY);
-    expect(await c.maybeAsk('remote')).toBe('few_sessions'); // 2 good so far (error one skipped)
-    c = await launch(env, { error: true });
+    let c = await launch(env, { error: true });
     expect(await c.maybeAsk('remote')).toBe('error_this_session');
     c = await launch(env);
     expect(await c.maybeAsk('remote')).toBe('ask');
@@ -175,11 +182,7 @@ describe('RatingController', () => {
 
   it('does not use up the ask when the review sheet is unavailable', async () => {
     const env = setup({ shown: false });
-    for (let i = 0; i < 3; i++) {
-      await launch(env);
-      env.advance(4 * DAY);
-    }
-    const c = await launch(env);
+    const c = await launches(env, 10);
     expect(await c.maybeAsk('remote')).toBe('unavailable');
     expect(c.getState().askedVersions).toEqual([]);
     expect(parseRatingState(await env.kv.getItem(RATING_KEY)).askedVersions).toEqual([]);
@@ -187,11 +190,7 @@ describe('RatingController', () => {
 
   it('treats a throwing review call as asked (polite side)', async () => {
     const env = setup({ shown: 'throw' });
-    for (let i = 0; i < 3; i++) {
-      await launch(env);
-      env.advance(4 * DAY);
-    }
-    const c = await launch(env);
+    const c = await launches(env, 10);
     expect(await c.maybeAsk('remote')).toBe('ask');
     expect(await c.maybeAsk('remote')).toBe('asked_this_version');
   });
@@ -215,6 +214,7 @@ describe('RatingController', () => {
     env.advance(SESSION_GAP_MS);
     expect(await c.onForeground('remote')).toBe('new_session');
     expect(c.getState().successfulSessions).toBe(1);
+    expect(c.getState().opens).toBe(2); // the short trip away did not count as an open
     expect(c.getState().open).toEqual({ success: false, error: false });
   });
 
