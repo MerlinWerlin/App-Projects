@@ -23,6 +23,7 @@ import { IconBtn, Segmented } from '../../src/ui/kit';
 import { FONT, PROMPTER, RADIUS, SPACE, STAGE, TYPE } from '../../src/theme/theme';
 import { Prompter, type PrompterHandle } from '../../src/ui/Prompter';
 import { useVoiceGate } from '../../src/ui/useVoiceGate';
+import { askForRatingAfterGoodMoment } from '../../src/state/rating';
 
 export default function PromptScreen() {
   useKeepAwake();
@@ -40,6 +41,10 @@ export default function PromptScreen() {
   const voiceAllowed = app.can('voice');
   const mode = voiceAllowed ? selectedMode : 'steady';
   const [running, setRunning] = useState(false);
+  const runningRef = useRef(false);
+  useEffect(() => {
+    runningRef.current = running;
+  }, [running]);
   const [count, setCount] = useState<number | null>(null);
   const [speed, setSpeed] = useState(1);
   const [chrome, setChrome] = useState(true);
@@ -238,6 +243,8 @@ export default function PromptScreen() {
     setChrome(true);
     success(prefs.haptics);
     if (script) app.saveScript({ ...(fromTop.current && secs > 5 ? recordTake(script, secs) : script), lastWord: 0 });
+    // A finished read is a good moment; skipped if a new read has started by the time it fires.
+    askForRatingAfterGoodMoment(() => !runningRef.current);
   }, [prefs.haptics, script, app]);
   const onEndRef = useRef(onEnd);
   onEndRef.current = onEnd;
