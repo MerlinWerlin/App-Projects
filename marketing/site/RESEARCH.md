@@ -171,3 +171,4 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 - Two new categories: bird house, feeder and beehive plans; garage, shed and workshop plans. The bird feeders, tool shed and tool cart moved there from the garden page.
 - Two page addresses differ from the plan folders on purpose: possum-proof-veggie-box is raised-garden-bed-mesh-lid (the plan makes no promise about animals) and esky-cabinet is cooler-cabinet (Esky is a brand name).
 - Google indexing requested 26 Dec: garage-shed-plans, bird-house-beehive-plans, litter-box-cabinet, hexagon-picnic-table, surfboard-rack, bike-shelter, backyard-beehive, fire-pit-benches, corner-banquette, nest-box-set. (See the count above for what is left.) Sitemap still says Couldn't fetch.
+- Added hanging-basket-tree (4648769507) and clamp-rack (4648770097), both seen live on the Etsy shop page 26 Dec. Now 87 pages, 74 plans. Google indexing not requested yet for these two (daily limit used up).

@@ -1,4 +1,4 @@
-"""Add the 17 plans that went live 26 Dec 2026. Facts only from each plan's Etsy listing text."""
+"""Add the 19 plans that went live 26 Dec 2026. Facts only from each plan's Etsy listing text."""
 import json,re,pathlib
 H=pathlib.Path(__file__).parent; W=pathlib.Path(r"C:/Users/jared/Desktop/Woodworking project plans/woodworking-plans/etsy-upload")
 # site slug, Etsy ID, source folder, name (two site slugs differ on purpose: no "possum-proof" claim, no Esky brand name)
@@ -18,9 +18,12 @@ umbrella-stand 4648602835 umbrella-stand Umbrella Stand
 stacking-stools 4648605524 stacking-stools Stacking Stools with Cushions
 window-flower-boxes 4648620717 window-flower-boxes Window Flower Box
 window-shutters 4648621107 window-shutters Board and Batten Window Shutters
-picket-fence-gate 4648614002 picket-fence-gate Picket Fence and Gate"""
+picket-fence-gate 4648614002 picket-fence-gate Picket Fence and Gate
+hanging-basket-tree 4648769507 hanging-basket-tree Hanging Basket Tree
+clamp-rack 4648770097 clamp-rack Wall-Mounted Clamp Racks"""
 # listings that give sizes or costs over several lines, joined by hand
-FIX={"bike-shelter":{"size":"Roof width × roof length × height: US 82 × 94-9/16 × 82-5/8 in · AU 2057 × 2364 × 2099 mm · UK 2065 × 2364 × 2115 mm · EU, DE 2098 × 2307 × 2115 mm"},
+FIX={"clamp-rack":{"size":"One rack, width × depth × height: US 36-1/2 × 5-3/4 × 5-1/2 in · AU 860 × 149 × 140 mm · UK 910 × 150 × 144 mm · EU, DE 1020 × 148 × 140 mm","cost":"both racks about US $34–58 · AU $68–91 · UK £33–48 · EU, DE €38–64. Long bit holder, drill bits, plugs, sandpaper and oil about US $25–60 · AU $35–89 · UK £20–58 · EU, DE €25–66. Tools not included"},
+ "bike-shelter":{"size":"Roof width × roof length × height: US 82 × 94-9/16 × 82-5/8 in · AU 2057 × 2364 × 2099 mm · UK 2065 × 2364 × 2115 mm · EU, DE 2098 × 2307 × 2115 mm"},
  "backyard-beehive":{"size":"Roof: US 21-1/8 × 25-1/8 in · AU 536 × 638 mm · UK 564 × 566 mm · EU 564 × 632 mm · DE 564 × 614 mm. Height: US 46-3/4 in · AU 1161 mm · UK 1121 mm · EU 1178 mm · DE 1213 mm",
   "cost":"materials about US $185–294 · AU $421–572 · UK £254–340 · EU €240–335 · DE €256–359. Frames and other hive parts are extra: about US $210–280 · AU $285–420 · UK £96–164 · EU €98–157 · DE €107–164"},
  "hexagon-picnic-table":{"size":"Across the flats: US 86-7/8 in · AU 2227 mm · UK 2317 mm · EU, DE 2227 mm. Corner to corner: US 100-5/16 in · AU 2572 mm · UK 2676 mm · EU, DE 2572 mm. Table 29-1/2 in / 745 mm high"},
