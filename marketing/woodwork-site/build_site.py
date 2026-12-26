@@ -16,8 +16,11 @@ CATS = [
   "Woodworking plans for record storage: towers, crates, consoles, racks and stands for vinyl LPs.",
   ["flip-bin-record-stand","zigzag-record-tower","v-cradle-record-rack","record-console","x-leg-record-table","tilted-record-cubby","stacking-lp-crates","cantilever-record-tower","hifi-record-bench","lp-speaker-stands"]),
  ("garden-plans", "Garden and outdoor woodworking plans", "Benches, planters, stores and more for outside",
-  "Woodworking plans for the garden: benches, a hexagon picnic table, planters, a raised bed with mesh lid, a bar cart, cooler cabinet, log store, gate and bin store.",
-  ["four-board-bench","garden-bar","planter-bench","plant-ladder","log-store","arbour-bench","cushion-deck-box","spiral-plant-stand","tree-bench","z-brace-garden-gate","three-bin-store","cubby-house-sandpit","hose-box-seat","fire-pit-benches","trellis-privacy-planter","hexagon-picnic-table","garden-bar-cart","raised-garden-bed-mesh-lid","wishing-well-planter","cooler-cabinet","folding-camp-table"]),
+  "Woodworking plans for the garden: benches, a hexagon picnic table, planters, a raised bed with mesh lid, a bar cart, cooler cabinet, log store and bin store.",
+  ["four-board-bench","garden-bar","planter-bench","plant-ladder","log-store","arbour-bench","cushion-deck-box","spiral-plant-stand","tree-bench","three-bin-store","cubby-house-sandpit","hose-box-seat","fire-pit-benches","trellis-privacy-planter","hexagon-picnic-table","garden-bar-cart","raised-garden-bed-mesh-lid","wishing-well-planter","cooler-cabinet","folding-camp-table"]),
+ ("fence-gate-window-box-plans", "Fence, gate and window box plans", "A picket fence, a gate, flower boxes and shutters for the front of the house",
+  "Woodworking plans for the front of the house: a picket fence with arched gate, a Z-brace garden gate, window flower boxes and board-and-batten shutters.",
+  ["picket-fence-gate","z-brace-garden-gate","window-flower-boxes","window-shutters"]),
  ("bird-house-beehive-plans", "Bird house, feeder and beehive plans", "Nest boxes, feeding tables and a hive you can build",
   "Woodworking plans for garden wildlife: a set of three nest boxes, a bird feeding table, a bird feeding station and a backyard beehive.",
   ["nest-box-set","bird-feeding-table","bird-feeding-station","backyard-beehive"]),
@@ -63,8 +66,11 @@ NOTES = {"montessori-floor-bed": "Always supervise young children, and check eve
  "nest-box-set": "The boxes are pictured together as a set, but in the garden they should hang apart. The plan covers where to hang them and when to clean them.",
  "monitor-stand-drawer": "Measure your monitor's foot before you buy wood: all of it has to stand on the top, which is 596 × 320 mm (23-1/2 × 12-5/8 in in the US edition).",
  "umbrella-stand": "Buy the drip tray first. It is an ordinary square cake pan or plant saucer, not included, and the stand is made for the tray sizes in the listing. For indoors or a covered porch.",
- "stacking-stools": "For indoors or a dry, covered patio, not for rain. The stools are for sitting, one person each, not for standing or climbing on."}
-BAN = re.compile(r"\b(kg|lb|lbs|load|strong|sturd|holds? up|weight|wind|safe|safety|certif|rated|bear|kids?|child)", re.I)
+ "stacking-stools": "For indoors or a dry, covered patio, not for rain. The stools are for sitting, one person each, not for standing or climbing on.",
+ "window-flower-boxes": "For ground-floor windows only. A box full of wet soil is heavy and hangs on the screws in your wall, so check your wall type first: the Etsy listing says which walls it fits and which it doesn't. Not for upper floors or balconies, over a path or a door, or under a window you may need as an escape route.",
+ "window-shutters": "For ground-floor windows only. The shutters are decorative: they are fixed to the wall, don't close and don't protect the window. Check your wall type, your studs and the free wall beside the window first: the Etsy listing says which walls they fit and which they don't.",
+ "picket-fence-gate": "Check your local fence rules, and find out where pipes and cables run before you dig. This is a low garden fence for fairly level ground, not a pool fence and not a barrier for children or animals."}
+BAN = re.compile(r"\b(kg|lb|lbs|load|strong|sturd|holds? up|weight|wind(?!ow)|safe|safety|certif|rated|bear|kids?|child)", re.I)
 by = {p["slug"]: p for p in plans}
 assert sorted(s for c in CATS for s in c[4]) == sorted(by), set(by) ^ {s for c in CATS for s in c[4]}
 for p in plans:

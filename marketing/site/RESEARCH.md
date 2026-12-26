@@ -164,8 +164,10 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 - garden-bar-cart is not live yet: do not add it until it is.
 
 ## 13 more plans on the plans site (26 Dec 2026)
-- Later the same day: stacking-stools added too (in add13.py). Site is now 81 pages, 69 plans.
+- Later the same day: stacking-stools added too (in add13.py). That made 81 pages, 69 plans.
+- Later again: window-flower-boxes, window-shutters and picket-fence-gate added, with a new category fence-gate-window-box-plans (the Z-brace gate moved there). Site is now 85 pages, 72 plans.
+- Google requests also sent for stacking-stools and picket-fence-gate, then the daily quota ran out (12 that day). Still to request: fence-gate-window-box-plans and 23 of the 33 December plan pages.
 - Added the 13 plans that went live on Etsy on 26 Dec (all 13 seen on the shop page). That made 80 pages, 68 plans.
 - Two new categories: bird house, feeder and beehive plans; garage, shed and workshop plans. The bird feeders, tool shed and tool cart moved there from the garden page.
 - Two page addresses differ from the plan folders on purpose: possum-proof-veggie-box is raised-garden-bed-mesh-lid (the plan makes no promise about animals) and esky-cabinet is cooler-cabinet (Esky is a brand name).
-- Google indexing requested 26 Dec: garage-shed-plans, bird-house-beehive-plans, litter-box-cabinet, hexagon-picnic-table, surfboard-rack, bike-shelter, backyard-beehive, fire-pit-benches, corner-banquette, nest-box-set. 21 of the 29 December plan pages still to request. Sitemap still says Couldn't fetch.
+- Google indexing requested 26 Dec: garage-shed-plans, bird-house-beehive-plans, litter-box-cabinet, hexagon-picnic-table, surfboard-rack, bike-shelter, backyard-beehive, fire-pit-benches, corner-banquette, nest-box-set. (See the count above for what is left.) Sitemap still says Couldn't fetch.
