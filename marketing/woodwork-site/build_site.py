@@ -16,17 +16,20 @@ CATS = [
   "Woodworking plans for record storage: towers, crates, consoles, racks and stands for vinyl LPs.",
   ["flip-bin-record-stand","zigzag-record-tower","v-cradle-record-rack","record-console","x-leg-record-table","tilted-record-cubby","stacking-lp-crates","cantilever-record-tower","hifi-record-bench","lp-speaker-stands"]),
  ("garden-plans", "Garden and outdoor woodworking plans", "Benches, planters, stores and more for outside",
-  "Woodworking plans for the garden: benches, a hexagon picnic table, planters, a raised bed with mesh lid, a hanging basket tree, a bar cart, cooler cabinet, log store and bin store.",
-  ["four-board-bench","garden-bar","planter-bench","plant-ladder","log-store","arbour-bench","cushion-deck-box","spiral-plant-stand","tree-bench","three-bin-store","cubby-house-sandpit","hose-box-seat","fire-pit-benches","trellis-privacy-planter","hexagon-picnic-table","garden-bar-cart","raised-garden-bed-mesh-lid","wishing-well-planter","cooler-cabinet","folding-camp-table","hanging-basket-tree"]),
- ("fence-gate-window-box-plans", "Fence, gate and window box plans", "A picket fence, a gate, flower boxes and shutters for the front of the house",
-  "Woodworking plans for the front of the house: a picket fence with arched gate, a Z-brace garden gate, window flower boxes and board-and-batten shutters.",
-  ["picket-fence-gate","z-brace-garden-gate","window-flower-boxes","window-shutters"]),
+  "Woodworking plans for the garden: benches, a hexagon picnic table, planters, a raised bed with mesh lid, a hanging basket tree, a patio umbrella planter box, a fire pit table lid, a porch post table, a bar cart, log store and bin store.",
+  ["four-board-bench","garden-bar","planter-bench","plant-ladder","log-store","arbour-bench","cushion-deck-box","spiral-plant-stand","tree-bench","three-bin-store","cubby-house-sandpit","hose-box-seat","fire-pit-benches","trellis-privacy-planter","hexagon-picnic-table","garden-bar-cart","raised-garden-bed-mesh-lid","wishing-well-planter","cooler-cabinet","folding-camp-table","hanging-basket-tree","umbrella-stand-planter","fire-pit-table-lid","veranda-post-table"]),
+ ("fence-gate-window-box-plans", "Fence, gate, letterbox and window box plans", "A picket fence, a gate, a letterbox, flower boxes and shutters for the front of the house",
+  "Woodworking plans for the front of the house: a picket fence with arched gate, a Z-brace garden gate, a wooden letterbox (mailbox) on a post, window flower boxes and board-and-batten shutters.",
+  ["picket-fence-gate","z-brace-garden-gate","letterbox-on-post","window-flower-boxes","window-shutters"]),
  ("bird-house-beehive-plans", "Bird house, feeder and beehive plans", "Nest boxes, feeding tables and a hive you can build",
   "Woodworking plans for garden wildlife: a set of three nest boxes, a bird feeding table, a bird feeding station and a backyard beehive.",
   ["nest-box-set","bird-feeding-table","bird-feeding-station","backyard-beehive"]),
- ("garage-shed-plans", "Garage, shed and workshop plans", "Bike, board, clamp and tool storage, plus folding sawhorses",
-  "Woodworking plans for the garage and shed: a bike shelter for two bikes, a freestanding surfboard rack, clamp racks, folding sawhorses, a lean-to tool shed and a garden tool cart.",
-  ["bike-shelter","surfboard-rack","folding-sawhorses","lean-to-tool-shed","garden-tool-cart","clamp-rack"]),
+ ("workbench-plans", "Workbench and workshop plans", "Workbenches, a router table, a miter saw station and shop storage",
+  "Woodworking plans for the workshop: a solid workbench with a vise, a fold-down wall workbench, a rolling router table cabinet, a miter saw station, folding sawhorses and clamp racks.",
+  ["solid-workbench","fold-down-workbench","mitre-saw-station","router-table-cabinet","folding-sawhorses","clamp-rack"]),
+ ("garage-shed-plans", "Garage and shed storage plans", "Bike, board, tub, rod and tool storage",
+  "Woodworking plans for garage and shed storage: a rack for twelve storage tubs, a bike wall hanger, a bike shelter, a fishing rod rack, a surfboard rack, a lean-to tool shed and a garden tool cart.",
+  ["tub-rack","bike-wall-hanger","bike-shelter","fishing-rod-rack","surfboard-rack","lean-to-tool-shed","garden-tool-cart"]),
  ("clothesline-plans", "DIY clothesline and airer plans", "Timber washing lines and a wall airer you can build",
   "Woodworking plans for drying washing: a fold-down wall airer, a Y-post clothesline, a timber hoist, a pergola clothesline and an old-fashioned post clothesline.",
   ["fold-down-wall-airer","y-post-clothesline","timber-hoist-clothesline","pergola-clothesline","timber-clothesline"]),
@@ -36,9 +39,9 @@ CATS = [
  ("furniture-plans", "Living room and home furniture plans", "Tables, shelves and storage for inside",
   "Woodworking plans for the home: a trestle desk, monitor stand with drawer, corner banquette, folding low table, stacking stools, coffee and side tables, bookcases, wall shelves, an umbrella stand and a kitchen island.",
   ["waterfall-stack-table","leaning-bookcase","cross-panel-side-table","rolling-kitchen-island","honeycomb-wall-shelves","dollhouse-bookshelf","trestle-desk","chabudai-low-table","corner-banquette","slatted-bath-bench","toddler-kitchen-tower","monitor-stand-drawer","umbrella-stand","stacking-stools"]),
- ("pet-furniture-plans", "Pet furniture plans", "Cabinets, steps and a hutch for cats, dogs and rabbits",
-  "Woodworking plans for pet owners: a hidden litter box cabinet, pet steps for the bed, a rabbit hutch with run and a side table with a cat nook.",
-  ["litter-box-cabinet","pet-steps","rabbit-hutch-run","cat-nook-side-table"]),
+ ("pet-furniture-plans", "Pet furniture plans", "A window catio, cabinets, steps and a hutch for cats, dogs and rabbits",
+  "Woodworking plans for pet owners: a window catio, a hidden litter box cabinet, pet steps for the bed, a rabbit hutch with run and a side table with a cat nook.",
+  ["window-catio","litter-box-cabinet","pet-steps","rabbit-hutch-run","cat-nook-side-table"]),
 ]
 # Things a buyer should know before building, from each listing
 NOTES = {"montessori-floor-bed": "Always supervise young children, and check every joint and screw now and then. The mattress is not included.",
@@ -71,7 +74,19 @@ NOTES = {"montessori-floor-bed": "Always supervise young children, and check eve
  "window-shutters": "For ground-floor windows only. The shutters are decorative: they are fixed to the wall, don't close and don't protect the window. Check your wall type, your studs and the free wall beside the window first: the Etsy listing says which walls they fit and which they don't.",
  "picket-fence-gate": "Check your local fence rules, and find out where pipes and cables run before you dig. This is a low garden fence for fairly level ground, not a pool fence and not a barrier for children or animals.",
  "hanging-basket-tree": "For baskets up to 35 cm (14 in) across and up to 65 cm (26 in) from the hook to the bottom. It needs level ground, and it is best in a garden corner or flower bed, not next to a path or a door. Hang the baskets in pairs, and take them down when strong wind is forecast. Not for climbing or swinging on. Baskets and plants are not part of the plan.",
- "clamp-rack": "Made for F-clamps and parallel clamps, not pipe clamps, wooden handscrews or spring clamps. Measure your clamps first: the Etsy listing gives the biggest bar thickness and the smallest opening for each edition. It needs timber studs, brick, block or concrete behind it. Plasterboard or drywall alone is not enough, and neither are metal studs."}
+ "clamp-rack": "Made for F-clamps and parallel clamps, not pipe clamps, wooden handscrews or spring clamps. Measure your clamps first: the Etsy listing gives the biggest bar thickness and the smallest opening for each edition. It needs timber studs, brick, block or concrete behind it. Plasterboard or drywall alone is not enough, and neither are metal studs.",
+ "letterbox-on-post": "Ask your local post office before you build: rules differ from place to place, and the plan is not approved by any postal service. In the US it is for homes where the carrier walks to the door. It is not a curbside mailbox. It doesn't suit France, where a standard box is required, and in the Netherlands it is a little under the size the rule asks for. The post is set in concrete, so check for buried pipes and cables before you dig.",
+ "tub-rack": "Measure your tub first. Without the lid, the rim has to stick out at least 16 mm (5/8 in) on both long sides, or 15 mm in the UK edition. The rack must be screwed to at least two timber studs, or into brick, block or concrete. Plasterboard or drywall alone is not enough, and neither are metal studs.",
+ "window-catio": "For ground-floor windows that slide sideways, slide up or open inwards, up to 1010 × 1000 mm (39 × 39 in) measured outside. It needs level paving or concrete below and flat, clear wall around the window. Check your wall type first: the Etsy listing says which walls it fits and which it doesn't. Don't put it on a window anyone may need as a way out in a fire. Check the box yourself before the cat goes in, and stay close at first.",
+ "router-table-cabinet": "Buy the router plate first, because the top is built around it. It is not for you if you want a miter slot, use bits over 50 mm (2 in) wide, or if your router's maker doesn't allow it to be used upside down in a table. The router, plate and table switch are bought separately.",
+ "fold-down-workbench": "Check your wall first. The cabinet is screwed to at least three timber studs, or into brick, block or concrete. Drywall alone and metal studs don't work. The top is heavy, so the lifting steps need two people. Not for a large vise or for hammering metal.",
+ "solid-workbench": "Buy the vise first. It has to be the kind that is screwed on under the bench top, with jaws up to 230 mm (9 in) wide. The vise is not included. The bench is for indoors, not for outside.",
+ "bike-wall-hanger": "Check your bike first. It is for one ordinary bike with a top tube, not for e-bikes, children's bikes, step-through frames, or bikes with a cable or hose under the top tube. The top tube may slope no more than 50 mm over 300 mm (2 in over 12 in). With a carbon frame, ask the bike's maker. The wall needs two timber studs, or brick, block or concrete. Plasterboard or drywall alone is not enough.",
+ "umbrella-stand-planter": "The box does not hold the umbrella: your umbrella's own base does that, and it must be the one the umbrella's maker asks for. For center-pole umbrellas up to 3 m (10 ft) across, never cantilever umbrellas. Measure your base before you buy: the Etsy listing gives the limits. It is a planter, not a seat or a step.",
+ "fire-pit-table-lid": "Only for a cold, dead-out fire pit. Ash can stay hot for days. Take both halves off before you light it, and put them well away from the fire. It fits round pits with a flat, level wall of stone, brick or block, not square pits, gas fire pits or steel bowls. Measure your pit first: the Etsy listing has the size table. It is a table, not a seat or a step.",
+ "veranda-post-table": "The table is screwed to the post and leaves 16 small screw holes, so ask the owner first if you rent. It fits solid, square wooden posts from 88 to 142 mm (3-3/8 to 5-5/8 in), not round, hollow, brick or steel ones. Your post may hold up the roof, so never notch it. It is a table, not a seat.",
+ "fishing-rod-rack": "Measure your longest rod and your ceiling first: a one-piece 7 ft (2.13 m) rod fits under an 8 ft (2.4 m) ceiling. For handles up to 35 mm (1-3/8 in) thick. Not for fly rods with the reel on or one-piece surf rods. For indoors, a dry garage or a shed.",
+ "mitre-saw-station": "Measure your saw before you buy the wood. The saw table can be 60 to 150 mm (2-1/2 to 6 in) high, and the saw up to 880 mm (34 in) at its widest. A sliding saw may need the station pulled away from the wall. Fix and use the saw as its own manual says. For a dry garage or workshop."}
 BAN = re.compile(r"\b(kg|lb|lbs|load|strong|sturd|holds? up|weight|wind(?!ow)|safe|safety|certif|rated|bear|kids?|child)", re.I)
 by = {p["slug"]: p for p in plans}
 assert sorted(s for c in CATS for s in c[4]) == sorted(by), set(by) ^ {s for c in CATS for s in c[4]}
@@ -81,6 +96,7 @@ for p in plans:
     p["intro"] = p["intro"].replace("cubby house for the kids with", "cubby house with")
     p["intro"] = " ".join(x for x in re.split(r"(?<=[.!?]) ", p["intro"]) if not re.search(r"\b(kids|safe\w*|certif\w*)\b", x, re.I))
     p["intro"] = re.sub(r"\bsturdy,? ", "", p["intro"]).replace("  ", " ").replace("Build a outdoor", "Build an outdoor")
+    if p["slug"] == "solid-workbench": p["intro"] = re.sub(r"\bvice\b", "vise", p["intro"]); p["inside"] = [re.sub(r"\bvice\b", "vise", b) for b in p["inside"]]
     m = re.search(r"\((\d+) pages?\)", p["insideTitle"], re.I)
     p["insideH"] = f"What's inside the PDF ({m.group(1)} pages)" if m else "What's inside the PDF"
     p["beginner"] = p["skill"].lower().startswith("beginner.")

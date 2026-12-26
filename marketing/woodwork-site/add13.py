@@ -1,4 +1,4 @@
-"""Add the 19 plans that went live 26 Dec 2026. Facts only from each plan's Etsy listing text."""
+"""Add the 31 plans that went live 26 Dec 2026. Facts only from each plan's Etsy listing text."""
 import json,re,pathlib
 H=pathlib.Path(__file__).parent; W=pathlib.Path(r"C:/Users/jared/Desktop/Woodworking project plans/woodworking-plans/etsy-upload")
 # site slug, Etsy ID, source folder, name (two site slugs differ on purpose: no "possum-proof" claim, no Esky brand name)
@@ -20,9 +20,31 @@ window-flower-boxes 4648620717 window-flower-boxes Window Flower Box
 window-shutters 4648621107 window-shutters Board and Batten Window Shutters
 picket-fence-gate 4648614002 picket-fence-gate Picket Fence and Gate
 hanging-basket-tree 4648769507 hanging-basket-tree Hanging Basket Tree
-clamp-rack 4648770097 clamp-rack Wall-Mounted Clamp Racks"""
+clamp-rack 4648770097 clamp-rack Wall-Mounted Clamp Racks
+letterbox-on-post 4648846026 letterbox-on-post Wooden Letterbox on a Post
+tub-rack 4648846610 tub-rack Storage Tub Rack
+window-catio 4648855455 window-catio Window Catio
+router-table-cabinet 4648856135 router-table-cabinet Rolling Router Table Cabinet
+fold-down-workbench 4648856451 fold-down-workbench Fold-Down Workbench
+solid-workbench 4648857009 solid-workbench Garage Workbench with Vise
+bike-wall-hanger 4648857317 bike-wall-hanger Bike Wall Hanger
+umbrella-stand-planter 4648849506 umbrella-stand-planter Patio Umbrella Planter Box
+fire-pit-table-lid 4648849912 fire-pit-table-lid Fire Pit Table Lid
+veranda-post-table 4648858857 veranda-post-table Porch Post Table
+fishing-rod-rack 4648850930 fishing-rod-rack Fishing Rod Rack
+mitre-saw-station 4648859953 mitre-saw-station Miter Saw Station"""
 # listings that give sizes or costs over several lines, joined by hand
-FIX={"clamp-rack":{"size":"One rack, width × depth × height: US 36-1/2 × 5-3/4 × 5-1/2 in · AU 860 × 149 × 140 mm · UK 910 × 150 × 144 mm · EU, DE 1020 × 148 × 140 mm","cost":"both racks about US $34–58 · AU $68–91 · UK £33–48 · EU, DE €38–64. Long bit holder, drill bits, plugs, sandpaper and oil about US $25–60 · AU $35–89 · UK £20–58 · EU, DE €25–66. Tools not included"},
+FIX={"letterbox-on-post":{"size":"Roof width × roof length × height: US 16-5/8 × 18-1/2 × 50-11/16 in · AU 430 × 475 × 1285 mm · UK 447 × 490 × 1291 mm · EU, DE 456 × 485 × 1283 mm"},
+ "tub-rack":{"size":"Example rack for 12 tubs, width × depth × height: US 66 × 26-1/2 × 71 in · AU 1469 × 580 × 1650 mm · UK 1496 × 661 × 1483 mm · EU, DE 1370 × 533 × 1934 mm. Yours depends on your tubs","cost":"materials for the example about US $68–119 · AU $186.50–239 · UK £84.50–116 · EU, DE €121–186. Wall screws or fixings, drill bits and sandpaper about US $24–48 · AU $31–69 · UK £18–40 · EU, DE €21–46. Tubs and tools not included"},
+ "window-catio":{"size":"Roof width × depth × height, with the sill at 865 mm (33-3/4 in): US 50 × 24-1/4 × 80-7/8 in · AU 1316 × 624 × 2079 mm · UK 1330 × 638 × 2084 mm · EU, DE 1280 × 658 × 2080 mm"},
+ "router-table-cabinet":{"size":"Length × depth × height: US 40 × 22 × 36 in · AU, UK, EU, DE 1000 × 560 × 900 mm","cost":"materials about US $310.50–524 · AU $516–777 · UK £248.50–467 · EU, DE €368.50–662. Switch, varnish, wax, hole saw, drill bits and sandpaper about US $70–139 · AU $121–241 · UK £75–142 · EU, DE €88–181. Router, bits and tools not included"},
+ "fold-down-workbench":{"size":"Open, length × depth × height: US 60 × 29-5/8 × 36 in · AU, UK, EU, DE 1500 × 743 × 900 mm. Folded, from the wall: US 10-1/4 in · AU 253 mm · UK 259 mm · EU, DE 271 mm","cost":"materials about US $136.50–230 · AU $232–364 · UK £123.50–216 · EU, DE €213–346. Oil or varnish, drill bits and sandpaper about US $34–69 · AU $50–94 · UK £25–51 · EU, DE €27–54. Tools not included"},
+ "solid-workbench":{"size":"Length × depth × height: US 70 × 27-1/2 × 34-1/2 in · AU 1750 × 700 × 880 mm · UK 1750 × 725 × 880 mm · EU, DE 1750 × 658 × 880 mm","cost":"materials about US $98.50–163 · AU $306.50–392 · UK £133.30–189 · EU, DE €199.20–273.40. Vise, oil or varnish, drill bits and small parts about US $81–233 · AU $113–327 · UK £69–183 · EU, DE €93–225. Tools not included"},
+ "bike-wall-hanger":{"size":"Width × depth × height: US 28 × 18-1/4 × 8 in · AU 700 × 469 × 203 mm · UK 700 × 468 × 218 mm · EU, DE 720 × 468 × 218 mm","cost":"materials about US $34–69 · AU $63–95 · UK £42–67 · EU, DE €44–78. Bit holder, stain, oil, plugs, drill bits and sandpaper about US $34–73 · AU $57–113 · UK £30–67 · EU, DE €36–75. Tools not included"},
+ "umbrella-stand-planter":{"size":"At the rim, width × depth × height: US 28-1/4 × 28-1/4 × 18-1/4 in · AU 720 × 720 × 462 mm · UK 720 × 720 × 470 mm · EU, DE 720 × 720 × 469 mm"},
+ "fire-pit-table-lid":{"size":"Across both halves, small / medium / large: US 34 / 45 / 56 in · AU 860 / 1150 / 1440 mm · UK, EU, DE 890 / 1190 / 1490 mm"},
+ "veranda-post-table":{"size":"Across × height: US 32-1/2 × 42 in · AU 820 × 1043 mm · UK 820 × 1059 mm · EU, DE 810 × 1057 mm"},
+ "clamp-rack":{"size":"One rack, width × depth × height: US 36-1/2 × 5-3/4 × 5-1/2 in · AU 860 × 149 × 140 mm · UK 910 × 150 × 144 mm · EU, DE 1020 × 148 × 140 mm","cost":"both racks about US $34–58 · AU $68–91 · UK £33–48 · EU, DE €38–64. Long bit holder, drill bits, plugs, sandpaper and oil about US $25–60 · AU $35–89 · UK £20–58 · EU, DE €25–66. Tools not included"},
  "bike-shelter":{"size":"Roof width × roof length × height: US 82 × 94-9/16 × 82-5/8 in · AU 2057 × 2364 × 2099 mm · UK 2065 × 2364 × 2115 mm · EU, DE 2098 × 2307 × 2115 mm"},
  "backyard-beehive":{"size":"Roof: US 21-1/8 × 25-1/8 in · AU 536 × 638 mm · UK 564 × 566 mm · EU 564 × 632 mm · DE 564 × 614 mm. Height: US 46-3/4 in · AU 1161 mm · UK 1121 mm · EU 1178 mm · DE 1213 mm",
   "cost":"materials about US $185–294 · AU $421–572 · UK £254–340 · EU €240–335 · DE €256–359. Frames and other hive parts are extra: about US $210–280 · AU $285–420 · UK £96–164 · EU €98–157 · DE €107–164"},
