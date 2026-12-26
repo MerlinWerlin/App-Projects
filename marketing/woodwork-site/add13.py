@@ -1,4 +1,4 @@
-"""Add the 13 plans that went live 26 Dec 2026. Facts only from each plan's Etsy listing text."""
+"""Add the 14 plans that went live 26 Dec 2026. Facts only from each plan's Etsy listing text."""
 import json,re,pathlib
 H=pathlib.Path(__file__).parent; W=pathlib.Path(r"C:/Users/jared/Desktop/Woodworking project plans/woodworking-plans/etsy-upload")
 # site slug, Etsy ID, source folder, name (two site slugs differ on purpose: no "possum-proof" claim, no Esky brand name)
@@ -14,7 +14,8 @@ folding-camp-table 4648593804 folding-camp-table Folding Camp Table
 folding-sawhorses 4648594052 folding-sawhorses Folding Sawhorses
 nest-box-set 4648602281 nest-box-set Nest Box Set
 monitor-stand-drawer 4648594918 monitor-stand-drawer Monitor Stand with Drawer
-umbrella-stand 4648602835 umbrella-stand Umbrella Stand"""
+umbrella-stand 4648602835 umbrella-stand Umbrella Stand
+stacking-stools 4648605524 stacking-stools Stacking Stools with Cushions"""
 # listings that give sizes or costs over several lines, joined by hand
 FIX={"bike-shelter":{"size":"Roof width × roof length × height: US 82 × 94-9/16 × 82-5/8 in · AU 2057 × 2364 × 2099 mm · UK 2065 × 2364 × 2115 mm · EU, DE 2098 × 2307 × 2115 mm"},
  "backyard-beehive":{"size":"Roof: US 21-1/8 × 25-1/8 in · AU 536 × 638 mm · UK 564 × 566 mm · EU 564 × 632 mm · DE 564 × 614 mm. Height: US 46-3/4 in · AU 1161 mm · UK 1121 mm · EU 1178 mm · DE 1213 mm",

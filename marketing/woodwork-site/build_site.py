@@ -31,8 +31,8 @@ CATS = [
   "Woodworking plans for the bedroom: a floating king bed, a queen bed with bookcase headboard, a Montessori floor bed, a daybed and an end-of-bed bench.",
   ["floating-king-bed","king-bed-slat-headboard","slat-back-daybed","end-of-bed-shoe-bench","bookcase-headboard-bed","montessori-floor-bed"]),
  ("furniture-plans", "Living room and home furniture plans", "Tables, shelves and storage for inside",
-  "Woodworking plans for the home: a trestle desk, monitor stand with drawer, corner banquette, folding low table, coffee and side tables, bookcases, wall shelves, an umbrella stand and a kitchen island.",
-  ["waterfall-stack-table","leaning-bookcase","cross-panel-side-table","rolling-kitchen-island","honeycomb-wall-shelves","dollhouse-bookshelf","trestle-desk","chabudai-low-table","corner-banquette","slatted-bath-bench","toddler-kitchen-tower","monitor-stand-drawer","umbrella-stand"]),
+  "Woodworking plans for the home: a trestle desk, monitor stand with drawer, corner banquette, folding low table, stacking stools, coffee and side tables, bookcases, wall shelves, an umbrella stand and a kitchen island.",
+  ["waterfall-stack-table","leaning-bookcase","cross-panel-side-table","rolling-kitchen-island","honeycomb-wall-shelves","dollhouse-bookshelf","trestle-desk","chabudai-low-table","corner-banquette","slatted-bath-bench","toddler-kitchen-tower","monitor-stand-drawer","umbrella-stand","stacking-stools"]),
  ("pet-furniture-plans", "Pet furniture plans", "Cabinets, steps and a hutch for cats, dogs and rabbits",
   "Woodworking plans for pet owners: a hidden litter box cabinet, pet steps for the bed, a rabbit hutch with run and a side table with a cat nook.",
   ["litter-box-cabinet","pet-steps","rabbit-hutch-run","cat-nook-side-table"]),
@@ -62,7 +62,8 @@ NOTES = {"montessori-floor-bed": "Always supervise young children, and check eve
  "folding-sawhorses": "Check that the shelf is down on both rails before you use a horse. Don't sit, stand or climb on them.",
  "nest-box-set": "The boxes are pictured together as a set, but in the garden they should hang apart. The plan covers where to hang them and when to clean them.",
  "monitor-stand-drawer": "Measure your monitor's foot before you buy wood: all of it has to stand on the top, which is 596 × 320 mm (23-1/2 × 12-5/8 in in the US edition).",
- "umbrella-stand": "Buy the drip tray first. It is an ordinary square cake pan or plant saucer, not included, and the stand is made for the tray sizes in the listing. For indoors or a covered porch."}
+ "umbrella-stand": "Buy the drip tray first. It is an ordinary square cake pan or plant saucer, not included, and the stand is made for the tray sizes in the listing. For indoors or a covered porch.",
+ "stacking-stools": "For indoors or a dry, covered patio, not for rain. The stools are for sitting, one person each, not for standing or climbing on."}
 BAN = re.compile(r"\b(kg|lb|lbs|load|strong|sturd|holds? up|weight|wind|safe|safety|certif|rated|bear|kids?|child)", re.I)
 by = {p["slug"]: p for p in plans}
 assert sorted(s for c in CATS for s in c[4]) == sorted(by), set(by) ^ {s for c in CATS for s in c[4]}
