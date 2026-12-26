@@ -45,6 +45,7 @@ const EXPO_MODULES = [
   'expo-sharing',
   'expo-splash-screen',
   'expo-status-bar',
+  'expo-store-review',
 ] as const;
 
 export const LICENCE_SECTIONS: readonly LicenceSection[] = [
