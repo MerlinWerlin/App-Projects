@@ -10,6 +10,7 @@
 // Nothing here sends anything: the screen opens Messages or the share sheet and the person presses Send.
 import type { Trip } from './model.ts';
 import { haversineMeters, validLatLon, type LatLon } from './poi.ts';
+import { googlePinUrl, mapsOs } from './mapLinks.ts';
 
 export const SAFE_CONTACTS_KEY = 'satchel.safeContacts.v1';
 export const MAX_CONTACTS = 5;
@@ -124,6 +125,7 @@ export function roundAccuracy(acc: number | null | undefined): number | null {
 
 /** Apple Maps pin at the position (https, so it opens on any phone), labelled when a label is given. */
 export function appleMapsPinUrl(lat: number, lon: number, label?: string | null): string {
+  if (mapsOs() === 'android') return googlePinUrl(lat, lon);
   const base = `https://maps.apple.com/?ll=${lat.toFixed(6)},${lon.toFixed(6)}`;
   const q = label?.trim();
   return q ? `${base}&q=${encodeURIComponent(q)}` : base;

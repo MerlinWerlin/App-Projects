@@ -41,7 +41,7 @@ import {
   type TrustOffer,
 } from '../src/core/safecheck.ts';
 import type { Key } from '../src/i18n/en.ts';
-import { pickContact } from '../src/native/contacts.ts';
+import { contactPickerSupported, pickContact } from '../src/native/contacts.ts';
 import { haptic } from '../src/native/device.ts';
 import { useScreenAwake } from '../src/native/keepAwake.ts';
 import { locateOnce, type LocateResult } from '../src/native/location.ts';
@@ -338,7 +338,7 @@ export default function SafeScreen() {
         {contacts.length > 0 ? <Text style={[typeScale.small, { color: theme.muted }]}>{t('f94.ticks.remembered')}</Text> : null}
         {contacts.length < MAX_CONTACTS ? (
           <View style={{ gap: space.s }}>
-            <Button kind="secondary" icon="person-add-outline" label={t('safe.contacts.pick')} hint={t('safe.contacts.pickHint')} onPress={pick} />
+            {contactPickerSupported ? <Button kind="secondary" icon="person-add-outline" label={t('safe.contacts.pick')} hint={t('safe.contacts.pickHint')} onPress={pick} /> : null}
             <TextField label={t('safe.contacts.name')} value={name} onChange={setName} autoCapitalize="words" />
             <TextField label={t('safe.contacts.phone')} value={phone} onChange={setPhone} inputMode="tel" placeholder={t('safe.contacts.phonePlaceholder')} />
             <Button kind="quiet" icon="add-outline" label={t('safe.contacts.add')} hint={t('safe.contacts.addHint')} onPress={addTyped} />

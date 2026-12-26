@@ -7,7 +7,7 @@ import { AccessibilityInfo, Alert, Text, View } from 'react-native';
 import { cleanCard, EMERGENCY_KEY, EMPTY_CARD, hasErrors, normaliseCard, sameCard, validateCard, type CardErrors } from '../src/core/emergency.ts';
 import { newId, type EmergencyCard, type EmergencyContact } from '../src/core/model.ts';
 import type { PermissionState } from '../src/core/permissions.ts';
-import { pickContact } from '../src/native/contacts.ts';
+import { contactPickerSupported, pickContact } from '../src/native/contacts.ts';
 import { useApp } from '../src/state/app.tsx';
 import { usePersisted } from '../src/state/persisted.ts';
 import { fonts, space } from '../src/theme/tokens.ts';
@@ -147,7 +147,7 @@ export default function EmergencyEditScreen() {
           </View>
         ))}
         <Button kind="quiet" label={t('emergency.edit.addContact')} hint={t('emergency.edit.addContactHint')} onPress={() => addContact()} />
-        <Button kind="quiet" label={t('emergency.edit.pickContact')} hint={t('emergency.edit.pickContactHint')} onPress={pick} />
+        {contactPickerSupported ? <Button kind="quiet" label={t('emergency.edit.pickContact')} hint={t('emergency.edit.pickContactHint')} onPress={pick} /> : null}
         {contactsPerm ? (
           <PermissionNotice kind="contacts" state={contactsPerm} onRetry={contactsPerm === 'ask' ? pick : undefined} onFallback={typeByHand} />
         ) : null}

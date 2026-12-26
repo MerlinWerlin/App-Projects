@@ -5,6 +5,7 @@
 import type { Item, Trip } from './model.ts';
 import { encodeQr } from './qr.ts';
 import { span, zonesReadable } from './timeline.ts';
+import { googleAddressUrl, mapsOs } from './mapLinks.ts';
 
 const STAY_PREFIX = 'satchel.stay.v1.';
 
@@ -156,6 +157,7 @@ export function appleMapsAddressUrl(place: Item['place']): string | null {
   const address = place?.address?.trim() || place?.localAddress?.trim();
   if (!address) return null;
   const name = place?.name?.trim();
+  if (mapsOs() === 'android') return googleAddressUrl(address, name);
   let url = `https://maps.apple.com/?address=${encodeURIComponent(address)}`;
   if (name) url += `&q=${encodeURIComponent(name)}`;
   return url;
