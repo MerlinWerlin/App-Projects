@@ -179,3 +179,4 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 - Added, all 10 seen live on the Etsy shop page: fence-tool-locker, rainwater-tank-screen, van-drawers, letterbox-lift-lid, fence-chalkboard, key-house-shelf, key-slat-panel, hall-mirror-shelf, knife-striped-block, knife-wall-rail. Now 112 pages, 96 plans.
 - New categories: entryway-plans and kitchen-plans (umbrella stand, kitchen island, banquette and toddler tower moved there from furniture-plans).
 - Sitemap still shows Couldn't fetch in Search Console.
+- Google indexing requested 27 Dec (11, then quota ran out): workbench-plans, entryway-plans, kitchen-plans, fence-gate-window-box-plans, window-catio, van-drawers, tub-rack, router-table-cabinet, solid-workbench, mitre-saw-station, rainwater-tank-screen. Next up: umbrella-stand-planter, then the other late December plan pages.
