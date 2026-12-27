@@ -174,3 +174,8 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 - Added hanging-basket-tree (4648769507) and clamp-rack (4648770097), both seen live on the Etsy shop page 26 Dec. Now 87 pages, 74 plans. Google indexing not requested yet for these two (daily limit used up).
 - Late 26 Dec: 12 more plans added, all 12 seen live on the Etsy shop page: letterbox-on-post, tub-rack, window-catio, router-table-cabinet, fold-down-workbench, solid-workbench, bike-wall-hanger, umbrella-stand-planter, fire-pit-table-lid, veranda-post-table, fishing-rod-rack, mitre-saw-station. New category workbench-plans (sawhorses and clamp racks moved there from garage-shed-plans, which is now storage). Now 100 pages, 86 plans.
 - Google indexing still to request for these 12 and workbench-plans (daily limit used up on 26 Dec). Request workbench-plans first.
+
+## 10 more plans on the plans site (27 Dec 2026)
+- Added, all 10 seen live on the Etsy shop page: fence-tool-locker, rainwater-tank-screen, van-drawers, letterbox-lift-lid, fence-chalkboard, key-house-shelf, key-slat-panel, hall-mirror-shelf, knife-striped-block, knife-wall-rail. Now 112 pages, 96 plans.
+- New categories: entryway-plans and kitchen-plans (umbrella stand, kitchen island, banquette and toddler tower moved there from furniture-plans).
+- Sitemap still shows Couldn't fetch in Search Console.

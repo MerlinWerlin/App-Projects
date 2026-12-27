@@ -1,4 +1,4 @@
-"""Add the 31 plans that went live 26 Dec 2026. Facts only from each plan's Etsy listing text."""
+"""Add the 41 plans that went live 26 and 27 Dec 2026. Facts only from each plan's Etsy listing text."""
 import json,re,pathlib
 H=pathlib.Path(__file__).parent; W=pathlib.Path(r"C:/Users/jared/Desktop/Woodworking project plans/woodworking-plans/etsy-upload")
 # site slug, Etsy ID, source folder, name (two site slugs differ on purpose: no "possum-proof" claim, no Esky brand name)
@@ -32,9 +32,29 @@ umbrella-stand-planter 4648849506 umbrella-stand-planter Patio Umbrella Planter 
 fire-pit-table-lid 4648849912 fire-pit-table-lid Fire Pit Table Lid
 veranda-post-table 4648858857 veranda-post-table Porch Post Table
 fishing-rod-rack 4648850930 fishing-rod-rack Fishing Rod Rack
-mitre-saw-station 4648859953 mitre-saw-station Miter Saw Station"""
+mitre-saw-station 4648859953 mitre-saw-station Miter Saw Station
+fence-tool-locker 4649298902 fence-tool-locker Slim Garden Tool Locker
+rainwater-tank-screen 4649299462 rainwater-tank-screen Rainwater Tank Screen with Gate
+van-drawers 4649300080 van-drawers Van and SUV Cargo Drawers
+letterbox-lift-lid 4649309191 letterbox-lift-lid Slatted Letterbox with Lift-Up Lid
+fence-chalkboard 4649301056 fence-chalkboard Outdoor Fence Chalkboard
+key-house-shelf 4649301344 key-house-shelf House-Shaped Key Holder Shelf
+key-slat-panel 4649302086 key-slat-panel Slatted Key Holder Panel
+hall-mirror-shelf 4649302386 hall-mirror-shelf Entryway Mirror Shelf
+knife-striped-block 4649302670 knife-striped-block Striped Knife Block
+knife-wall-rail 4649302958 knife-wall-rail Magnetic Knife Rail with Shelf"""
 # listings that give sizes or costs over several lines, joined by hand
-FIX={"letterbox-on-post":{"size":"Roof width × roof length × height: US 16-5/8 × 18-1/2 × 50-11/16 in · AU 430 × 475 × 1285 mm · UK 447 × 490 × 1291 mm · EU, DE 456 × 485 × 1283 mm"},
+FIX={"fence-tool-locker":{"size": "Width × depth × height: US 44-7/8 × 10-3/4 × 75-7/8 in · AU 1117 × 276 × 1859 mm · UK 1011 × 306 × 1865 mm · EU, DE 1115 × 276 × 1860 mm", "cost": "materials about US $329–551 · AU $540–759 · UK £279–416 · EU, DE €333–588. Fixing, one of three ways, about US $8–52 · AU $8–123 · UK £6–59 · EU, DE €6–60. Stain, drill bits and small things about US $76–122 · AU $237–289 · UK £54–92 · EU, DE €54–95. Tools not included"},
+ "rainwater-tank-screen":{"size": "Made to your tank. Example, length × depth from the wall × height: US 111-1/2 × 37 × 84-1/2 in · AU 3210 × 1085 × 2205 mm · UK 2000 × 1065 × 1457 mm · EU, DE 1885 × 1022 × 1398 mm", "cost": "materials for the example in each edition about US $489–803 · AU $1,182–1,506 · UK £367–577 · EU, DE €388–682. The Australian and US examples are bigger tanks. Stain, drill bits and tools not included"},
+ "van-drawers":{"size": "As drawn, box without side bins, width × length × height: US 40 × 35-1/2 × 11-5/8 in · AU, UK, EU, DE 1000 × 892 × 298 mm. The tables cover widths of 32–52 in (800–1300 mm) and lengths of 27-1/2–43-1/2 in (692–1092 mm)", "cost": "materials for the drawn size about US $267–629 · AU $373–692 · UK £201–410.50 · EU, DE €312.50–605. Varnish, hole saw, drill bits and sandpaper about US $52–104 · AU $68–134 · UK £39–79 · EU, DE €45–92. Other tools not included"},
+ "letterbox-lift-lid":{"size": "Width × depth × height at the back: US 15-3/8 × 15-7/8 × 50 in · AU 390 × 408 × 1260 mm · UK 410 × 408 × 1272 mm · EU, DE 408 × 406 × 1259 mm"},
+ "fence-chalkboard":{"size": "With the roof, width × height: US 49-1/4 × 24-5/8 in · AU 1240 × 621 mm · UK 1230 × 631 mm · EU, DE 1240 × 631 mm. Drawing area: US 46-1/4 × 17-7/8 in · AU 1156 × 445 mm · UK 1146 × 459 mm · EU, DE 1158 × 431 mm"},
+ "key-house-shelf":{"size": "Width × depth × height: US 20-1/2 × 4 × 22-9/16 in · AU 529 × 102 × 577 mm · UK 528 × 106 × 575 mm · EU, DE 530 × 108 × 578 mm", "cost": "materials about US $40–79 · AU $57–103 · UK £33–65 · EU €33–66 · DE €34–67. Stain, oil or varnish, drill bits and sandpaper about US $37–76 · AU $63–121 · UK £33–70 · EU, DE €38–79. Tools not included"},
+ "key-slat-panel":{"size": "Width × depth × height: US 27-1/8 × 6-3/4 × 23-1/2 in · AU 702 × 164 × 595 mm · UK 678 × 168 × 595 mm · EU, DE 702 × 162 × 595 mm", "cost": "materials about US $58–121 · AU $121–189 · UK £71–121 · EU, DE €64.50–118. Paint, stain, oil or varnish, drill bits and sandpaper about US $38–79 · AU $69–132 · UK £36–76 · EU, DE €42–87. Other tools not included"},
+ "hall-mirror-shelf":{"size": "Width × depth × height: US 22 × 7-3/4 × 27-1/2 in · AU 560 × 197 × 700 mm · UK 576 × 200 × 700 mm · EU, DE 560 × 198 × 700 mm", "cost": "materials with the mirror about US $72–139 · AU $104–208 · UK £70–117 · EU, DE €59–114. Stain, oil or varnish, drill bits, sandpaper and felt pads about US $34–71 · AU $60–116 · UK £32–68 · EU, DE €37–77. Other tools not included"},
+ "knife-striped-block":{"size": "Width × depth × height: US 13-1/2 × 11 × 11-5/16 in · AU 330 × 280 × 286 mm · UK 350 × 288 × 288 mm · EU, DE 310 × 280 × 285 mm", "cost": "materials about US $45–86 · AU $72–129 · UK £46–70 · EU, DE €36–72. Stain, varnish or oil, drill bits and sandpaper about US $35–73 · AU $59–116 · UK £32–68 · EU, DE €37–77. Other tools not included"},
+ "knife-wall-rail":{"size": "Width × depth × height: US 28-1/4 × 5-1/2 × 4-1/4 in · AU 720 × 140 × 109 mm · UK 720 × 144 × 114 mm · EU, DE 720 × 140 × 114 mm", "cost": "materials about US $49–99 · AU $66–134 · UK £50–96 · EU, DE €45–93. Stain, varnish or oil, drill bits, bit extension and sandpaper about US $46–94 · AU $76–150 · UK £41–87 · EU, DE €47–98. Other tools not included"},
+ "letterbox-on-post":{"size":"Roof width × roof length × height: US 16-5/8 × 18-1/2 × 50-11/16 in · AU 430 × 475 × 1285 mm · UK 447 × 490 × 1291 mm · EU, DE 456 × 485 × 1283 mm"},
  "tub-rack":{"size":"Example rack for 12 tubs, width × depth × height: US 66 × 26-1/2 × 71 in · AU 1469 × 580 × 1650 mm · UK 1496 × 661 × 1483 mm · EU, DE 1370 × 533 × 1934 mm. Yours depends on your tubs","cost":"materials for the example about US $68–119 · AU $186.50–239 · UK £84.50–116 · EU, DE €121–186. Wall screws or fixings, drill bits and sandpaper about US $24–48 · AU $31–69 · UK £18–40 · EU, DE €21–46. Tubs and tools not included"},
  "window-catio":{"size":"Roof width × depth × height, with the sill at 865 mm (33-3/4 in): US 50 × 24-1/4 × 80-7/8 in · AU 1316 × 624 × 2079 mm · UK 1330 × 638 × 2084 mm · EU, DE 1280 × 658 × 2080 mm"},
  "router-table-cabinet":{"size":"Length × depth × height: US 40 × 22 × 36 in · AU, UK, EU, DE 1000 × 560 × 900 mm","cost":"materials about US $310.50–524 · AU $516–777 · UK £248.50–467 · EU, DE €368.50–662. Switch, varnish, wax, hole saw, drill bits and sandpaper about US $70–139 · AU $121–241 · UK £75–142 · EU, DE €88–181. Router, bits and tools not included"},
