@@ -75,8 +75,8 @@ for p in items:
 <h2>Details</h2><ul>{pts}</ul>
 {f'<h2>More {E(c[1].split(" (")[0].lower())}</h2>' + cards(same, "../../") if same else ''}"""
     desc = f"{p['name']}: {p['intro'][:130].rsplit(' ',1)[0]}..."
-    ld = [{"@context": "https://schema.org", "@type": "Product", "name": p["name"], "description": p["intro"], "image": p["img"],
-           "brand": {"@type": "Brand", "name": "Fern & Fable"}, "url": f"https://www.etsy.com/listing/{p['id']}"},
+    ld = [{"@context": "https://schema.org", "@type": "CreativeWork", "name": p["name"], "description": p["intro"], "image": p["img"],
+           "publisher": {"@type": "Organization", "name": "Fern & Fable"}, "url": f"https://www.etsy.com/listing/{p['id']}"},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Fern & Fable", "item": SITE},
             {"@type": "ListItem", "position": 2, "name": c[1], "item": f"{SITE}{c[0]}/"},

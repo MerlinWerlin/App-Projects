@@ -47,6 +47,7 @@ asked for it on 10 Nov 2026. It's plain CSV that only gets added to, with no spr
 | `total_audience`, `engaged_audience` | people reached / who interacted | Pinterest |
 | `listing_views`, `favourites`, `conversion_rate_pct` | shop listing numbers | Etsy |
 | `visits_from_<source>` | visits a channel sent (`pinterest`, `facebook`, `instagram`, `social`, `tiktok` …) | Etsy traffic sources, Play/App Store by UTM |
+| `visits_from_etsy_marketing_seo` | visits Etsy counts as "Etsy marketing and SEO" (Google and other search engines, Etsy's own ads and emails) | Etsy, shop and per listing |
 | `ai_mentions` | 1 if an AI assistant names our app for a key question, else 0 (`scope=app`, source `<assistant>: <question>`, plus what it named instead) | ChatGPT, Perplexity, Claude, Google AI Overviews |
 
 Only add a new metric when none of these fit, and then add it to this table.

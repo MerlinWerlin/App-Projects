@@ -49,6 +49,24 @@ is held. Glaze is a Pinterest-first app: give it every other open 19:00 slot thr
 7. Free app directories (to check, not yet verified): AppAgg, AppAdvice for Linework on iOS, Uptodown/Softonic for
    the Android apps.
 
+## Method from 29 Dec 2026 (this replaces the woodwork-plan parts of Cadence below)
+Why: in 29 Nov-28 Dec Etsy counted 2,501 visits. 1,075 came from "Etsy marketing and SEO" (Google etc.) and 45 from
+Pinterest. The best plan, the LP crates (525 views, 8 orders), got 211 of its 256 visits from that source and none from
+Pinterest. 29 plan pins had a median of 10 views each; only 3 passed 100. On our own site the record storage page got
+12 of 14 Google clicks. One month of small numbers, so check it again rather than treating it as settled.
+
+1. **Search first.** Plan work goes to pages that match what people type. Start from real queries (Search Console,
+   Etsy per-listing search terms), and only build a page when at least 3 plans fit and it says something the plan pages don't.
+2. **No daily plan pin.** At most 2 a week, and only for a plan with 40+ Etsy views in 30 days or a pin that passed 100 views.
+3. **One pin per plan until it proves itself.** Under 100 views after 30 days: don't re-pin it. Over 100: make one new
+   version with a different photo and headline.
+4. **Pin style to test:** real-looking room photo plus one short, concrete line ("About 135 records in three diamonds").
+   For the same plan it beat the title-style pin in 6 of 8 pairs, but they were on different boards, so it isn't proven.
+5. **Google indexing requests** (11-12 a day): category and topic pages first, then plans with Etsy views. Not every plan.
+6. **Every Sunday:** Etsy visits by source, top 10 plans, Search Console pages and queries, pins over 100 views. Write down
+   one thing to do more of and one to stop.
+7. **Check on 26 Jan 2027:** record page clicks (was 12), the two new record pages, and visits from Etsy marketing and SEO (was 1,075).
+
 ## Cadence
 - **Pinterest**: one app pin a day at 19:00 Sydney and one woodwork-plan pin a day at 12:00 (rotating all 18 live plans, newest first; booked to 2 Dec),
   each scheduled up to 7 days ahead with "Publish at a later date".

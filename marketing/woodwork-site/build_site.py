@@ -139,6 +139,9 @@ def page(path, title, desc, body, ld=None, img=None):
 {body}<footer>Fern &amp; Fable woodworking plans. Every plan is a digital PDF sold on Etsy; no physical item is shipped. Product photos are AI-generated renderings of the finished designs. <a href="{up}">All plans</a></footer></main></body></html>"""
     f = OUT / path / "index.html"; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(doc, encoding="utf8")
     return url
+def low(s):
+    return s if s[:2].isupper() else s[0].lower() + s[1:]
+
 def cards(slugs, up):
     return '<div class=grid>' + "".join(f'<a class=card href="{up}plans/{s}/"><img src="{up}img/{s}.jpg" alt="{E(by[s]["title"])} (AI rendering)" loading=lazy><b>{E(by[s]["title"])}</b><span>{E(by[s]["skill"].split(".")[0])}</span></a>' for s in slugs) + '</div>'
 
@@ -162,9 +165,9 @@ for p in plans:
 {f'<h2>Good to know</h2><p>{E(NOTES[p["slug"]])}</p>' if p["slug"] in NOTES else ''}
 {f'<h2>Editions</h2><ul>{eds}</ul><p>Not sure which edition matches your local timber? See <a href="../../timber-sizes-compared/">timber sizes compared: US, Australia, UK and Europe</a>.</p>' if eds else ''}
 <a class=btn href="{E(p['etsy'])}" rel=noopener>Get the {E(p['title'])} plan on Etsy</a>
-<h2>More {E(p['cat'][1][0].lower()+p['cat'][1][1:])}</h2>{cards([s for s in p['cat'][4] if s != p['slug']][:6], '../../')}"""
-    ld = [{"@context": "https://schema.org", "@type": "Product", "name": f"{p['title']} woodworking plan (PDF)", "description": p["intro"],
-           "image": f"{SITE}img/{p['slug']}.jpg", "brand": {"@type": "Brand", "name": "Fern & Fable"}, "url": p["url"]},
+<h2>More {E(low(p['cat'][1]))}</h2>{cards([s for s in p['cat'][4] if s != p['slug']][:6], '../../')}"""
+    ld = [{"@context": "https://schema.org", "@type": "CreativeWork", "name": f"{p['title']} woodworking plan (PDF)", "description": p["intro"],
+           "image": f"{SITE}img/{p['slug']}.jpg", "publisher": {"@type": "Organization", "name": "Fern & Fable"}, "url": p["url"]},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Fern & Fable plans", "item": SITE},
             {"@type": "ListItem", "position": 2, "name": p["cat"][1], "item": f"{SITE}{p['cat'][0]}/"},
@@ -172,12 +175,57 @@ for p in plans:
     urls.append(page(f"plans/{p['slug']}/", f"{p['title']} Woodworking Plan (PDF) | Fern & Fable", desc, body, ld, f"img/{p['slug']}.jpg"))
 CATTITLE = {"record-storage-plans": "DIY Record Storage Plans (PDF): Vinyl LP Towers, Racks, Consoles and Crates | Fern & Fable"}
 TS = "<style>table{border-collapse:collapse;width:100%;font:15px system-ui,sans-serif;background:#fff}td,th{border:1px solid #e3dccf;padding:6px 8px;text-align:left;vertical-align:top}.tw{overflow-x:auto}</style>"
+RECORDS = {  # slug: (holds, how you use it, turntable, materials US$)
+ "stacking-lp-crates": ("About 50 per crate, 150 in the set of three", "Open top. Crates stack and lock in place, with a hand hole in each end", "No", "$119–179 for all three"),
+ "flip-bin-record-stand": ("About 40 per bin, two bins", "Records face you, so you flip through the covers like in a record shop", "Yes, on the solid top", ""),
+ "v-cradle-record-rack": ("About 62", "Records stand in an open V with room to flip through", "No", "$135–182"),
+ "tilted-record-cubby": ("", "Leans back 20 degrees, spines to the front, records slide straight out", "No", "about $149"),
+ "record-console": ("About 120", "Three slatted bays under the top", "Yes, on the four-board top", ""),
+ "x-leg-record-table": ("About 100", "LP box under the table, plus a slot on top for the sleeve that's playing", "Yes, on the table top", "$76–116"),
+ "hifi-record-bench": ("About 228", "Three open bays, records upright, spines out", "Yes, with room for an amp", "$221–322"),
+ "zigzag-record-tower": ("About 135, 45 per bay", "Three diamond bays up a tall plywood back", "No", "$281–380"),
+ "cantilever-record-tower": ("About 140, 35 per tray", "Four tilted trays with the front covers on show", "No", "$145–216"),
+ "lp-speaker-stands": ("About 45 per stand, two stands", "Open boxes under a pair of speakers, spines out", "Option: one long top across the pair", ""),
+}
+def rectable(slugs):
+    rows = "".join(f'<tr><td><a href="../plans/{s}/">{E(by[s]["title"])}</a></td><td>{E(RECORDS[s][0] or "See the listing")}</td><td>{E(RECORDS[s][1])}</td><td>{E(RECORDS[s][2])}</td><td>{E(RECORDS[s][3] or "See the listing")}</td><td>{E(by[s]["skill"].split(".")[0] or "See the listing")}</td></tr>' for s in slugs)
+    return f'<div class=tw><table><tr><th>Plan</th><th>Holds</th><th>How you use it</th><th>Turntable on top?</th><th>Materials (US)</th><th>Skill</th></tr>{rows}</table></div><p class=cap>Record counts and costs are the estimates in each plan or its Etsy listing. Finish and tools cost extra. Your count will change with thick sleeves, gatefolds and box sets.</p>'
+TOPICS = [
+ ("record-crate-plans", "Vinyl record crate and bin plans", "Vinyl Record Crate Plans and LP Bin Plans (PDF) | Fern & Fable",
+  "Woodworking plans for wooden record crates and LP bins: a stacking set of three, a flip-through stand, a V-shaped rack and a tilted cubby.",
+  ["stacking-lp-crates","flip-bin-record-stand","v-cradle-record-rack","tilted-record-cubby"],
+  [("Which one should you build?", ["<b>You want to start small or add more later:</b> the <a href=\"../plans/stacking-lp-crates/\">stacking crates</a>. Make one or ten, and they lock together when stacked.",
+    "<b>You like flipping through covers:</b> the <a href=\"../plans/flip-bin-record-stand/\">flip-bin stand</a>. Records face you, and your turntable goes on top.",
+    "<b>You want one piece from one sheet of plywood:</b> the <a href=\"../plans/v-cradle-record-rack/\">V-cradle rack</a>.",
+    "<b>You read spines, not covers:</b> the <a href=\"../plans/tilted-record-cubby/\">tilted cubby</a>. Any record slides out without moving the ones beside it."])],
+  ("record-player-stand-plans", "Need somewhere for the turntable too? See the record player stand plans.")),
+ ("record-player-stand-plans", "Record player stand plans", "Record Player Stand Plans With Vinyl Storage (PDF) | Fern & Fable",
+  "Woodworking plans for record player stands with vinyl storage underneath: a console, an X-leg table, a flip-bin stand and a long hi-fi bench.",
+  ["record-console","x-leg-record-table","flip-bin-record-stand","hifi-record-bench"],
+  [("Which one should you build?", ["<b>You want the simplest cuts:</b> the <a href=\"../plans/record-console/\">record console</a>. Eleven standard boards and square cuts, with no angles.",
+    "<b>You want something that looks like furniture:</b> the <a href=\"../plans/x-leg-record-table/\">X-leg table</a>. It has half-lap legs, so it takes more care.",
+    "<b>You play records standing up:</b> the <a href=\"../plans/flip-bin-record-stand/\">flip-bin stand</a>. Its top is about waist height at 37-1/2 in (950–970 mm).",
+    "<b>You have a big collection and an amp:</b> the <a href=\"../plans/hifi-record-bench/\">hi-fi bench</a>. It's 63 in (1600 mm) long, and the plan includes a shorter version."]),
+   ("Before you pick a size", ["Measure your turntable with the lid open, and check how far the lid swings back.", "Count your records, or measure the shelf they fill now.", "Work out where the power and speaker cables will run."])],
+  ("record-crate-plans", "Only need storage? See the vinyl record crate and bin plans.")),
+]
 SIZE = '<p>Not sure how big to go? The <a href="../record-shelf-size-guide/">record shelf size guide</a> shows how much space your collection needs.</p>'
+def RECEXTRA():
+    return ("<h2>How many records does each plan hold?</h2>" + rectable(CATS[0][4]) +
+            "<h2>Narrow it down</h2><ul>" + "".join(f'<li><a href="../{t[0]}/">{E(t[1])}</a>: {E(t[3].split(": ",1)[1])}</li>' for t in TOPICS) + "</ul>")
 for path, h1, sub, desc, slugs in CATS:
     rows = "".join(f'<tr><td><a href="../plans/{s}/">{E(by[s]["title"])}</a></td><td>{E(by[s]["skill"].split(".")[0])}</td><td>{E(by[s]["size"])}</td></tr>' for s in slugs)
-    table = f"<h2>Compare the {E(h1[0].lower()+h1[1:])}</h2><div class=tw><table><tr><th>Plan</th><th>Skill</th><th>Finished size</th></tr>{rows}</table></div><p class=cap>Sizes and skill levels are from each plan's Etsy listing. Most plans come in US, Australian, UK and European editions; see <a href=\"../timber-sizes-compared/\">timber sizes compared</a>.</p>"
-    body = f"{TS}<h1>{E(h1)}</h1><p class=lede>{E(desc)} Each plan is a step-by-step PDF with a shopping list, cut list and drawings, sold on Etsy.</p>{SIZE if path == "record-storage-plans" else ""}{cards(slugs, '../')}{table}"
+    table = f"<h2>Compare the {E(low(h1))}</h2><div class=tw><table><tr><th>Plan</th><th>Skill</th><th>Finished size</th></tr>{rows}</table></div><p class=cap>Sizes and skill levels are from each plan's Etsy listing. Most plans come in US, Australian, UK and European editions; see <a href=\"../timber-sizes-compared/\">timber sizes compared</a>.</p>"
+    body = f"{TS}<h1>{E(h1)}</h1><p class=lede>{E(desc)} Each plan is a step-by-step PDF with a shopping list, cut list and drawings, sold on Etsy.</p>{SIZE if path == "record-storage-plans" else ""}{cards(slugs, '../')}{RECEXTRA() if path == "record-storage-plans" else ""}{table}"
     urls.append(page(f"{path}/", CATTITLE.get(path, f"{h1} (PDF) | Fern & Fable"), desc, body))
+for path, h1, title, desc, slugs, lists, (opath, otext) in TOPICS:
+    sec = "".join(f"<h2>{E(h)}</h2><ul>{''.join(f'<li>{x}</li>' for x in xs)}</ul>" for h, xs in lists)
+    body = f"""{TS}<p class=cap><a href="../">All plans</a> &rsaquo; <a href="../record-storage-plans/">DIY record storage plans</a></p><h1>{E(h1)}</h1><p class=lede>{E(desc)} Each plan is a step-by-step PDF with a shopping list, cut list and drawings, sold on Etsy.</p>{cards(slugs, '../')}<h2>Side by side</h2>{rectable(slugs)}{sec}{SIZE}<p><a href="../{opath}/">{E(otext)}</a></p>"""
+    ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Fern & Fable plans", "item": SITE},
+            {"@type": "ListItem", "position": 2, "name": "DIY record storage plans", "item": f"{SITE}record-storage-plans/"},
+            {"@type": "ListItem", "position": 3, "name": h1, "item": f"{SITE}{path}/"}]}]
+    urls.append(page(f"{path}/", title, desc, body, ld, f"img/{slugs[0]}.jpg"))
 beg = [p["slug"] for p in plans if p["beginner"]]
 body = ("<h1>Beginner woodworking plans</h1><p class=lede>These plans are marked Beginner in their Etsy listings. Each listing says which tools you need, "
         "so check the Skill line on the plan page before you start.</p>" + cards(beg, "../"))

@@ -86,3 +86,153 @@ captured_at,scope,channel,account,app,post_id,metric,value,period,source
 2026-12-19,app,googleplay,Astro Labs AU,linework,,installs,36,last_28d,Play Console home: Device acquisitions (read 19 Dec 18:55 Sydney)
 2026-12-19,app,googleplay,Astro Labs AU,cue,,installs,13,last_28d,Play Console home: Device acquisitions (read 19 Dec 18:55 Sydney)
 2026-12-19,app,googleplay,Astro Labs AU,backspin,,installs,8,last_28d,Play Console home: Device acquisitions (read 19 Dec 18:55 Sydney)
+2026-12-29,account,pinterest,fernandfableau,,,impressions,20890,2026-11-28..2026-12-28,Pinterest Analytics overview last 30 days
+2026-12-29,account,pinterest,fernandfableau,,,engagements,922,2026-11-28..2026-12-28,Pinterest Analytics overview last 30 days
+2026-12-29,account,pinterest,fernandfableau,,,outbound_clicks,16,2026-11-28..2026-12-28,Pinterest Analytics overview last 30 days
+2026-12-29,account,pinterest,fernandfableau,,,saves,40,2026-11-28..2026-12-28,Pinterest Analytics overview last 30 days
+2026-12-29,account,pinterest,fernandfableau,,,total_audience,15380,2026-11-28..2026-12-28,Pinterest Analytics overview last 30 days
+2026-12-29,account,pinterest,fernandfableau,,,engaged_audience,748,2026-11-28..2026-12-28,Pinterest Analytics overview last 30 days
+2026-12-29,account,pinterest,fernandfableau,,,impressions,65650,2026-09-29..2026-12-28,Pinterest Analytics overview last 90 days
+2026-12-29,account,pinterest,fernandfableau,,,engagements,2940,2026-09-29..2026-12-28,Pinterest Analytics overview last 90 days
+2026-12-29,account,pinterest,fernandfableau,,,outbound_clicks,43,2026-09-29..2026-12-28,Pinterest Analytics overview last 90 days
+2026-12-29,account,pinterest,fernandfableau,,,saves,118,2026-09-29..2026-12-28,Pinterest Analytics overview last 90 days
+2026-12-29,account,etsy,fernfableau,,,visits,2501,2026-11-29..2026-12-28,Etsy Analytics last 30 days
+2026-12-29,account,etsy,fernfableau,,,orders,36,2026-11-29..2026-12-28,Etsy Analytics last 30 days
+2026-12-29,account,etsy,fernfableau,,,revenue_aud,743.75,2026-11-29..2026-12-28,Etsy Analytics last 30 days
+2026-12-29,account,etsy,fernfableau,,,conversion_rate_pct,1.4,2026-11-29..2026-12-28,Etsy Analytics last 30 days
+2026-12-29,account,etsy,fernfableau,,,favourites,266,2026-11-29..2026-12-28,Etsy Analytics last 30 days
+2026-12-29,account,etsy,fernfableau,,,followers,174,2026-11-29..2026-12-28,Etsy Analytics last 30 days
+2026-12-29,account,etsy,fernfableau,,,visits_from_etsy_app,734,2026-11-29..2026-12-28,Etsy Analytics last 30 days
+2026-12-29,account,etsy,fernfableau,,,visits_from_etsy_search,220,2026-11-29..2026-12-28,Etsy Analytics last 30 days
+2026-12-29,account,etsy,fernfableau,,,visits_from_etsy_marketing_seo,1075,2026-11-29..2026-12-28,Etsy Analytics last 30 days
+2026-12-29,account,etsy,fernfableau,,,visits_from_direct,328,2026-11-29..2026-12-28,Etsy Analytics last 30 days
+2026-12-29,account,etsy,fernfableau,,,visits_from_social,69,2026-11-29..2026-12-28,Etsy Analytics last 30 days
+2026-12-29,account,etsy,fernfableau,,,visits_from_pinterest,45,2026-11-29..2026-12-28,Etsy Analytics last 30 days
+2026-12-29,account,etsy,fernfableau,,,visits_from_facebook,21,2026-11-29..2026-12-28,Etsy Analytics last 30 days
+2026-12-29,account,etsy,fernfableau,,,visits_from_instagram,3,2026-11-29..2026-12-28,Etsy Analytics last 30 days
+2026-12-29,app,etsy,fernfableau,stacking-lp-crates,,listing_views,525,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,stacking-lp-crates,,orders,8,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,rolling-kitchen-island,,listing_views,282,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,rolling-kitchen-island,,orders,3,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,corner-banquette,,listing_views,152,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,corner-banquette,,orders,0,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,tilted-record-cubby,,listing_views,116,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,tilted-record-cubby,,orders,2,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,floating-king-bed,,listing_views,67,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,floating-king-bed,,orders,0,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,bird-feeding-table,,listing_views,58,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,bird-feeding-table,,orders,1,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,z-brace-garden-gate,,listing_views,58,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,z-brace-garden-gate,,orders,2,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,record-console,,listing_views,55,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,record-console,,orders,0,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,lean-to-tool-shed,,listing_views,44,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,lean-to-tool-shed,,orders,1,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,cantilever-record-tower,,listing_views,43,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,cantilever-record-tower,,orders,3,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,tree-bench,,listing_views,12,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,tree-bench,,orders,0,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,litter-box-cabinet,,listing_views,9,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,litter-box-cabinet,,orders,0,2026-11-29..2026-12-28,Etsy Analytics last 30 days listings table
+2026-12-29,app,etsy,fernfableau,stacking-lp-crates,,visits,256,2026-11-29..2026-12-28,Etsy per-listing traffic sources
+2026-12-29,app,etsy,fernfableau,stacking-lp-crates,,visits_from_etsy_marketing_seo,211,2026-11-29..2026-12-28,Etsy per-listing traffic sources
+2026-12-29,app,etsy,fernfableau,stacking-lp-crates,,visits_from_pinterest,0,2026-11-29..2026-12-28,Etsy per-listing traffic sources
+2026-12-29,app,etsy,fernfableau,rolling-kitchen-island,,visits,137,2026-11-29..2026-12-28,Etsy per-listing traffic sources
+2026-12-29,app,etsy,fernfableau,rolling-kitchen-island,,visits_from_etsy_marketing_seo,79,2026-11-29..2026-12-28,Etsy per-listing traffic sources
+2026-12-29,app,etsy,fernfableau,rolling-kitchen-island,,visits_from_pinterest,11,2026-11-29..2026-12-28,Etsy per-listing traffic sources
+2026-12-29,app,etsy,fernfableau,corner-banquette,,visits,70,2026-11-29..2026-12-28,Etsy per-listing traffic sources
+2026-12-29,app,etsy,fernfableau,corner-banquette,,visits_from_etsy_marketing_seo,48,2026-11-29..2026-12-28,Etsy per-listing traffic sources
+2026-12-29,app,etsy,fernfableau,corner-banquette,,visits_from_pinterest,1,2026-11-29..2026-12-28,Etsy per-listing traffic sources
+2026-12-29,app,etsy,fernfableau,tilted-record-cubby,,visits,62,2026-11-29..2026-12-28,Etsy per-listing traffic sources
+2026-12-29,app,etsy,fernfableau,tilted-record-cubby,,visits_from_etsy_marketing_seo,33,2026-11-29..2026-12-28,Etsy per-listing traffic sources
+2026-12-29,app,etsy,fernfableau,tilted-record-cubby,,visits_from_pinterest,6,2026-11-29..2026-12-28,Etsy per-listing traffic sources
+2026-12-29,page,web,merlinwerlin.github.io/fernandfable-plans,record-storage-plans,,clicks,12,2026-12-11..2026-12-26,"Search Console performance, pages"
+2026-12-29,page,web,merlinwerlin.github.io/fernandfable-plans,record-storage-plans,,impressions,277,2026-12-11..2026-12-26,"Search Console performance, pages"
+2026-12-29,page,web,merlinwerlin.github.io/fernandfable-plans,home,,clicks,1,2026-12-11..2026-12-26,"Search Console performance, pages"
+2026-12-29,page,web,merlinwerlin.github.io/fernandfable-plans,home,,impressions,8,2026-12-11..2026-12-26,"Search Console performance, pages"
+2026-12-29,page,web,merlinwerlin.github.io/fernandfable-plans,clothesline-plans,,clicks,1,2026-12-11..2026-12-26,"Search Console performance, pages"
+2026-12-29,page,web,merlinwerlin.github.io/fernandfable-plans,clothesline-plans,,impressions,6,2026-12-11..2026-12-26,"Search Console performance, pages"
+2026-12-29,page,web,merlinwerlin.github.io/fernandfable-plans,garden-plans,,clicks,0,2026-12-11..2026-12-26,"Search Console performance, pages"
+2026-12-29,page,web,merlinwerlin.github.io/fernandfable-plans,garden-plans,,impressions,6,2026-12-11..2026-12-26,"Search Console performance, pages"
+2026-12-29,page,web,merlinwerlin.github.io/fernandfable-plans,beginner-woodworking-plans,,clicks,0,2026-12-11..2026-12-26,"Search Console performance, pages"
+2026-12-29,page,web,merlinwerlin.github.io/fernandfable-plans,beginner-woodworking-plans,,impressions,2,2026-12-11..2026-12-26,"Search Console performance, pages"
+2026-12-29,page,web,merlinwerlin.github.io/fernandfable-plans,bed-plans,,clicks,0,2026-12-11..2026-12-26,"Search Console performance, pages"
+2026-12-29,page,web,merlinwerlin.github.io/fernandfable-plans,bed-plans,,impressions,2,2026-12-11..2026-12-26,"Search Console performance, pages"
+2026-12-29,page,web,merlinwerlin.github.io/fernandfable-plans,surfboard-rack,,clicks,0,2026-12-11..2026-12-26,"Search Console performance, pages"
+2026-12-29,page,web,merlinwerlin.github.io/fernandfable-plans,surfboard-rack,,impressions,1,2026-12-11..2026-12-26,"Search Console performance, pages"
+2026-12-29,post,pinterest,fernandfableau,rolling-kitchen-island,pin-1047298088375327198,impressions,237,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,rolling-kitchen-island,pin-1047298088375327198,saves,1,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,stacking-lp-crates,pin-1047298088375117415,impressions,126,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,stacking-lp-crates,pin-1047298088375117415,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,record-console,pin-1047298088375029222,impressions,50,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,record-console,pin-1047298088375029222,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,z-brace-garden-gate,pin-1047298088375269344,impressions,23,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,z-brace-garden-gate,pin-1047298088375269344,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,cushion-deck-box,pin-1047298088375297703,impressions,6,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,cushion-deck-box,pin-1047298088375297703,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,bird-feeding-table,pin-1047298088375238738,impressions,2,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,bird-feeding-table,pin-1047298088375238738,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,end-of-bed-shoe-bench,pin-1047298088375178017,impressions,19,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,end-of-bed-shoe-bench,pin-1047298088375178017,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,slat-back-daybed,pin-1047298088375146872,impressions,1,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,slat-back-daybed,pin-1047298088375146872,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,spiral-plant-stand,pin-1047298088375088196,impressions,6,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,spiral-plant-stand,pin-1047298088375088196,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,king-bed-slat-headboard,pin-1047298088375059167,impressions,7,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,king-bed-slat-headboard,pin-1047298088375059167,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,zigzag-record-tower,pin-1047298088374996223,impressions,10,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,zigzag-record-tower,pin-1047298088374996223,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,x-leg-record-table,pin-1047298088374964695,impressions,8,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,x-leg-record-table,pin-1047298088374964695,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,log-store,pin-1047298088374933820,impressions,33,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,log-store,pin-1047298088374933820,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,cat-nook-side-table,pin-1047298088374904466,impressions,40,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,cat-nook-side-table,pin-1047298088374904466,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,tilted-record-cubby,pin-1047298088374875944,impressions,51,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,tilted-record-cubby,pin-1047298088374875944,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,floating-king-bed,pin-1047298088374843267,impressions,66,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,floating-king-bed,pin-1047298088374843267,saves,1,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,cross-panel-side-table,pin-1047298088374811534,impressions,4,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,cross-panel-side-table,pin-1047298088374811534,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,v-cradle-record-rack,pin-1047298088374781648,impressions,16,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,v-cradle-record-rack,pin-1047298088374781648,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,leaning-bookcase,pin-1047298088374749353,impressions,40,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,leaning-bookcase,pin-1047298088374749353,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,flip-bin-record-stand,pin-1047298088374718824,impressions,6,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,flip-bin-record-stand,pin-1047298088374718824,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,arbour-bench,pin-1047298088374689333,impressions,2,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,arbour-bench,pin-1047298088374689333,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,plant-ladder,pin-1047298088374662048,impressions,2,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,plant-ladder,pin-1047298088374662048,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,four-board-bench,pin-1047298088374632674,impressions,2,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,four-board-bench,pin-1047298088374632674,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,garden-bar,pin-1047298088374605730,impressions,2,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,garden-bar,pin-1047298088374605730,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,planter-bench,pin-1047298088374576714,impressions,25,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,planter-bench,pin-1047298088374576714,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,waterfall-stack-table,pin-1047298088374545182,impressions,16,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,waterfall-stack-table,pin-1047298088374545182,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,plant-ladder,pin-1047298088374511544,impressions,8,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,plant-ladder,pin-1047298088374511544,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,four-board-bench,pin-1047298088374484293,impressions,1,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,four-board-bench,pin-1047298088374484293,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,linework,pin-1047298088374388891,impressions,42,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,linework,pin-1047298088374388891,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,cue,pin-1047298088374388948,impressions,1,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,cue,pin-1047298088374388948,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,backspin,pin-1047298088374389015,impressions,1,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,backspin,pin-1047298088374389015,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,linework,pin-1047298088374403461,impressions,56,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,linework,pin-1047298088374403461,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,cue,pin-1047298088374432151,impressions,1,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,cue,pin-1047298088374432151,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,linework,pin-1047298088374461891,impressions,41,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,linework,pin-1047298088374461891,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,backspin,pin-1047298088374490959,impressions,1,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,backspin,pin-1047298088374490959,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,linework,pin-1047298088374553475,impressions,26,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,linework,pin-1047298088374553475,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,linework,pin-1047298088374639241,impressions,2,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,linework,pin-1047298088374639241,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,linework,pin-1047298088374757315,impressions,56,lifetime,"number on the pin, own profile"
+2026-12-29,post,pinterest,fernandfableau,linework,pin-1047298088374757315,saves,0,lifetime,"number on the pin, own profile"

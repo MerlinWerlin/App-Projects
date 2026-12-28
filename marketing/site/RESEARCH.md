@@ -184,3 +184,13 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 ## 2026-12-29: toddler-kitchen-tower removed
 - Listing 4646552365 is unavailable on Etsy (checked 29 Dec), so its page and photo are off the plans site: 95 plans, 111 pages.
 - Do not use the phrase "Learning Tower" in any copy: the plans session reported a trademark notice from Guidecraft. Site pages and Pinterest pins checked, no uses found.
+
+## 2026-12-29: record search pages
+- Why: record-storage-plans got 12 of 14 Google clicks (11-26 Dec); queries were about record storage, bins, cabinets and player stands.
+- New: record-crate-plans/ and record-player-stand-plans/ (TOPICS in build_site.py). record-storage-plans/ now has a table of how many records each plan holds (RECORDS). 95 plans, 113 pages.
+- Fixed "dIY" in headings.
+- Review on 26 Jan 2027 against the numbers in analytics/snapshots.csv.
+- Search Console, 29 Dec: 8 plan pages that sell or get views on Etsy were "unknown to Google" (stacking-lp-crates, rolling-kitchen-island, tilted-record-cubby, cantilever-record-tower, z-brace-garden-gate, record-console, floating-king-bed, bird-feeding-table). Earlier requests went to newer plans instead. Corner-banquette was indexed.
+- Fixed "Product snippets: 1 invalid item" on both the plans and decor sites: Product data needs a price, review or rating and the sites show no prices, so pages now use CreativeWork.
+- Indexing requested 29 Dec (11, all accepted): record-crate-plans, record-player-stand-plans, record-storage-plans, plus the 8 plans above. Three Search Console tabs at once works.
+- Sitemap status still "Couldn't fetch"; the file itself loads (200, application/xml).
