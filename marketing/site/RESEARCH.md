@@ -194,3 +194,9 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 - Fixed "Product snippets: 1 invalid item" on both the plans and decor sites: Product data needs a price, review or rating and the sites show no prices, so pages now use CreativeWork.
 - Indexing requested 29 Dec (11, all accepted): record-crate-plans, record-player-stand-plans, record-storage-plans, plus the 8 plans above. Three Search Console tabs at once works.
 - Sitemap status still "Couldn't fetch"; the file itself loads (200, application/xml).
+
+## 2026-12-29: 20 more plans
+- All 20 seen live on the Etsy shop page, facts and warnings taken from each listing. 115 plans, 136 pages.
+- New categories: bird-bath-plans, chicken-coop-aviary-plans, outdoor-play-plans (cubby house and fence chalkboard moved there from garden-plans).
+- Site name "Wall Jewelry Organizer" uses US spelling like the Etsy title; the slug stays jewellery-organiser.
+- Google indexing: today's 11 requests were already used. Next: the three new category pages, then chicken-coop, small-greenhouse, mud-kitchen, outdoor-kitchen, coffee-bar. No pins until a plan gets views (see CAMPAIGN.md).

@@ -1,4 +1,4 @@
-"""Add the 41 plans that went live 26 and 27 Dec 2026. Facts only from each plan's Etsy listing text."""
+"""Add the 61 plans that went live 26, 27 and 29 Dec 2026. Facts only from each plan's Etsy listing text."""
 import json,re,pathlib
 H=pathlib.Path(__file__).parent; W=pathlib.Path(r"C:/Users/jared/Desktop/Woodworking project plans/woodworking-plans/etsy-upload")
 # site slug, Etsy ID, source folder, name (two site slugs differ on purpose: no "possum-proof" claim, no Esky brand name)
@@ -42,7 +42,27 @@ key-house-shelf 4649301344 key-house-shelf House-Shaped Key Holder Shelf
 key-slat-panel 4649302086 key-slat-panel Slatted Key Holder Panel
 hall-mirror-shelf 4649302386 hall-mirror-shelf Entryway Mirror Shelf
 knife-striped-block 4649302670 knife-striped-block Striped Knife Block
-knife-wall-rail 4649302958 knife-wall-rail Magnetic Knife Rail with Shelf"""
+knife-wall-rail 4649302958 knife-wall-rail Magnetic Knife Rail with Shelf
+bird-bath-pedestal 4650596170 bird-bath-pedestal Slatted Bird Bath Stand
+bird-bath-planter 4650596912 bird-bath-planter Bird Bath Planter Box
+bird-bath-three-posts 4650597902 bird-bath-three-posts Three Bird Baths on Posts
+duck-house 4650605145 duck-house Duck House for Four Ducks
+berry-tubs 4650606061 berry-tubs Barrel-Style Planter Tubs (Set of 3)
+knife-magnet-stand 4650599862 knife-magnet-stand Magnetic Knife Block with Board Rack
+letterbox-brick 4650600732 letterbox-brick Wooden Front for a Brick Letterbox
+boat-sandpit 4650601260 boat-sandpit Boat Sandpit with Cover
+dog-sun-lounge 4650608947 dog-sun-lounge Outdoor Dog Bed with Shade Roof
+walk-in-aviary 4650602726 walk-in-aviary Walk-In Aviary
+table-saw-bench 4650603588 table-saw-bench Rolling Table Saw Bench
+sanding-table 4650610891 sanding-table Downdraft Sanding Table
+stacking-shoe-rack 4650611727 stacking-shoe-rack Stacking Shoe Rack
+jewellery-organiser 4650605462 jewellery-organiser Wall Jewelry Organizer
+coffee-bar 4650613133 coffee-bar Coffee Bar Cabinet
+closing-window-shutters 4650606926 closing-window-shutters Closing Window Shutters
+mud-kitchen 4650607880 mud-kitchen Mud Kitchen
+small-greenhouse 4650615271 small-greenhouse Small Walk-In Greenhouse
+chicken-coop 4650609328 chicken-coop Chicken Coop with Run
+outdoor-kitchen 4650616687 outdoor-kitchen Outdoor Kitchen Benches"""
 # listings that give sizes or costs over several lines, joined by hand
 FIX={"fence-tool-locker":{"size": "Width × depth × height: US 44-7/8 × 10-3/4 × 75-7/8 in · AU 1117 × 276 × 1859 mm · UK 1011 × 306 × 1865 mm · EU, DE 1115 × 276 × 1860 mm", "cost": "materials about US $329–551 · AU $540–759 · UK £279–416 · EU, DE €333–588. Fixing, one of three ways, about US $8–52 · AU $8–123 · UK £6–59 · EU, DE €6–60. Stain, drill bits and small things about US $76–122 · AU $237–289 · UK £54–92 · EU, DE €54–95. Tools not included"},
  "rainwater-tank-screen":{"size": "Made to your tank. Example, length × depth from the wall × height: US 111-1/2 × 37 × 84-1/2 in · AU 3210 × 1085 × 2205 mm · UK 2000 × 1065 × 1457 mm · EU, DE 1885 × 1022 × 1398 mm", "cost": "materials for the example in each edition about US $489–803 · AU $1,182–1,506 · UK £367–577 · EU, DE €388–682. The Australian and US examples are bigger tanks. Stain, drill bits and tools not included"},
@@ -75,6 +95,32 @@ FIX={"fence-tool-locker":{"size": "Width × depth × height: US 44-7/8 × 10-3/4
  "window-shutters":{"size":"Made to your window, any height: US 20–72 in · AU, UK, EU, DE 500–1800 mm. Width of one shutter with 3 / 4 / 5 boards: US 10-3/4 / 14-3/8 / 18 in · AU 278 / 372 / 466 mm · UK, EU, DE 308 / 412 / 516 mm","cost":"materials for the pair in the plan about US $50–79 · AU $84–119 · UK £59–84 · EU, DE €62–94. Stain, sealant, drill bits and sandpaper about US $78–121 · AU $99–155 · UK £59–97 · EU, DE €43–73. Tools not included"},
  "picket-fence-gate":{"size":"Each panel, middle of post to middle of post: US 8 ft · AU, UK 2400 mm · EU, DE 2500 mm. Height with caps: US 37-3/4 in · AU 930 mm · UK, EU, DE 940 mm. Gate opening: US 40-1/2 in · AU 1048 mm · UK 1025 mm · EU, DE 950 mm","cost":"example with 4 panels and a gate about US $442–681 · AU $873–1,345 · UK £427–771 · EU, DE €582–984. Paint, drill bits and tools not included"},
  "folding-camp-table":{"size":"Open, length × depth × height: US 27-13/16 × 20 × 16-11/16 in · AU 712 × 500 × 423 mm · UK 762 × 500 × 441 mm · EU, DE 672 × 490 × 400 mm. Folded: about 4 in / 103 to 110 mm thick"}}
+FIX.update({
+ "bird-bath-planter":{"size":"Box with capping, length × width × height: US 26 × 26 × 12-1/2 in · AU 660 × 660 × 326 mm · UK 660 × 660 × 352 mm · EU, DE 658 × 658 × 324 mm. The rim of the bowl is about 895 mm (35 in) above the ground"},
+ "bird-bath-three-posts":{"size":"Bowl rims above the mulch, about: US 19-1/2, 28-1/2 and 38-1/2 in · AU, UK 500, 725 and 980 mm · EU, DE 500, 725 and 990 mm"},
+ "berry-tubs":{"size":"Across the top, large / medium / small: US 20-1/16 / 16-13/16 / 13-1/2 in · AU 515 / 433 / 343 mm · UK, EU, DE 522 / 433 / 343 mm. Height: US 16-1/2 / 13-3/4 / 11 in · AU, UK, EU, DE 420 / 350 / 280 mm"},
+ "letterbox-brick":{"size":"Made to your letterbox. Hole width: US 9-1/4–14-1/2 in · AU, UK, EU, DE 232–370 mm. Hole height: US 6–7-3/4 in · others 150–200 mm. Hole depth: US 12–16-3/4 in · others 300–450 mm","cost":"front and door about US $111–198 · AU $146–238 · UK £84–154 · EU, DE €74–145. Lid about US $54–109 · AU $78–111 · UK £49–86 · EU, DE €41–74"},
+ "closing-window-shutters":{"size":"Made to your window: openings 600 to 1200 mm wide and 700 to 1200 mm high (US edition: 24 to 47 in wide, 28 to 47 in high), at least as high as wide","cost":"on a wooden wall about US $109–195 · AU $125–215 · UK £88–130 · EU €92–151. On brick about US $116–208 · AU $147–246 · UK £103–151 · EU €110–183. Stain about US $30–50 · AU $56–72 · UK £32–46 · EU €13–22"},
+ "mud-kitchen":{"cost":"wood and hardware about US $91–259 · AU $197–298 · UK £167–260 · EU €142–258. Stain, paint and glue about US $39–79 · AU $61–111 · UK £26–54 · EU €28–60"},
+ "outdoor-kitchen":{"size":"Fridge bench 1600 × 716 × 960 mm (about 63 × 28 × 38 in), sink bench 950 × 716 × 960 mm (about 37 × 28 × 38 in). UK, Europe and German editions differ slightly","cost":"fridge bench about US $280–676 · AU $638–939 · UK £406–638 · EU €345–638. Sink bench with sink and tap about US $324–724 · AU $606–1,041 · UK £357–633 · EU €321–645"}})
+def tidy(v):  # "17 in (US) · 432 mm (AU)" -> "US 17 in · AU 432 mm"; EU and DE joined when they match
+    parts=[]
+    for x in v.split(" · "):
+        m=re.fullmatch(r"(.*) \((US|AU|UK|EU|DE)\)",x.strip())
+        if not m: return v
+        parts.append([m[2],re.sub(r"^(US|AU)(?=\$)","",m[1])])
+    if len(parts)==5 and parts[3][1]==parts[4][1]: parts=parts[:3]+[["EU, DE",parts[3][1]]]
+    return " · ".join(a+" "+b for a,b in parts)
+def auto(L):  # the round 5 layout: "SIZE, width × depth: ..." and "COST of materials, about: ..." + "ALSO NEEDED, about: ..."
+    o={}
+    for n,x in enumerate(L):
+        m=re.match(r"SIZE(?:,| of the)\s*(.*?): (.*)",x)
+        if m: o["size"]=(m[1][0].upper()+m[1][1:])+": "+tidy(re.sub(r"EU (.*?) · DE \1$",r"EU, DE \1",m[2]))
+        m=re.match(r"COST of materials, about: (.*)",x)
+        if m:
+            a=re.match(r"ALSO NEEDED, about: (.*)",L[n+1]); things,rest=L[n+2].strip("()").split("; ",1)
+            o["cost"]=f"materials about {tidy(m[1])}. {things[0].upper()+things[1:]} about {tidy(a[1])}. {rest[0].upper()+rest[1:]}"
+    return o
 old=json.loads((H/"plans.json").read_text(encoding="utf8")); slugs={l.split()[0] for l in IDS.splitlines()}
 out=[p for p in old if p["slug"] not in slugs]
 for l in IDS.splitlines():
@@ -95,7 +141,7 @@ for l in IDS.splitlines():
     out.append(dict(slug=s,etsyId=i,url=f"https://www.etsy.com/listing/{i}",etsyTitle=sec["Title"].strip(),name=name,price="",intro=" ".join(L[:L.index("")]),
       size=grab("SIZE"),cost=grab("COST"),skill=grab("SKILL"),insideTitle=f"WHAT'S INSIDE ({pages} pages)",inside=ins,
       editions=[re.sub(r"^[-•] ","",x) for x in L if re.match(r"[-•] [\U0001F1E6-\U0001F1FF]",x)],photo=str(ph)))
-    p=out[-1]; p.update(FIX.get(s,{}))
+    p=out[-1]; p.update(auto(L)); p.update(FIX.get(s,{}))
     if len(p["intro"])<90: p["intro"]+=" "+L[L.index("")+1]
     print(s,"|",p["size"][:70],"|",p["skill"][:45],"|",p["cost"][:40],"|",pages,len(ins),len(p["editions"]),"|",p["intro"][-60:])
 (H/"plans.json").write_text(json.dumps(out,ensure_ascii=False,indent=1),encoding="utf8"); print(len(out))
