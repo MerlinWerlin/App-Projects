@@ -43,15 +43,14 @@ CATS = [
   "Woodworking plans for the entryway: a house-shaped key holder shelf, a slatted key holder panel with mail box, a round mirror shelf with key pegs and an umbrella stand.",
   ["key-house-shelf","key-slat-panel","hall-mirror-shelf","umbrella-stand"]),
  ("kitchen-plans", "Kitchen woodworking plans", "Knife storage, an island and seating for the kitchen",
-  "Woodworking plans for the kitchen: a striped knife block, a magnetic knife rail with shelf, a rolling kitchen island, a corner banquette and a toddler kitchen tower.",
-  ["knife-striped-block","knife-wall-rail","rolling-kitchen-island","corner-banquette","toddler-kitchen-tower"]),
+  "Woodworking plans for the kitchen: a striped knife block, a magnetic knife rail with shelf, a rolling kitchen island and a corner banquette.",
+  ["knife-striped-block","knife-wall-rail","rolling-kitchen-island","corner-banquette"]),
  ("pet-furniture-plans", "Pet furniture plans", "A window catio, cabinets, steps and a hutch for cats, dogs and rabbits",
   "Woodworking plans for pet owners: a window catio, a hidden litter box cabinet, pet steps for the bed, a rabbit hutch with run and a side table with a cat nook.",
   ["window-catio","litter-box-cabinet","pet-steps","rabbit-hutch-run","cat-nook-side-table"]),
 ]
 # Things a buyer should know before building, from each listing
 NOTES = {"montessori-floor-bed": "Always supervise young children, and check every joint and screw now and then. The mattress is not included.",
- "toddler-kitchen-tower": "Always supervise your child on the tower, and check every joint before each use.",
  "bookcase-headboard-bed": "The bookcase headboard is screwed to the wall through its back. The plan covers stud walls and masonry.",
  "fire-pit-benches": "Keep the benches well back from the fire and follow the distance your fire pit's maker gives. The fire pit is not part of the plan.",
  "slatted-bath-bench": "This bench stands beside the bath or shower, not in it. It is not made for daily soaking under a shower head.",

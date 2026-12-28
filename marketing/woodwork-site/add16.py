@@ -12,7 +12,6 @@ slatted-bath-bench 4646540622 Slatted Bath Bench
 garden-tool-cart 4646550653 Garden Tool Cart
 rabbit-hutch-run 4646551277 Rabbit Hutch and Run
 timber-clothesline 4646543144 Old-Fashioned Timber Clothesline
-toddler-kitchen-tower 4646552365 Toddler Kitchen Tower
 trestle-desk 4646553557 Trestle Desk
 corner-banquette 4646545516 Corner Banquette
 bird-feeding-station 4646554551 Bird Feeding Station

@@ -180,3 +180,7 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 - New categories: entryway-plans and kitchen-plans (umbrella stand, kitchen island, banquette and toddler tower moved there from furniture-plans).
 - Sitemap still shows Couldn't fetch in Search Console.
 - Google indexing requested 27 Dec (11, then quota ran out): workbench-plans, entryway-plans, kitchen-plans, fence-gate-window-box-plans, window-catio, van-drawers, tub-rack, router-table-cabinet, solid-workbench, mitre-saw-station, rainwater-tank-screen. Next up: umbrella-stand-planter, then the other late December plan pages.
+
+## 2026-12-29: toddler-kitchen-tower removed
+- Listing 4646552365 is unavailable on Etsy (checked 29 Dec), so its page and photo are off the plans site: 95 plans, 111 pages.
+- Do not use the phrase "Learning Tower" in any copy: the plans session reported a trademark notice from Guidecraft. Site pages and Pinterest pins checked, no uses found.
