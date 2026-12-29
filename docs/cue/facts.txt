@@ -45,4 +45,4 @@ FAQ: https://merlinwerlin.github.io/App-Projects/cue/faq/
 Support: https://merlinwerlin.github.io/App-Projects/cue/support.html
 Privacy policy: https://merlinwerlin.github.io/App-Projects/cue/privacy.html
 
-Facts checked against the live store listings on 10 November 2026.
+Facts checked against the live store listings on 29 December 2026.
