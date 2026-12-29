@@ -234,3 +234,7 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 - Left alone: 4452199993 has "Hobbit-Style" in its title, which is a brand term, but it is the best earner. Jared's call.
 - First decor pins on the Fern & Fable AU board, real photos only. Some listings' first photos look AI-staged; don't pin those without the AI label.
 - Compare views with these 30-day figures on 26 Jan 2027.
+
+## 2026-12-30: "no subscription" pages live
+- PR 380 merged with Jared's OK. linework/ar-tracing-app-no-subscription/ and cue/teleprompter-one-time-purchase/ are live; IndexNow sent.
+- Google indexing: request these two and linework/camera-tracing-tool/ first.
