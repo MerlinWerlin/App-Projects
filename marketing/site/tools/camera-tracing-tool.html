@@ -1,0 +1,38 @@
+<section class="tool" aria-labelledby="tool-h">
+<h2 id="tool-h">Trace with your phone camera</h2>
+<p class="tool-note">Your photo and the camera picture stay on your phone. Nothing is uploaded or recorded.</p>
+<label class="file">1. Choose a picture <input type="file" id="lt-file" accept="image/*"></label>
+<div class="tool-actions">
+ <button type="button" id="lt-cam">2. Start camera</button>
+ <button type="button" id="lt-box">Or use as a lightbox</button>
+ <button type="button" id="lt-stop" disabled>Stop</button>
+</div>
+<p class="tool-status" id="lt-status" role="status">Choose a picture, then start the camera.</p>
+<div id="lt-stage" class="lt-stage">
+ <video id="lt-video" playsinline muted></video>
+ <img id="lt-img" alt="Your picture, see-through, over the camera view" hidden draggable="false">
+ <button type="button" id="lt-lock" class="lt-lock" aria-pressed="false" hidden>Lock</button>
+ <button type="button" id="lt-close" class="lt-close">Close</button>
+</div>
+<div class="tool-controls">
+ <label>Picture strength <input type="range" id="lt-op" min="5" max="100" value="50"></label>
+ <label>Size <input type="range" id="lt-size" min="10" max="400" value="100"></label>
+ <label>Turn <input type="range" id="lt-rot" min="-180" max="180" value="0"></label>
+ <label class="check"><input type="checkbox" id="lt-flip"> Mirror the picture</label>
+</div>
+<div class="tool-actions">
+ <button type="button" id="lt-full">Full screen</button>
+ <button type="button" id="lt-reset">Reset picture</button>
+</div>
+<style>
+.lt-stage{position:relative;overflow:hidden;background:#1C1E22;border-radius:10px;aspect-ratio:3/4;max-height:75vh;width:100%;max-width:560px;margin:12px auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.lt-stage.box{background:#fff}
+.lt-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lt-stage.box video{display:none}
+.lt-stage img{position:absolute;left:50%;top:50%;width:80%;max-width:none;height:auto;pointer-events:none;border-radius:0;box-shadow:none;margin:0}
+.lt-stage img[hidden],.lt-lock[hidden]{display:none}
+.tool .lt-lock{position:absolute;right:10px;bottom:10px;padding:10px 16px}
+.tool .lt-close{display:none;position:absolute;left:10px;bottom:10px;padding:10px 16px}.lt-stage.full .lt-close{display:block}
+.lt-stage.full{position:fixed;inset:0;z-index:99;max-width:none;max-height:none;width:100%;height:100%;aspect-ratio:auto;margin:0;border-radius:0}
+</style>
+</section>
