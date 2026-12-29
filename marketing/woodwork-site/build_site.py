@@ -193,7 +193,7 @@ for p in plans:
 {f'<h2>At a glance</h2><dl>{dl}</dl>' if dl else ''}
 {f'<h2>{E(p["insideH"])}</h2><ul>{ins}</ul>' if ins else ''}
 {f'<h2>Good to know</h2><p>{E(NOTES[p["slug"]])}</p>' if p["slug"] in NOTES else ''}
-{f'<h2>Editions</h2><ul>{eds}</ul><p>Not sure which edition matches your local timber? See <a href="../../timber-sizes-compared/">timber sizes compared: US, Australia, UK and Europe</a>.</p>' if eds else ''}
+{f'<h2>Editions</h2><ul>{eds}</ul><p>Not sure which edition matches your local timber? See <a href="../../timber-sizes-compared/">timber sizes compared: US, Australia, UK and Europe</a>, or every plan in <a href="../../australian-woodworking-plans/">Australian</a> and <a href="../../uk-woodworking-plans/">UK</a> sizes.</p>' if eds else ''}
 <a class=btn href="{E(p['etsy'])}" rel=noopener>Get the {E(p['title'])} plan on Etsy</a>
 <h2>More {E(low(p['cat'][1]))}</h2>{cards([s for s in p['cat'][4] if s != p['slug']][:6], '../../')}"""
     ld = [{"@context": "https://schema.org", "@type": "CreativeWork", "name": f"{p['title']} woodworking plan (PDF)", "description": p["intro"],
@@ -266,6 +266,7 @@ body = ("<h1>Woodworking plans by Fern &amp; Fable</h1><p class=lede>Step-by-ste
 ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Fern & Fable", "url": SITE,
        "sameAs": ["https://www.etsy.com/shop/fernfableau", "https://www.pinterest.com/fernandfableau/"]}
 body += '<h2><a href="timber-sizes-compared/">Timber sizes compared: US, Australia, UK and Europe</a></h2><p>Which local timber matches a 2x4, a 4x8 sheet or a 1x4, and which mattress sizes the bed plans use.</p>'
+body += '<h2><a href="australian-woodworking-plans/">Plans in Australian timber sizes</a> and <a href="uk-woodworking-plans/">UK timber sizes</a></h2><p>Every plan, with the local timber its edition uses.</p>'
 body += '<h2><a href="record-shelf-size-guide/">Record shelf size guide</a></h2><p>How deep and tall a vinyl shelf should be, with a calculator for your collection.</p>'
 body += '<p>Find every plan in the <a href="https://www.etsy.com/shop/fernfableau?utm_source=fernfable-site&amp;utm_medium=web&amp;utm_campaign=home" rel=noopener>Fern &amp; Fable Etsy shop</a> and new designs on <a href="https://www.pinterest.com/fernandfableau/" rel=noopener>Pinterest</a>.</p>' + '<p>We also make <a href="https://merlinwerlin.github.io/fernandfable/">handmade lanterns, fairy-door switch covers and bonsai pots</a>.</p>'
 urls.insert(0, page("", "Woodworking Plans (PDF) for Furniture, Records and Garden | Fern & Fable", "Step-by-step woodworking plans in PDF: record storage, garden benches and planters, beds and furniture. Metric and imperial editions.", body, [ORG]))
@@ -333,6 +334,64 @@ lds = [{"@context": "https://schema.org", "@type": "Article", "headline": "How m
        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
 urls.append(page("record-shelf-size-guide/", "Record Shelf Size Guide: Dimensions and Space per LP | Fern & Fable",
                  "How deep and tall a vinyl record shelf should be, how much shelf each LP needs, a quick calculator, and which plans hold 60 to 230 records.", body, lds))
+# Country pages: every plan with the local timber its edition is drawn for (text from each listing's Editions lines)
+def edition(p, flag):
+    e = next(x for x in p["editions"] if flag in x)
+    e = re.sub(r"^.*?:\s*(mm,\s*)?", "", e, count=1)
+    e = re.sub(r",? ?\(?(also suits [^)]*|Bunnings / Mitre 10[^)]*|Bunnings|Wickes, B&Q)\)?", "", e).strip(" ,")
+    return e[0].upper() + e[1:]
+GEO = [
+ ("australian-woodworking-plans", "\U0001F1E6\U0001F1FA", "Woodworking plans in Australian timber sizes", "Australian Woodworking Plans: Metric PDFs in Local Timber Sizes | Fern & Fable", "Australian",
+  "90 × 45 mm framing, 90 × 19 mm DAR pine, 90 × 22 mm decking and 2400 × 1200 mm sheets",
+  [("Are these plans really drawn for Australian timber?", "Yes. Each plan has its own Australian edition. The cut list, shopping list and drawings use millimetres and local sizes such as 90 × 45 mm framing and 90 × 19 mm DAR pine, so you don't convert from a US 2x4."),
+   ("What is the Australian size of a 2x4?", "90 × 45 mm. A US 2x4 is really about 38 × 89 mm, so the two are close but not the same, and a US cut list can come out a few millimetres off."),
+   ("Where do I buy the timber?", "The sizes are common ones at Bunnings, Mitre 10 and timber yards. Stock varies by store, so check the shopping list against your local store before you start."),
+   ("Do they suit New Zealand?", "They are in millimetres and use similar timber sizes. Check the sizes your local store carries before you cut."),
+   ("What do I get?", "A digital PDF with a shopping list, cut list, drawings and steps. Nothing is posted. The pictures on this site are AI renderings of the finished designs.")]),
+ ("uk-woodworking-plans", "\U0001F1EC\U0001F1E7", "Woodworking plans in UK timber sizes", "UK Woodworking Plans: Metric PDFs in Local Timber Sizes | Fern & Fable", "UK",
+  "47 × 100 mm treated timber, 38 × 89 mm CLS, planed softwood and 2440 × 1220 mm sheets",
+  [("Are these plans really drawn for UK timber?", "Yes. Each plan has its own UK edition in millimetres, using local sizes such as 47 × 100 mm treated timber, 38 × 89 mm CLS and planed softwood, so you don't convert from US lumber."),
+   ("What is the UK size of a 2x4?", "It depends what you buy. Sawn or regularised 4x2 is about 47 × 100 mm, and CLS studwork is 38 × 89 mm. Each plan says which one it uses."),
+   ("Where do I buy the timber?", "The sizes are common ones at Wickes, B&Q and timber merchants. Stock varies by store, so check the shopping list against your local store before you start."),
+   ("Do they suit Ireland?", "They are in millimetres and use similar timber sizes. Check what your local merchant carries before you cut."),
+   ("What do I get?", "A digital PDF with a shopping list, cut list, drawings and steps. Nothing is posted. The pictures on this site are AI renderings of the finished designs.")]),
+]
+SOURCES = """<h2>Free plans, single plans or a big bundle?</h2><div class=tw><table><tr><th>Where from</th><th>Good for</th><th>Check first</th></tr>
+<tr><td>Free plans on blogs and tool-brand sites</td><td>Trying a project at no cost, often with photos of a real build</td><td>Whether it's written for US lumber. If it is, you'll need to rework the cut list</td></tr>
+<tr><td>Video builds</td><td>Seeing how a step is done</td><td>Whether there's a written cut list, and in which units</td></tr>
+<tr><td>Single PDF plans, like these</td><td>One project with a shopping list, cut list and drawings for your local timber</td><td>The finished size, the tools needed, and whether the pictures show a real build or a rendering (ours are AI renderings)</td></tr>
+<tr><td>Bundles of hundreds of plans</td><td>Browsing for ideas</td><td>How much detail each plan has, and whether the sizes match timber you can buy</td></tr></table></div>
+<h2>Five things to check in any plan</h2><ul><li>Real timber sizes, such as 90 × 45 mm or 47 × 100 mm, not just "2x4".</li><li>A cut list and a shopping list in the same units.</li><li>The finished size, so you can measure your space.</li><li>The tools you need.</li><li>Which plywood sheet size the cutting layout uses.</li></ul>"""
+for path, flag, h1, title, adj, sizes, faq in GEO:
+    other = [g for g in GEO if g[0] != path][0]
+    secs = "".join(f'<h3><a href="../{c[0]}/">{E(c[1])}</a></h3><div class=tw><table><tr><th>Plan</th><th>{adj} timber and sheets</th><th>Skill</th></tr>' +
+        "".join(f'<tr><td><a href="../plans/{s}/">{E(by[s]["title"])}</a></td><td>{E(edition(by[s], flag))}</td><td>{E(by[s]["skill"].split(".")[0] or "See the listing")}</td></tr>' for s in c[4] if by[s]["cat"][0] == c[0]) + "</table></div>" for c in CATS)
+    desc = f"{len(plans)} PDF woodworking plans with a separate {adj} edition in millimetres, drawn for {sizes}."
+    body = (f"{TS}<h1>{E(h1)}</h1><p class=lede>Fern &amp; Fable has {len(plans)} PDF woodworking plans, and every one comes with {'an' if adj[0] == 'A' else 'a'} {adj} edition in millimetres. They are drawn for {E(sizes)}, so the cut list matches timber you can buy locally.</p>"
+            + cards(["stacking-lp-crates","rolling-kitchen-island","four-board-bench","chicken-coop","z-brace-garden-gate","solid-workbench"], "../")
+            + (SOURCES if path.startswith("aus") else "")
+            + f"<h2>Every plan and the {adj} timber it uses</h2>{secs}<p class=cap>Main sizes from each plan's Etsy listing. The full shopping list is in the PDF.</p>"
+            + "<h2>Questions</h2>" + "".join(f"<h3>{E(q)}</h3><p>{E(a)}</p>" for q, a in faq)
+            + f'<p>See also <a href="../timber-sizes-compared/">timber sizes compared</a>, <a href="../{other[0]}/">{E(low(other[2]))}</a> and <a href="../beginner-woodworking-plans/">beginner plans</a>.</p>')
+    ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fern & Fable plans", "item": SITE}, {"@type": "ListItem", "position": 2, "name": h1, "item": f"{SITE}{path}/"}]}]
+    urls.append(page(f"{path}/", title, desc, body, ld, "img/stacking-lp-crates.jpg"))
+# Plain-text files for AI assistants
+g = {f[0]: f for f in GEO}
+facts = ["# Fern & Fable woodworking plans: facts", "", f"{len(plans)} digital PDF plans sold on Etsy (https://www.etsy.com/shop/fernfableau). No physical item is shipped. Prices are on Etsy.",
+         "Every plan has separate US, Australian, UK and European editions with cut lists for local timber. Product pictures are AI renderings of the finished designs.", ""]
+for c in CATS:
+    facts += [f"## {c[1]}", f"{SITE}{c[0]}/", ""]
+    for s in c[4]:
+        p = by[s]
+        if p["cat"][0] != c[0]: continue
+        facts += [f"### {p['title']}", p["intro"], f"- Page: {SITE}plans/{s}/", f"- Buy: https://www.etsy.com/listing/{p['etsyId']}"] + ([f"- Size: {p['size']}"] if p["size"] else []) + ([f"- Skill: {p['skill']}"] if p["skill"] else []) + \
+                 ([f"- Records held: {RECORDS[s][0]}"] if s in RECORDS and RECORDS[s][0] else []) + [f"- Australian edition: {edition(p, GEO[0][1])}", f"- UK edition: {edition(p, GEO[1][1])}"] + ([f"- Good to know: {NOTES[s]}"] if s in NOTES else []) + [""]
+(OUT / "facts.txt").write_text("\n".join(facts), encoding="utf8")
+(OUT / "llms.txt").write_text("\n".join(["# Fern & Fable woodworking plans", "", f"> {len(plans)} step-by-step PDF woodworking plans from an Australian Etsy shop. Every plan has separate US, Australian, UK and European editions, so the cut list uses timber sold in that country.", "",
+    "## Start here", f"- [All plans with sizes, skill level and timber]({SITE}facts.txt)"] + [f"- [{x[2]}]({SITE}{x[0]}/)" for x in GEO] +
+    [f"- [Timber sizes compared: US, Australia, UK and Europe]({SITE}timber-sizes-compared/)", f"- [Record shelf size guide and calculator]({SITE}record-shelf-size-guide/)", f"- [Beginner plans]({SITE}beginner-woodworking-plans/)", "", "## Plans by type"] +
+    [f"- [{c[1]}]({SITE}{c[0]}/): {c[3]}" for c in CATS] + [f"- [{x[1]}]({SITE}{x[0]}/): {x[3]}" for x in TOPICS] + ["", "## Shop", "- [Fern & Fable on Etsy](https://www.etsy.com/shop/fernfableau)", ""]), encoding="utf8")
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf8")
 KEY = "312b0e34adcbf754230d51cadef7735b"
 (OUT / f"{KEY}.txt").write_text(KEY, encoding="utf8")

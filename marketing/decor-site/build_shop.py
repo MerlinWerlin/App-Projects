@@ -98,6 +98,9 @@ body = ("<h1>Fern &amp; Fable handmade decor</h1><p class=lede>Lanterns, fairy-d
         "".join(f'<h2><a href="{c[0]}/">{E(c[1])}</a></h2><p>{E(c[2])}.</p>{cards([p for p in items if p["cat"] == c[0]][:4], "")}' for c in CATS) +
         f'<h2><a href="{PLANS}">Woodworking plans (PDF)</a></h2><p>Step-by-step plans for record storage, garden projects, clotheslines, beds and furniture.</p>')
 urls.insert(0, page("", "Fern & Fable: Handmade Lanterns, Fairy Door Switch Covers and Bonsai Pots", "Handmade tealight lanterns, fairy-door light switch covers for AU/NZ, bonsai pots, record stands and crochet patterns from Fern & Fable on Etsy.", body, [ORG]))
+(OUT / "llms.txt").write_text("\n".join(["# Fern & Fable handmade decor", "", "> Handmade lanterns, fairy-door switch covers, bonsai pots, stands and crochet patterns from an Australian Etsy shop. Prices and stock are on Etsy.", ""] +
+    sum([[f"## {c[1]}", f"{SITE}{c[0]}/", c[3], ""] + [f"- [{p['name']}]({SITE}{p['cat']}/{p['slug']}/): {p['intro']} Buy: https://www.etsy.com/listing/{p['id']}" for p in items if p["cat"] == c[0]] + [""] for c in CATS], []) +
+    ["## More", f"- [Fern & Fable on Etsy]({SHOP})", f"- [Woodworking plans (PDF)]({PLANS}llms.txt)", ""]), encoding="utf8")
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf8")
 KEY = "312b0e34adcbf754230d51cadef7735b"
 (OUT / f"{KEY}.txt").write_text(KEY, encoding="utf8")

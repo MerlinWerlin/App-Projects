@@ -247,3 +247,12 @@ captured_at,scope,channel,account,app,post_id,metric,value,period,source
 2026-12-29,account,etsy,fernfableau,,,revenue_aud,175.4,2026-12-23..2026-12-28,Etsy Analytics last 7 days (29 Dec not counted yet)
 2026-12-29,account,etsy,fernfableau,,,visits_from_etsy_marketing_seo,312,2026-12-23..2026-12-28,Etsy Analytics last 7 days (29 Dec not counted yet)
 2026-12-29,account,etsy,fernfableau,,,visits_from_pinterest,12,2026-12-23..2026-12-28,Etsy Analytics last 7 days (29 Dec not counted yet)
+2026-12-29,app,web,,stacking-lp-crates,,ai_mentions,1,now,Google AI Overview (signed out): best vinyl record crate woodworking plans pdf | top pick
+2026-12-29,app,web,,tilted-record-cubby,,ai_mentions,1,now,Google AI Overview (signed out): best vinyl record crate woodworking plans pdf
+2026-12-29,app,web,,plans-australian,,ai_mentions,0,now,Google AI Overview (signed out): woodworking plans pdf australian metric timber sizes
+2026-12-29,app,web,,cue,,ai_mentions,0,now,Google AI Overview (signed out): best teleprompter app android no watermark one time purchase
+2026-12-29,app,web,,linework,,ai_mentions,0,now,Google AI Overview (signed out): AR tracing app android no subscription
+2026-12-29,app,web,,plans-australian,,ai_mentions,0,now,Gemini (signed out): PDF woodworking plans with Australian metric timber sizes
+2026-12-29,app,web,,stacking-lp-crates,,ai_mentions,0,now,Gemini (signed out): plans for a DIY vinyl record crate
+2026-12-29,app,web,,linework,,ai_mentions,0,now,Gemini (signed out): AR tracing app for Android with no subscription
+2026-12-29,app,web,,cue,,ai_mentions,0,now,"Gemini (signed out): teleprompter app for Android, no watermark, one-time price"

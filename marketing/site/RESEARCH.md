@@ -200,3 +200,12 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 - New categories: bird-bath-plans, chicken-coop-aviary-plans, outdoor-play-plans (cubby house and fence chalkboard moved there from garden-plans).
 - Site name "Wall Jewelry Organizer" uses US spelling like the Etsy title; the slug stays jewellery-organiser.
 - Google indexing: today's 11 requests were already used. Next: the three new category pages, then chicken-coop, small-greenhouse, mud-kitchen, outdoor-kitchen, coffee-bar. No pins until a plan gets views (see CAMPAIGN.md).
+
+## 2026-12-29: AI answers baseline (repeat on 26 Jan 2027, signed out)
+- **Test signed out.** Jared's signed-in Gemini named us for 6 of 6 questions, but that account has discussed these products, so it proves nothing.
+- Signed out, Google AI Overview, "best vinyl record crate woodworking plans pdf": LP Record Crate Plans is the top pick, Tilted Record Cubby also listed. Source is the Etsy listing. Signed in, record-storage-plans was the first web result.
+- Signed out, not named: Google "woodworking plans pdf australian metric timber sizes" (Kreg, Bretts, Etsy bundle), "best teleprompter app android no watermark one time purchase" (Nano Teleprompter, Teleprompter Pro - Cue Cards, OwlPrompter), "AR tracing app android no subscription" (Sketchar's free browser tool).
+- Signed out, Gemini chat: 0 of 4 (metric plans: Kreg; crate: David Picciuto, Instructables; tracing: Grid Maker Pro, Sketchar; teleprompter: Teleprompter Pro - Cue Cards).
+- Built: plans site australian-woodworking-plans/ and uk-woodworking-plans/ (all 115 plans with the local timber from each listing), llms.txt and facts.txt; llms.txt on the decor and root sites. Browser camera tracing tool for Linework is in a pull request.
+- AlternativeTo: our 4 apps are still in the free queue (searching "linework" doesn't find it, 29 Dec). Slant still shows error 526. SaaSHub still refuses free subdomains such as github.io, so it needs a custom domain.
+- Google indexing, 30 Dec: request australian-woodworking-plans and uk-woodworking-plans first.
