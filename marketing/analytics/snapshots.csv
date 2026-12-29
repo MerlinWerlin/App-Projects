@@ -236,3 +236,14 @@ captured_at,scope,channel,account,app,post_id,metric,value,period,source
 2026-12-29,post,pinterest,fernandfableau,linework,pin-1047298088374639241,saves,0,lifetime,"number on the pin, own profile"
 2026-12-29,post,pinterest,fernandfableau,linework,pin-1047298088374757315,impressions,56,lifetime,"number on the pin, own profile"
 2026-12-29,post,pinterest,fernandfableau,linework,pin-1047298088374757315,saves,0,lifetime,"number on the pin, own profile"
+2026-12-29,app,googleplay,Astro Labs AU,linework,,impressions,2060,2026-11-30..2026-12-27,Play Console > Grow overview (28 days, by device)
+2026-12-29,app,googleplay,Astro Labs AU,linework,,installs,45,2026-11-30..2026-12-27,Play Console > Grow overview (28 days, by device)
+2026-12-29,app,googleplay,Astro Labs AU,cue,,impressions,1680,2026-11-30..2026-12-27,Play Console > Grow overview (28 days, by device)
+2026-12-29,app,googleplay,Astro Labs AU,cue,,installs,9,2026-11-30..2026-12-27,Play Console > Grow overview (28 days, by device)
+2026-12-29,app,googleplay,Astro Labs AU,backspin,,impressions,384,2026-11-30..2026-12-27,Play Console > Grow overview (28 days, by device)
+2026-12-29,app,googleplay,Astro Labs AU,backspin,,installs,6,2026-11-30..2026-12-27,Play Console > Grow overview (28 days, by device)
+2026-12-29,account,etsy,fernfableau,,,visits,690,2026-12-23..2026-12-28,Etsy Analytics last 7 days (29 Dec not counted yet)
+2026-12-29,account,etsy,fernfableau,,,orders,15,2026-12-23..2026-12-28,Etsy Analytics last 7 days (29 Dec not counted yet)
+2026-12-29,account,etsy,fernfableau,,,revenue_aud,175.4,2026-12-23..2026-12-28,Etsy Analytics last 7 days (29 Dec not counted yet)
+2026-12-29,account,etsy,fernfableau,,,visits_from_etsy_marketing_seo,312,2026-12-23..2026-12-28,Etsy Analytics last 7 days (29 Dec not counted yet)
+2026-12-29,account,etsy,fernfableau,,,visits_from_pinterest,12,2026-12-23..2026-12-28,Etsy Analytics last 7 days (29 Dec not counted yet)
