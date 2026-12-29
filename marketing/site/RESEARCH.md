@@ -209,3 +209,7 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 - Built: plans site australian-woodworking-plans/ and uk-woodworking-plans/ (all 115 plans with the local timber from each listing), llms.txt and facts.txt; llms.txt on the decor and root sites. Browser camera tracing tool for Linework is in a pull request.
 - AlternativeTo: our 4 apps are still in the free queue (searching "linework" doesn't find it, 29 Dec). Slant still shows error 526. SaaSHub still refuses free subdomains such as github.io, so it needs a custom domain.
 - Google indexing, 30 Dec: request australian-woodworking-plans and uk-woodworking-plans first.
+
+## 2026-12-29: four more plans (119 on the site)
+- Added bird-feeder, slat-sunset-art, floating-shelves and corner-shelf, plus a wall-shelf-plans/ page with the honeycomb shelves (moved from the furniture page). The bird feeder page carries the bird groups' warnings from its listing.
+- Google indexing order from 30 Dec: australian-woodworking-plans, uk-woodworking-plans, wall-shelf-plans, bird-bath-plans, chicken-coop-aviary-plans, outdoor-play-plans, then chicken-coop, small-greenhouse, mud-kitchen, outdoor-kitchen, coffee-bar.

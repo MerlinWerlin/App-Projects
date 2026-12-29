@@ -1,4 +1,4 @@
-"""Add the 61 plans that went live 26, 27 and 29 Dec 2026. Facts only from each plan's Etsy listing text."""
+"""Add the 65 plans that went live 26, 27 and 29 Dec 2026. Facts only from each plan's Etsy listing text."""
 import json,re,pathlib
 H=pathlib.Path(__file__).parent; W=pathlib.Path(r"C:/Users/jared/Desktop/Woodworking project plans/woodworking-plans/etsy-upload")
 # site slug, Etsy ID, source folder, name (two site slugs differ on purpose: no "possum-proof" claim, no Esky brand name)
@@ -62,7 +62,11 @@ closing-window-shutters 4650606926 closing-window-shutters Closing Window Shutte
 mud-kitchen 4650607880 mud-kitchen Mud Kitchen
 small-greenhouse 4650615271 small-greenhouse Small Walk-In Greenhouse
 chicken-coop 4650609328 chicken-coop Chicken Coop with Run
-outdoor-kitchen 4650616687 outdoor-kitchen Outdoor Kitchen Benches"""
+outdoor-kitchen 4650616687 outdoor-kitchen Outdoor Kitchen Benches
+bird-feeder 4650697377 bird-feeder Hanging Bird Feeder with Post
+slat-sunset-art 4650690182 slat-sunset-art Wood Slat Sunset Wall Art
+floating-shelves 4650698611 floating-shelves Floating Shelves (Set of 3)
+corner-shelf 4650691344 corner-shelf Five-Tier Corner Shelf"""
 # listings that give sizes or costs over several lines, joined by hand
 FIX={"fence-tool-locker":{"size": "Width × depth × height: US 44-7/8 × 10-3/4 × 75-7/8 in · AU 1117 × 276 × 1859 mm · UK 1011 × 306 × 1865 mm · EU, DE 1115 × 276 × 1860 mm", "cost": "materials about US $329–551 · AU $540–759 · UK £279–416 · EU, DE €333–588. Fixing, one of three ways, about US $8–52 · AU $8–123 · UK £6–59 · EU, DE €6–60. Stain, drill bits and small things about US $76–122 · AU $237–289 · UK £54–92 · EU, DE €54–95. Tools not included"},
  "rainwater-tank-screen":{"size": "Made to your tank. Example, length × depth from the wall × height: US 111-1/2 × 37 × 84-1/2 in · AU 3210 × 1085 × 2205 mm · UK 2000 × 1065 × 1457 mm · EU, DE 1885 × 1022 × 1398 mm", "cost": "materials for the example in each edition about US $489–803 · AU $1,182–1,506 · UK £367–577 · EU, DE €388–682. The Australian and US examples are bigger tanks. Stain, drill bits and tools not included"},
