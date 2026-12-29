@@ -213,3 +213,7 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 ## 2026-12-29: four more plans (119 on the site)
 - Added bird-feeder, slat-sunset-art, floating-shelves and corner-shelf, plus a wall-shelf-plans/ page with the honeycomb shelves (moved from the furniture page). The bird feeder page carries the bird groups' warnings from its listing.
 - Google indexing order from 30 Dec: australian-woodworking-plans, uk-woodworking-plans, wall-shelf-plans, bird-bath-plans, chicken-coop-aviary-plans, outdoor-play-plans, then chicken-coop, small-greenhouse, mud-kitchen, outdoor-kitchen, coffee-bar.
+
+## 2026-12-29 (evening): five more wall shelves (124 on the site)
+- Added tilted-book-boxes, black-diamond-plant-shelf, slat-loop-shelf, tall-post-plant-shelf and stepped-slat-shelf to wall-shelf-plans/ (now 8 plans). All seen live on Etsy at AU$4.95 (shows AU$5.45). Each page carries its listing's wall warning. 148 pages live, 0 bad; IndexNow 200.
+- Google indexing order is unchanged; wall-shelf-plans is third on 30 Dec.

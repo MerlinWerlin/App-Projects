@@ -48,9 +48,9 @@ CATS = [
  ("furniture-plans", "Living room and home furniture plans", "Tables, bookcases, a desk and wall art for inside",
   "Woodworking plans for the home: a trestle desk, monitor stand with drawer, folding low table, stacking stools, coffee and side tables, bookcases and wood slat wall art.",
   ["waterfall-stack-table","leaning-bookcase","cross-panel-side-table","slat-sunset-art","dollhouse-bookshelf","trestle-desk","chabudai-low-table","slatted-bath-bench","monitor-stand-drawer","stacking-stools"]),
- ("wall-shelf-plans", "Floating shelf and wall shelf plans", "Hidden-mount shelves, a corner shelf and honeycomb shelves",
-  "Woodworking plans for wall shelves: a set of three floating shelves with a table for other lengths, a five-tier corner shelf and honeycomb wall shelves.",
-  ["floating-shelves","corner-shelf","honeycomb-wall-shelves"]),
+ ("wall-shelf-plans", "Floating shelf and wall shelf plans", "Floating shelves, plant shelves, book boxes and a corner shelf",
+  "Woodworking plans for wall shelves: floating shelves, a corner shelf, honeycomb shelves, tilted book boxes, slatted shelves and wall plant shelves.",
+  ["floating-shelves","corner-shelf","honeycomb-wall-shelves","tilted-book-boxes","black-diamond-plant-shelf","tall-post-plant-shelf","stepped-slat-shelf","slat-loop-shelf"]),
  ("entryway-plans", "Entryway and key holder plans", "Key holders, a mirror shelf and an umbrella stand for the hall",
   "Woodworking plans for the entryway: a house-shaped key holder shelf, a slatted key holder panel with mail box, a round mirror shelf with key pegs, a stacking shoe rack and an umbrella stand.",
   ["key-house-shelf","key-slat-panel","hall-mirror-shelf","stacking-shoe-rack","umbrella-stand"]),
@@ -63,6 +63,11 @@ CATS = [
 ]
 # Things a buyer should know before building, from each listing
 NOTES = {
+ "tilted-book-boxes": "On a hollow wall with no studs, the boxes are only for a few light books. The plan has a page on timber stud, brick and hollow walls. Not for a place above a bed or where children climb.",
+ "black-diamond-plant-shelf": "It needs two wooden studs or a brick or concrete wall. On a hollow wall with no studs it is only for a few small, light pots. Not for a place above a bed or where children climb.",
+ "slat-loop-shelf": "It needs one wooden stud or a brick or concrete wall. The pegs are for keys, and they stick out about 6 cm (2-1/2 in), so keep it away from where people brush past. Not for a place above a bed or where children climb.",
+ "tall-post-plant-shelf": "It needs a wooden stud for one upright, or a brick or concrete wall. Metal studs don't count, and it suits small pots, not big heavy ones. Not for a place above a bed or where children climb.",
+ "stepped-slat-shelf": "It needs one wooden stud or a brick or concrete wall. On a hollow wall with no stud in the right place it is only for small, light things. Not for a place above a bed or where children climb.",
  "bird-feeder": "Bird groups don't all agree with feeders like this one. In the UK the RSPB advises against feeders with trays. In the US Project FeederWatch advises against wooden feeders, because wood is hard to wash thoroughly. BirdLife Australia does not encourage feeding wild birds, and in Western Australia feeding native birds needs a licence. In Germany NABU prefers tube feeders. If you use one, take it apart and wash it often. It does not keep squirrels out. The Etsy listing has the full advice.",
  "slat-sunset-art": "Not a one-hour project: the stains need time to dry. Nothing needs printing, because the hills are drawn from a table. The plan shows how to fix it to a stud, to plasterboard and to brick.",
  "floating-shelves": "Check your wall first. The plan doesn't suit plasterboard or drywall with no stud where you want the shelf. It gives no figure for what a shelf can carry, because that depends on your wall and your fixing.",

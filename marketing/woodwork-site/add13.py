@@ -1,4 +1,4 @@
-"""Add the 65 plans that went live 26, 27 and 29 Dec 2026. Facts only from each plan's Etsy listing text."""
+"""Add the 70 plans that went live 26, 27 and 29 Dec 2026. Facts only from each plan's Etsy listing text."""
 import json,re,pathlib
 H=pathlib.Path(__file__).parent; W=pathlib.Path(r"C:/Users/jared/Desktop/Woodworking project plans/woodworking-plans/etsy-upload")
 # site slug, Etsy ID, source folder, name (two site slugs differ on purpose: no "possum-proof" claim, no Esky brand name)
@@ -66,7 +66,12 @@ outdoor-kitchen 4650616687 outdoor-kitchen Outdoor Kitchen Benches
 bird-feeder 4650697377 bird-feeder Hanging Bird Feeder with Post
 slat-sunset-art 4650690182 slat-sunset-art Wood Slat Sunset Wall Art
 floating-shelves 4650698611 floating-shelves Floating Shelves (Set of 3)
-corner-shelf 4650691344 corner-shelf Five-Tier Corner Shelf"""
+corner-shelf 4650691344 corner-shelf Five-Tier Corner Shelf
+tilted-book-boxes 4650864018 tilted-book-boxes Tilted Book Boxes (Set of 3)
+black-diamond-plant-shelf 4650864612 black-diamond-plant-shelf Black Diamond Plant Shelf
+slat-loop-shelf 4650873543 slat-loop-shelf Two Boxes on Slats Wall Shelf
+tall-post-plant-shelf 4650865708 tall-post-plant-shelf Tall Plant Shelf
+stepped-slat-shelf 4650866296 stepped-slat-shelf Stepped Slat Shelf"""
 # listings that give sizes or costs over several lines, joined by hand
 FIX={"fence-tool-locker":{"size": "Width × depth × height: US 44-7/8 × 10-3/4 × 75-7/8 in · AU 1117 × 276 × 1859 mm · UK 1011 × 306 × 1865 mm · EU, DE 1115 × 276 × 1860 mm", "cost": "materials about US $329–551 · AU $540–759 · UK £279–416 · EU, DE €333–588. Fixing, one of three ways, about US $8–52 · AU $8–123 · UK £6–59 · EU, DE €6–60. Stain, drill bits and small things about US $76–122 · AU $237–289 · UK £54–92 · EU, DE €54–95. Tools not included"},
  "rainwater-tank-screen":{"size": "Made to your tank. Example, length × depth from the wall × height: US 111-1/2 × 37 × 84-1/2 in · AU 3210 × 1085 × 2205 mm · UK 2000 × 1065 × 1457 mm · EU, DE 1885 × 1022 × 1398 mm", "cost": "materials for the example in each edition about US $489–803 · AU $1,182–1,506 · UK £367–577 · EU, DE €388–682. The Australian and US examples are bigger tanks. Stain, drill bits and tools not included"},
@@ -107,6 +112,23 @@ FIX.update({
  "closing-window-shutters":{"size":"Made to your window: openings 600 to 1200 mm wide and 700 to 1200 mm high (US edition: 24 to 47 in wide, 28 to 47 in high), at least as high as wide","cost":"on a wooden wall about US $109–195 · AU $125–215 · UK £88–130 · EU €92–151. On brick about US $116–208 · AU $147–246 · UK £103–151 · EU €110–183. Stain about US $30–50 · AU $56–72 · UK £32–46 · EU €13–22"},
  "mud-kitchen":{"cost":"wood and hardware about US $91–259 · AU $197–298 · UK £167–260 · EU €142–258. Stain, paint and glue about US $39–79 · AU $61–111 · UK £26–54 · EU €28–60"},
  "outdoor-kitchen":{"size":"Fridge bench 1600 × 716 × 960 mm (about 63 × 28 × 38 in), sink bench 950 × 716 × 960 mm (about 37 × 28 × 38 in). UK, Europe and German editions differ slightly","cost":"fridge bench about US $280–676 · AU $638–939 · UK £406–638 · EU €345–638. Sink bench with sink and tap about US $324–724 · AU $606–1,041 · UK £357–633 · EU €321–645"}})
+FIX.update({
+ "tilted-book-boxes": {
+  "size": "Width × height × depth. Large box (2): US 14 × 14 × 7-1/4 in · AU 360 × 360 × 184 mm · UK, EU, DE 360 × 360 × 200 mm. Small box (1): US 12 × 12 × 7-1/4 in · AU 300 × 300 × 184 mm · UK, EU, DE 300 × 300 × 200 mm. Whole group on the wall: about 951 × 915 mm (37-3/16 × 36-1/8 in)"
+ },
+ "black-diamond-plant-shelf": {
+  "size": "Width × height × depth, with the shelves: US 41-3/16 × 38-3/16 × 7 in · AU 1037 × 962 × 178 mm · UK 1037 × 962 × 180 mm · EU, DE 1037 × 962 × 176 mm. For pots with saucers up to 13 cm (5 in) wide"
+ },
+ "slat-loop-shelf": {
+  "size": "Width × height × depth: US 33 × 35-1/2 × 8 in · AU 842 × 900 × 202 mm · UK 838 × 900 × 162 mm · EU, DE 842 × 900 × 190 mm"
+ },
+ "tall-post-plant-shelf": {
+  "size": "Width × height × depth: US 30-1/4 × 67 × 8 in · AU 770 × 1700 × 203 mm · UK 770 × 1700 × 218 mm · EU, DE 770 × 1700 × 220 mm. For pots with a saucer up to 15 cm (5-1/2 in) wide"
+ },
+ "stepped-slat-shelf": {
+  "size": "Width × height × depth: US 25-1/2 × 42-1/2 × 8 in · AU 644 × 1090 × 203 mm · UK 643 × 1090 × 162 mm · EU, DE 645 × 1090 × 190 mm. For small plants on saucers up to 13 cm (5 in) wide"
+ }
+})
 def tidy(v):  # "17 in (US) · 432 mm (AU)" -> "US 17 in · AU 432 mm"; EU and DE joined when they match
     parts=[]
     for x in v.split(" · "):
