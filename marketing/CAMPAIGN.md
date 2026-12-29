@@ -66,6 +66,21 @@ Pinterest. 29 plan pins had a median of 10 views each; only 3 passed 100. On our
 6. **Every Sunday:** Etsy visits by source, top 10 plans, Search Console pages and queries, pins over 100 views. Write down
    one thing to do more of and one to stop.
 7. **Check on 26 Jan 2027:** record page clicks (was 12), the two new record pages, and visits from Etsy marketing and SEO (was 1,075).
+8. **Get named by other sites.** An arXiv preprint (2606.20065, 102,025 AI answers, author part-owns the tool used) found brands' own
+   sites got only 2.9% of citations, and listicles 21%. A Toronto study (2509.08919) also found AI answers lean on third-party
+   sites. So look for real plan roundups to pitch. Sending a pitch needs Jared's OK. A 29 Dec search for record storage plan
+   roundups found mostly shops and single-build blogs, no list to pitch yet.
+9. **Pages for AI answers:** numbers, comparisons, definitions and how-to steps went with more use of a page in 2604.25707
+   (preprint, correlation only); Q&A format did not. So put tables and real sizes before more FAQ.
+10. **Monthly AI check:** same unbranded questions, signed out, logged as ai_mentions.
+11. **Plan prices (Jared put Claude in charge, 29 Dec):** change one or two at a time, log each in snapshots.csv (metric price_aud),
+   and compare visits, orders and revenue before and after. First two, 29 Dec: LP crates 4.95 to 7.95 (251 visits, 8 orders,
+   AU$39.60 in 30 days; similar crate plans about AU$8.80 shown price) and corner banquette 12.95 to 8.95 (76 visits in the week read
+   on 29 Dec, 0 orders; several similar plans AU$6.60-9.10). Shown prices include 10% GST for Australians. Review 26 Jan 2027: at 7.95 the crates
+   earn the same revenue with about 5 orders per 251 visits.
+12. **No brand names in plan titles or tags.** Etsy removed the toddler kitchen tower plan (4646552365) on 29 Dec after an
+   intellectual property notice from Guidecraft. Don't relist or promote it. Its title used "Learning Tower"; the notice's exact ground is
+   in Etsy's email, not read. More violations can cost the shop its account.
 
 ## Cadence
 - **Pinterest**: one app pin a day at 19:00 Sydney and one woodwork-plan pin a day at 12:00 (rotating all 18 live plans, newest first; booked to 2 Dec),

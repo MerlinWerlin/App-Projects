@@ -256,3 +256,5 @@ captured_at,scope,channel,account,app,post_id,metric,value,period,source
 2026-12-29,app,web,,stacking-lp-crates,,ai_mentions,0,now,Gemini (signed out): plans for a DIY vinyl record crate
 2026-12-29,app,web,,linework,,ai_mentions,0,now,Gemini (signed out): AR tracing app for Android with no subscription
 2026-12-29,app,web,,cue,,ai_mentions,0,now,"Gemini (signed out): teleprompter app for Android, no watermark, one-time price"
+2026-12-29,etsy,web,,stacking-lp-crates,,price_aud,7.95,now,Raised from 4.95 on 29 Dec 2026
+2026-12-29,etsy,web,,corner-banquette,,price_aud,8.95,now,Lowered from 12.95 on 29 Dec 2026
