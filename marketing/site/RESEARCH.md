@@ -223,3 +223,14 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 - Source: Google Play listings, AU, 29 Dec, first six results of each search. Tracing (15): 14 list in-app purchases, 11 list $50 or more, 9 contain ads, 1 (Trace It) has none. Teleprompters (13): 11 list in-app purchases, 8 list $50 or more, 2 (Teleprompter Cut, Teleprompter: Script & Camera) have none and say no watermark, no subscription.
 - Published pages name no competitors, as before. Neither app showed in the first 30 Play results for the searches tried.
 - PR 379 (browser tracing tool) merged and live; IndexNow 200, 42 URLs. AlternativeTo: Linework still not listed. Slant: 403 to scripts.
+
+## 2026-12-29 (night): store decor titles and pins
+- Handmade pieces bring most of the revenue but had one-line titles. Tags were already full and sensible, so only titles changed (Etsy, live). Old -> new:
+  - 4475697810: "Kyoto Temple Lantern" -> "Kyoto Temple Lantern, Japanese Pagoda Tea Light Holder, Hand-Stained Wood-Look Zen Decor"
+  - 1784176138: "The Cloud - Japanese Bonsai Pot" -> "The Cloud Japanese Bonsai Pot with Drainage Holes, Hand-Stained Wood-Look Planter"
+  - 4513913240: "Pagoda Tea Light Holder" -> "Pagoda Tea Light Holder, Japanese Temple Lantern for LED Tealights, Hand-Stained Zen Decor"
+  - 4614308748: "Large Pagoda Tea Light Holder" -> "Large Pagoda Tea Light Holder, Japanese Temple Lantern for LED Tealights, Wood-Look Zen Decor"
+  - 4498504729: "Lotus Tea Light Lantern" -> "Lotus Tea Light Lantern, Flower Candle Holder for LED Tealights, Meditation and Zen Decor"
+- Left alone: 4452199993 has "Hobbit-Style" in its title, which is a brand term, but it is the best earner. Jared's call.
+- First decor pins on the Fern & Fable AU board, real photos only. Some listings' first photos look AI-staged; don't pin those without the AI label.
+- Compare views with these 30-day figures on 26 Jan 2027.
