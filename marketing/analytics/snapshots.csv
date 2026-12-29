@@ -258,3 +258,21 @@ captured_at,scope,channel,account,app,post_id,metric,value,period,source
 2026-12-29,app,web,,cue,,ai_mentions,0,now,"Gemini (signed out): teleprompter app for Android, no watermark, one-time price"
 2026-12-29,etsy,web,,stacking-lp-crates,,price_aud,7.95,now,Raised from 4.95 on 29 Dec 2026
 2026-12-29,etsy,web,,corner-banquette,,price_aud,8.95,now,Lowered from 12.95 on 29 Dec 2026
+2026-12-29,etsy,web,,kyoto-temple-lantern,,views,560,last_30d,Etsy stats page
+2026-12-29,etsy,web,,kyoto-temple-lantern,,orders,1,last_30d,Etsy stats page
+2026-12-29,etsy,web,,kyoto-temple-lantern,,revenue_aud,70,last_30d,Etsy stats page
+2026-12-29,etsy,web,,hobbit-style-fairy-door-switch-cover,,views,551,last_30d,Etsy stats page
+2026-12-29,etsy,web,,hobbit-style-fairy-door-switch-cover,,orders,3,last_30d,Etsy stats page
+2026-12-29,etsy,web,,hobbit-style-fairy-door-switch-cover,,revenue_aud,155,last_30d,Etsy stats page
+2026-12-29,etsy,web,,the-cloud-bonsai-pot,,views,197,last_30d,Etsy stats page
+2026-12-29,etsy,web,,the-cloud-bonsai-pot,,orders,1,last_30d,Etsy stats page
+2026-12-29,etsy,web,,the-cloud-bonsai-pot,,revenue_aud,45,last_30d,Etsy stats page
+2026-12-29,etsy,web,,arched-barn-switch-cover,,views,169,last_30d,Etsy stats page
+2026-12-29,etsy,web,,arched-barn-switch-cover,,orders,0,last_30d,Etsy stats page
+2026-12-29,etsy,web,,arched-barn-switch-cover,,revenue_aud,0,last_30d,Etsy stats page
+2026-12-29,etsy,web,,japanese-temple-lantern,,views,133,last_30d,Etsy stats page
+2026-12-29,etsy,web,,japanese-temple-lantern,,orders,2,last_30d,Etsy stats page
+2026-12-29,etsy,web,,japanese-temple-lantern,,revenue_aud,145,last_30d,Etsy stats page
+2026-12-29,etsy,web,,pagoda-tea-light-holder,,views,130,last_30d,Etsy stats page
+2026-12-29,etsy,web,,pagoda-tea-light-holder,,orders,0,last_30d,Etsy stats page
+2026-12-29,etsy,web,,pagoda-tea-light-holder,,revenue_aud,0,last_30d,Etsy stats page

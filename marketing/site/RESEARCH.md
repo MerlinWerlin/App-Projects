@@ -217,3 +217,14 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 ## 2026-12-29 (evening): five more wall shelves (124 on the site)
 - Added tilted-book-boxes, black-diamond-plant-shelf, slat-loop-shelf, tall-post-plant-shelf and stepped-slat-shelf to wall-shelf-plans/ (now 8 plans). All seen live on Etsy at AU$4.95 (shows AU$5.45). Each page carries its listing's wall warning. 148 pages live, 0 bad; IndexNow 200.
 - Google indexing order is unchanged; wall-shelf-plans is third on 30 Dec.
+
+## 2026-12-29 (night): store decor titles and pins
+- Handmade pieces bring most of the revenue but had one-line titles. Tags were already full and sensible, so only titles changed (Etsy, live). Old -> new:
+  - 4475697810: "Kyoto Temple Lantern" -> "Kyoto Temple Lantern, Japanese Pagoda Tea Light Holder, Hand-Stained Wood-Look Zen Decor"
+  - 1784176138: "The Cloud - Japanese Bonsai Pot" -> "The Cloud Japanese Bonsai Pot with Drainage Holes, Hand-Stained Wood-Look Planter"
+  - 4513913240: "Pagoda Tea Light Holder" -> "Pagoda Tea Light Holder, Japanese Temple Lantern for LED Tealights, Hand-Stained Zen Decor"
+  - 4614308748: "Large Pagoda Tea Light Holder" -> "Large Pagoda Tea Light Holder, Japanese Temple Lantern for LED Tealights, Wood-Look Zen Decor"
+  - 4498504729: "Lotus Tea Light Lantern" -> "Lotus Tea Light Lantern, Flower Candle Holder for LED Tealights, Meditation and Zen Decor"
+- Left alone: 4452199993 has "Hobbit-Style" in its title, which is a brand term, but it is the best earner. Jared's call.
+- First decor pins on the Fern & Fable AU board, real photos only. Some listings' first photos look AI-staged; don't pin those without the AI label.
+- Compare views with these 30-day figures on 26 Jan 2027.
