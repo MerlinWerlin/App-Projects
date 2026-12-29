@@ -253,6 +253,65 @@
    ],
    "guides": [
     {
+     "path": "ar-tracing-app-no-subscription/",
+     "blurb": "What tracing apps charge, and which don't bill monthly",
+     "title": "AR tracing app with no subscription, for Android and iPhone | Linework",
+     "metaDesc": "We checked 15 Android tracing apps on Google Play: 11 list a purchase of $50 or more and 9 contain ads. How to trace your own photos with no subscription.",
+     "h1": "AR tracing apps with no subscription",
+     "intro": "Linework is an AR tracing app with no subscription. You can trace your own photos onto real paper for free, with no ads, on Android and iPhone. One optional payment of A$2.99 adds the full template library and photo-to-outline.",
+     "sections": [
+      [
+       "What 15 Android tracing apps list on Google Play",
+       [
+        "14 of the 15 list in-app purchases.",
+        "11 of the 15 list a purchase of $50 or more.",
+        "9 of the 15 are marked as containing ads.",
+        "1 of the 15 lists no in-app purchases and says it has no ads. It is a lightbox app, for paper you can see through.",
+        "Linework: one purchase of $2.99, no ads and no subscription.",
+        "We looked at apps that came up in our Google Play searches in Australia on 29 December 2026 and noted what each listing shows. A listed price can be a subscription or a one-time purchase, so read the description too."
+       ]
+      ],
+      [
+       "How to spot a subscription before you install",
+       [
+        "On Google Play, open About this app and look for the in-app purchase range. A range that runs to $50 or more often means yearly plans.",
+        "Search the description for the words subscription, renews or trial.",
+        "If there is a free trial, check whether it charges automatically when it ends.",
+        "Check that you can trace your own photo for free, not only the app's sample pictures."
+       ]
+      ],
+      [
+       "What Linework gives you for free",
+       [
+        "Trace your own photos with the camera overlay",
+        "Opacity, move, resize and rotate",
+        "Picture lock and touch lock so the image stays put while your hand rests on the screen",
+        "Grid, mirror and flashlight",
+        "Lightbox mode: trace through thin paper laid on the screen, no camera needed",
+        "24 starter templates"
+       ]
+      ],
+      [
+       "When a different app is a better fit",
+       "If you only need to trace through thin paper laid on the screen, a free lightbox app is enough. If you want drawing lessons or an iPad app, Linework isn't the right choice."
+      ]
+     ],
+     "faq": [
+      [
+       "Is there an AR tracing app for Android with no subscription?",
+       "Yes. Linework is on Google Play with no subscription and no ads. Tracing your own photos is free, and Linework Plus is a one-time A$2.99."
+      ],
+      [
+       "Can I trace my own photo without paying?",
+       "In Linework, yes. Tracing your own photos with every tracing tool is free. Plus adds the full template library and turns photos into outlines."
+      ],
+      [
+       "Can I trace a photo without installing an app?",
+       "Yes. Our free camera tracing tool runs in your phone's browser and shows your picture over the camera view."
+      ]
+     ]
+    },
+    {
      "path": "how-to-trace-a-photo/",
      "blurb": "Step by step, with your phone and a pencil",
      "title": "How to trace a photo onto paper with your phone | Linework",
@@ -636,7 +695,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "checked": "29 December 2026"
   },
   "cue": {
    "category": "teleprompter app",
@@ -836,6 +896,64 @@
    ],
    "guides": [
     {
+     "path": "teleprompter-one-time-purchase/",
+     "blurb": "What teleprompter apps charge, and which don't bill monthly",
+     "title": "Teleprompter app for Android with no subscription: one-time purchase | Cue",
+     "metaDesc": "We checked 13 Android teleprompter apps on Google Play: 8 list a purchase of $50 or more. How to get a teleprompter with no subscription and no watermark.",
+     "h1": "Android teleprompter apps with no subscription",
+     "intro": "Cue is an Android teleprompter with no subscription. Unlimited scripts and video recording are free, with no watermark and no ads. One optional payment of A$2.99 adds scrolling that follows your voice.",
+     "sections": [
+      [
+       "What 13 Android teleprompter apps list on Google Play",
+       [
+        "11 of the 13 list in-app purchases.",
+        "8 of the 13 list a purchase of $50 or more.",
+        "2 of the 13 list no in-app purchases, and both say they have no watermark and no subscription.",
+        "Cue: one purchase of $2.99, no watermark and no subscription.",
+        "We looked at apps that came up in our Google Play searches in Australia on 29 December 2026 and noted what each listing shows. A listed price can be a subscription or a one-time purchase, so read the description too."
+       ]
+      ],
+      [
+       "What to check before you install",
+       [
+        "Does the free version put a watermark on your videos?",
+        "Is there a limit on script length, number of scripts or recording time?",
+        "Is voice scrolling a one-time purchase or a subscription?",
+        "Does a free trial charge you automatically when it ends?"
+       ]
+      ],
+      [
+       "What Cue gives you for free",
+       [
+        "Unlimited scripts",
+        "Steady scrolling with adjustable speed and text size",
+        "Mirror or flip the text for a teleprompter rig",
+        "Countdown before you start",
+        "Record video takes with the script near the camera, with no watermark",
+        "Import scripts with the system file picker"
+       ]
+      ],
+      [
+       "When a different app is a better fit",
+       "If you want built-in video editing or subtitles, or you need an iPhone app, choose another app. Cue is for reading a script and recording on Android."
+      ]
+     ],
+     "faq": [
+      [
+       "Is there an Android teleprompter you pay for once?",
+       "Yes. Cue Plus is a one-time purchase of A$2.99 in Australia, and Google Play shows your local price. The teleprompter and recording are free without it."
+      ],
+      [
+       "Is there a free Android teleprompter with no watermark?",
+       "Yes. Cue records without a watermark for free, with unlimited scripts. Two of the 13 listings we checked also say no watermark and no subscription."
+      ],
+      [
+       "Does the Cue Plus trial charge me when it ends?",
+       "No. The optional 7-day trial doesn't charge automatically, and your scripts and steady scrolling stay when it ends."
+      ]
+     ]
+    },
+    {
      "path": "teleprompter-no-watermark/",
      "blurb": "Record to camera with your script, free",
      "title": "Free teleprompter app for Android with no watermark | Cue",
@@ -969,7 +1087,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "checked": "29 December 2026"
   },
   "backspin": {
    "category": "reverse singing and reverse audio game",

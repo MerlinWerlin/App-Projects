@@ -217,3 +217,9 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 ## 2026-12-29 (evening): five more wall shelves (124 on the site)
 - Added tilted-book-boxes, black-diamond-plant-shelf, slat-loop-shelf, tall-post-plant-shelf and stepped-slat-shelf to wall-shelf-plans/ (now 8 plans). All seen live on Etsy at AU$4.95 (shows AU$5.45). Each page carries its listing's wall warning. 148 pages live, 0 bad; IndexNow 200.
 - Google indexing order is unchanged; wall-shelf-plans is third on 30 Dec.
+
+## 2026-12-29 (night): "no subscription" pages for Linework and Cue
+- Why: signed-out AI answers for "AR tracing app android no subscription" and "teleprompter android no watermark one time purchase" didn't name us, and we had no page with those words as its subject.
+- Source: Google Play listings, AU, 29 Dec, first six results of each search. Tracing (15): 14 list in-app purchases, 11 list $50 or more, 9 contain ads, 1 (Trace It) has none. Teleprompters (13): 11 list in-app purchases, 8 list $50 or more, 2 (Teleprompter Cut, Teleprompter: Script & Camera) have none and say no watermark, no subscription.
+- Published pages name no competitors, as before. Neither app showed in the first 30 Play results for the searches tried.
+- PR 379 (browser tracing tool) merged and live; IndexNow 200, 42 URLs. AlternativeTo: Linework still not listed. Slant: 403 to scripts.

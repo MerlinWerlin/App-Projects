@@ -43,4 +43,4 @@ Support: https://merlinwerlin.github.io/App-Projects/linework/support.html
 Privacy (iPhone): https://merlinwerlin.github.io/App-Projects/linework/privacy.html
 Privacy (Android): https://merlinwerlin.github.io/App-Projects/linework/play-privacy.html
 
-Facts checked against the live store listings on 10 November 2026.
+Facts checked against the live store listings on 29 December 2026.
