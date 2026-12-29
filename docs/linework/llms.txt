@@ -13,6 +13,7 @@
 - [How to project an image from your phone onto paper](https://merlinwerlin.github.io/App-Projects/linework/how-to-project-an-image-onto-paper/)
 - [How to trace from an iPad onto paper](https://merlinwerlin.github.io/App-Projects/linework/how-to-trace-from-ipad-to-paper/)
 - [How to trace a picture without tracing paper](https://merlinwerlin.github.io/App-Projects/linework/how-to-trace-without-tracing-paper/)
+- [Trace a picture onto paper with your phone, in the browser (free browser tool)](https://merlinwerlin.github.io/App-Projects/linework/camera-tracing-tool/): Trace a picture onto paper with your phone camera, no app needed
 - [Free photo grid and outline previewer for drawing (free browser tool)](https://merlinwerlin.github.io/App-Projects/linework/tracing-grid-tool/): Put a drawing grid on any photo, in your browser
 
 ## Stores

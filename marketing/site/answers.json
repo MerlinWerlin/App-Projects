@@ -528,6 +528,63 @@
    ],
    "tools": [
     {
+     "path": "camera-tracing-tool/",
+     "widget": "camera-tracing-tool",
+     "appName": "Browser camera tracing tool",
+     "category": "DesignApplication",
+     "blurb": "Trace a picture onto paper with your phone camera, no app needed",
+     "title": "Trace a picture onto paper online: free phone camera tool | Linework",
+     "metaDesc": "Free AR-style tracing in your phone's browser. Lay a see-through picture over the camera view and draw it on real paper. No app, no sign-up, nothing uploaded.",
+     "h1": "Trace a picture onto paper with your phone, in the browser",
+     "intro": "Choose a picture and this page shows it see-through over your phone's camera view, so you can draw it on real paper with your own pencil. It's free, with no app to install and no sign-up. There's a lightbox too, for tracing through thin paper laid on the screen.",
+     "sections": [
+      [
+       "How to trace with your phone",
+       [
+        "Open this page on your phone and choose a picture.",
+        "Tap Start camera and allow the camera.",
+        "Stand the phone on a glass, a stack of books or a phone stand, with the camera looking down at your paper.",
+        "Drag, pinch or use the sliders to put the picture where you want it, then tap Lock.",
+        "Tape the paper down, look at the screen and follow the lines with your pencil."
+       ]
+      ],
+      [
+       "Keep the phone and the paper still",
+       "The picture is fixed to your screen, not to the paper. If the phone or the paper moves, the lines stop matching. Tape the paper to the table, and make one small mark at a corner of the picture so you can line it up again."
+      ],
+      [
+       "Browser tool or app?",
+       "The browser tool is enough for tracing a picture now and then. It keeps nothing, so you choose the picture again each time. The Linework app adds a grid, the flashlight, templates to trace and photo to outline."
+      ]
+     ],
+     "cta": [
+      "Trace more often? Get the app",
+      "Linework does the same job as an app on iPhone and Android. Tracing your own photos stays free, with no ads and no subscription. Linework Plus is a one-time purchase for the full template library and photo to outline."
+     ],
+     "faq": [
+      [
+       "Is there a free way to trace a picture onto paper without an app?",
+       "Yes. This page does it in your phone's browser: choose a picture, start the camera, and draw what you see on the screen. There's no sign-up and no watermark."
+      ],
+      [
+       "Is my photo uploaded?",
+       "No. The page opens the picture and the camera inside your browser. Nothing is sent to us, and nothing is recorded."
+      ],
+      [
+       "Does it project the picture onto the paper?",
+       "No phone can do that on its own. You see the picture on the screen, over the live camera view of your paper, and draw while you look at the screen."
+      ],
+      [
+       "Which tracing apps have no subscription?",
+       "Linework has none: tracing your own photos is free on iPhone and Android, and Linework Plus is a one-time purchase. For other apps, check the in-app purchase list on the store page before you install."
+      ],
+      [
+       "Does it work on a laptop?",
+       "The page opens, but a laptop camera faces you and not your paper. Use a phone for tracing."
+      ]
+     ]
+    },
+    {
      "path": "tracing-grid-tool/",
      "widget": "tracing-grid-tool",
      "appName": "Photo grid and outline previewer",
