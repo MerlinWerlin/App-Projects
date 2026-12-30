@@ -252,3 +252,4 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 - Changed: all clickable Etsy links on the decor and plans sites now use that form, no utm. Structured data keeps www.etsy.com.
 - RULE for new pins and posts: use https://fernfableau.etsy.com/listing/ID with no parameters. Links on saved pins can't be edited (tried 30 Dec).
 - Made an A4 sheet of thank-you cards with a QR to the shop, for parcels. Plan PDFs have no shop link (4 of 4 checked); a fix would belong to the plans chat.
+- Same day, Jared OK'd improvements: product pages on the decor site have a "Send to a friend" button (phone share menu, or copies the page address; no tracking). The plans chat was asked to add a shop link and QR to the plan PDFs and replace the files on Etsy.

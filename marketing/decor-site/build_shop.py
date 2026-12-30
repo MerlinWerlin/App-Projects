@@ -35,10 +35,16 @@ h2{font-size:1.35rem;margin-top:2em}nav.top{display:flex;gap:16px;flex-wrap:wrap
 .brand{font:600 15px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5d6b2f;text-decoration:none}
 .lede{font-size:1.15rem}.hero{width:100%;max-width:560px;border-radius:10px;display:block}.cap{font:13px system-ui,sans-serif;color:#6b6155}
 .btn{display:inline-block;background:#5d6b2f;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font:600 16px system-ui,sans-serif;margin:12px 0}
+.share{background:none;border:2px solid #5d6b2f;color:#5d6b2f;padding:10px 18px;border-radius:8px;font:600 16px system-ui,sans-serif;margin:12px 0 12px 8px;cursor:pointer}
 .note{background:#fff;border-left:4px solid #5d6b2f;padding:10px 14px;border-radius:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}.card{background:#fff;border-radius:10px;padding:12px;text-decoration:none;color:inherit;box-shadow:0 1px 3px #0001}
 .card img{width:100%;border-radius:8px;aspect-ratio:1;object-fit:cover}.card b{display:block;margin-top:8px}
 footer{margin-top:50px;font:14px system-ui,sans-serif;color:#6b6155}"""
+
+# Opens the phone's own share menu; on browsers without one it copies the page address. No tracking.
+SHARE = """<script>(()=>{const b=document.querySelector('.share'),u=document.querySelector('link[rel=canonical]').href,t=document.querySelector('h1').textContent,l=b.textContent;
+if(!navigator.share&&!navigator.clipboard)return;b.hidden=false;
+b.onclick=async()=>{try{if(navigator.share)await navigator.share({title:t,url:u});else{await navigator.clipboard.writeText(u);b.textContent='Link copied';setTimeout(()=>b.textContent=l,2500)}}catch(e){if(e.name!=='AbortError'){b.textContent='Copy the address above';setTimeout(()=>b.textContent=l,2500)}}}})()</script>"""
 
 def page(path, title, desc, body, ld=None, img=None):
     url = SITE + path
@@ -71,7 +77,7 @@ for p in items:
     body = f"""<p class=cap><a href="../../">Home</a> &rsaquo; <a href="../">{E(c[1])}</a></p><h1>{E(p['name'])}</h1>
 <img class=hero src="{p['photo']}" alt="{E(p['name'])}">
 <p class=lede>{E(p['intro'])}</p>{light}{fit}{dig}
-<a class=btn href="{E(p['etsy'])}" rel=noopener>See it on Etsy</a>
+<a class=btn href="{E(p['etsy'])}" rel=noopener>See it on Etsy</a><button class=share type=button hidden>Send to a friend</button>{SHARE}
 <h2>Details</h2><ul>{pts}</ul>
 {f'<h2>More {E(c[1].split(" (")[0].lower())}</h2>' + cards(same, "../../") if same else ''}"""
     desc = f"{p['name']}: {p['intro'][:130].rsplit(' ',1)[0]}..."
