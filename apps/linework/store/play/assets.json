@@ -47,6 +47,67 @@
       "mode": "RGB",
       "bytes": 73291,
       "sha256": "c8c101644bb0f37e33f12ea0f573f2676872a5c3c43e1e9fb1d281798e35ccf4"
+    },
+    {
+      "file": "linework-shot-1-trace.png",
+      "source": "run 52728059704",
+      "conversion": "Unretouched capture, scaled into a captioned frame",
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB",
+      "bytes": 753841,
+      "sha256": "4c5b021e355ec9e46e8aa5f252faa4f0413d2f99b22b19b7ae6b7b70f5e43296"
+    },
+    {
+      "file": "linework-shot-2-photo-outline.png",
+      "source": "run 52728059704",
+      "conversion": "Unretouched capture, scaled into a captioned frame",
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB",
+      "bytes": 180093,
+      "sha256": "aa3260c81b2b176763a8f2d0c788c00e868105d364409e9c72107bb1f61f6295"
+    },
+    {
+      "file": "linework-shot-3-lightbox.png",
+      "source": "run 52728059704",
+      "conversion": "Unretouched capture, scaled into a captioned frame",
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB",
+      "bytes": 166455,
+      "sha256": "bdf9b6e411f959fc7e5ee75096a1c3681cda1e39cdc6e7de35cc183a4b6fbd40"
+    },
+    {
+      "file": "linework-shot-4-templates.png",
+      "source": "run 52728059704",
+      "conversion": "Unretouched capture, scaled into a captioned frame",
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB",
+      "bytes": 272715,
+      "sha256": "262175aa76e49611fac457134c494240d509f2a7b18cae131c567db4f3d08e5c"
+    },
+    {
+      "file": "linework-shot-5-letters.png",
+      "source": "run 52728059704",
+      "conversion": "Unretouched capture, scaled into a captioned frame",
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB",
+      "bytes": 290221,
+      "sha256": "2f2c06e2c7bff611377d740b0eee2329e47e0d77eef0b47810b62f92c32841c7"
+    },
+    {
+      "file": "linework-shot-6-workshop.png",
+      "source": "run 52728059704",
+      "conversion": "Unretouched capture, scaled into a captioned frame",
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB",
+      "bytes": 294993,
+      "sha256": "94902294e37edb834532755fac2ce9f77f690595c0f18f9ef8b116248a8bc69d"
     }
-  ]
+  ],
+  "liveScreenshotsNote": "01-home.png and 02-lightbox.png were replaced on 2026-12-30 by linework-shot-1..6: real 1080x1920 emulator captures of source ca471f0 (GitHub run 52728059704), scaled into a blue captioned frame. Shot 1 shows the emulator's virtual room."
 }

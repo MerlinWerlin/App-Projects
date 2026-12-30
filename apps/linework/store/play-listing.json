@@ -1,9 +1,9 @@
 {
-  "status": "draft_not_uploaded",
+  "status": "live_on_google_play",
   "locale": "en-US",
-  "title": "Linework: Trace & Sketch",
-  "shortDescription": "Use a camera overlay or lightbox to practise drawing from your own images.",
-  "fullDescription": "Trace photos and templates onto real paper with a camera overlay, or use your screen as a bright lightbox.\n\nChoose an image, stand your phone securely above your paper, and follow the lines with your own pencil. Resize, rotate, move and fade the picture, then lock it in place while you draw. Linework shows an overlay through your phone; it does not project an image onto your paper.\n\nMAKE IT YOURS\nImport a picture using the system photo picker. Turn it into an outline on your device, adjust the line style, or trace the original image. Browse built-in templates, lettering and Workshop layouts for drawing and craft projects.\n\nDRAW AT YOUR PACE\nUse opacity, grid, mirror and touch-lock controls. Lightbox mode works without camera access: place thin paper over the screen and trace. Record a drawing clip and save it to your Photos library when you choose.\n\nTRY PLUS FOR 14 DAYS\nStart an optional 14-day trial from the Plus screen. When it ends, tracing your own photos, every tracing tool and 24 starter templates stay free. Linework Plus unlocks the full template library and photo-to-outline with a one-time purchase. No subscription or automatic charge at the end of the trial. Google Play displays your local purchase price.\n\nNo ads or app account. Image processing happens on your device. Use a stable phone stand for camera tracing.",
+  "title": "Linework: AR Tracing & Drawing",
+  "shortDescription": "Trace a photo to paper with your phone camera, or use the screen as a lightbox.",
+  "fullDescription": "Linework is an AR tracing app for drawing on paper. Pick a photo or template, look through your phone's camera, and follow the lines with your own pencil.\n\nStand the phone securely about 20 to 30 cm above the page, on a phone stand or a stack of books, so your hand has room to draw. Linework shows an overlay through your phone; it does not project an image onto your paper.\n\nTRACE A PHOTO TO PAPER\nChoose a picture from your phone or take a new one. Move, resize and rotate it, then fade it until you can see both the image and your pencil. Lock it in place and start drawing.\n\nTURN A PHOTO INTO A SKETCH OUTLINE\nOutline mode, part of Linework Plus and the trial, turns a photo into line art on your device. Pick a style, from simple shapes to a detailed portrait, then adjust the detail and line thickness. You can also trace the original photo as it is.\n\nUSE YOUR SCREEN AS A LIGHTBOX\nLightbox tracing works without the camera. Turn up your screen brightness, lay thin paper over the phone, lock the image and trace.\n\nTOOLS THAT HELP WHILE YOU DRAW\n• Grid, mirror and torch\n• Touch lock, so your hand can rest on the screen\n• Sketch steps, which build the picture from big shapes to fine lines\n• Check, which compares a snapshot of your paper with the picture you are tracing\n• Record, which films your drawing without the overlay for up to 10 minutes\n\nFIND SOMETHING TO DRAW\nThe full library has more than 1,900 templates, including animals, flowers, mandalas, sea life and alphabets in many lettering styles. Filter by level, or save your favourites. The Workshop tab has angles, joints and layouts for trade and craft projects.\n\nWHAT IS FREE AND WHAT IS PLUS\nTracing your own photos, the camera and lightbox tools, and 24 starter templates are free to keep using. An optional 14-day trial opens everything else. To keep the full template library and Outline mode, make a one-time purchase of Linework Plus. There is no subscription, and the trial never charges you automatically.\n\nYOUR PHOTOS\nLinework processes your photos on your device and does not send them to a server. Recordings have no sound and are saved to your gallery only when you choose. Android backups follow your device settings. There are no ads and no app account.",
   "releaseBlockers": [
     "Linework Create app form prepared and package available; policy/export declarations await owner action-time confirmation",
     "Real Play Billing licence-test purchase, pending-to-completed payment, cancellation, acknowledgement retry, refund/revocation and restore",
@@ -14,10 +14,14 @@
     "icon": "play/icon.png",
     "featureGraphic": "play/feature.png",
     "phoneScreenshots": [
-      "play/01-home.png",
-      "play/02-lightbox.png"
+      "play/linework-shot-1-trace.png",
+      "play/linework-shot-2-photo-outline.png",
+      "play/linework-shot-3-lightbox.png",
+      "play/linework-shot-4-templates.png",
+      "play/linework-shot-5-letters.png",
+      "play/linework-shot-6-workshop.png"
     ],
-    "status": "prepared_not_uploaded"
+    "status": "uploaded_2026-12-30"
   },
   "privacy": "Dedicated Google Play policy is published at the appContent privacyPolicyUrl, via docs-only PR203/main ab2679101f09763507d148de5805c5b20b300094. It covers local images, backups, store purchases and Google billing diagnostics including random session identifiers. Android Settings links to it with localized disclosure in all11 languages. Provider-source audit and draft Data safety mapping are in apk-output/linework-billing-disclosure-20261104. Final Console forms and actual Play transaction checks remain pending; do not submit a blanket no-data declaration.",
   "inAppProducts": [
@@ -165,5 +169,7 @@
       "nativeChecksPerRun": 11,
       "status": "retained_native_qualification_superseded_for_upload_by_privacy_wording_repair"
     }
-  ]
+  ],
+  "listingUpdated": "2026-12-30: title, short and full description live; new phone screenshots sent for review",
+  "translations": "play/i18n/<locale>.json, live 2026-12-30"
 }
