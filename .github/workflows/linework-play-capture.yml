@@ -3,6 +3,8 @@ name: Linework live Android captures
 # Manual only. Read-only token, no secrets, no store or EAS access, and nothing is uploaded except run artifacts.
 # The app is built from the exact live commit, unchanged. Only the capture script comes from this branch.
 on:
+  push:
+    branches: [marketing/linework-play-capture]
   workflow_dispatch:
 
 permissions:
