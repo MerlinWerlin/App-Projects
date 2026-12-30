@@ -27,7 +27,7 @@ for p in items:
     for t in [p["intro"], *p["points"], p.get("light", "")]:
         assert not BAN.search(t), (p["slug"], t)
     p["photo"] = p["img"].replace("il_fullxfull", "il_794xN")
-    p["etsy"] = f"https://www.etsy.com/listing/{p['id']}{UTM}"
+    p["etsy"] = f"https://fernfableau.etsy.com/listing/{p['id']}"  # Etsy Share & Save link: 4% back, don't add parameters
 
 CSS = """*{box-sizing:border-box}body{margin:0;font:17px/1.6 Georgia,'Iowan Old Style',serif;color:#2b261f;background:#f7f3ec}
 main{max-width:880px;margin:0 auto;padding:24px 20px 60px}a{color:#5d6b2f}h1{font-size:2.1rem;line-height:1.2;margin:.4em 0}
@@ -49,7 +49,7 @@ def page(path, title, desc, body, ld=None, img=None):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">{f'<meta property="og:image" content="{img}">' if img else ''}
 <style>{CSS}</style>{lds}</head><body><main><a class=brand href="{up or './'}">Fern &amp; Fable</a><nav class=top>{nav}</nav>
-{body}<footer>Fern &amp; Fable: handmade decor from Australia, sold on Etsy. Most pieces are 3D printed in wood-filled material and stained by hand, so colour and texture vary a little from piece to piece. <a href="{SHOP}{UTM}" rel=noopener>Etsy shop</a> · <a href="https://www.pinterest.com/fernandfableau/" rel=noopener>Pinterest</a> · <a href="{up}">Home</a></footer></main></body></html>"""
+{body}<footer>Fern &amp; Fable: handmade decor from Australia, sold on Etsy. Most pieces are 3D printed in wood-filled material and stained by hand, so colour and texture vary a little from piece to piece. <a href="https://fernfableau.etsy.com" rel=noopener>Etsy shop</a> · <a href="https://www.pinterest.com/fernandfableau/" rel=noopener>Pinterest</a> · <a href="{up}">Home</a></footer></main></body></html>"""
     f = OUT / path / "index.html"; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(doc, encoding="utf8")
     return url
 
@@ -99,8 +99,8 @@ body = ("<h1>Fern &amp; Fable handmade decor</h1><p class=lede>Lanterns, fairy-d
         f'<h2><a href="{PLANS}">Woodworking plans (PDF)</a></h2><p>Step-by-step plans for record storage, garden projects, clotheslines, beds and furniture.</p>')
 urls.insert(0, page("", "Fern & Fable: Handmade Lanterns, Fairy Door Switch Covers and Bonsai Pots", "Handmade tealight lanterns, fairy-door light switch covers for AU/NZ, bonsai pots, record stands and crochet patterns from Fern & Fable on Etsy.", body, [ORG]))
 (OUT / "llms.txt").write_text("\n".join(["# Fern & Fable handmade decor", "", "> Handmade lanterns, fairy-door switch covers, bonsai pots, stands and crochet patterns from an Australian Etsy shop. Prices and stock are on Etsy.", ""] +
-    sum([[f"## {c[1]}", f"{SITE}{c[0]}/", c[3], ""] + [f"- [{p['name']}]({SITE}{p['cat']}/{p['slug']}/): {p['intro']} Buy: https://www.etsy.com/listing/{p['id']}" for p in items if p["cat"] == c[0]] + [""] for c in CATS], []) +
-    ["## More", f"- [Fern & Fable on Etsy]({SHOP})", f"- [Woodworking plans (PDF)]({PLANS}llms.txt)", ""]), encoding="utf8")
+    sum([[f"## {c[1]}", f"{SITE}{c[0]}/", c[3], ""] + [f"- [{p['name']}]({SITE}{p['cat']}/{p['slug']}/): {p['intro']} Buy: https://fernfableau.etsy.com/listing/{p['id']}" for p in items if p["cat"] == c[0]] + [""] for c in CATS], []) +
+    ["## More", f"- [Fern & Fable on Etsy](https://fernfableau.etsy.com)", f"- [Woodworking plans (PDF)]({PLANS}llms.txt)", ""]), encoding="utf8")
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf8")
 KEY = "312b0e34adcbf754230d51cadef7735b"
 (OUT / f"{KEY}.txt").write_text(KEY, encoding="utf8")

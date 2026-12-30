@@ -242,3 +242,13 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 ## 2026-12-30: plan page counts corrected; Play search check
 - Plans site: "What's inside the PDF" counts updated on 67 plans after the Etsy PDFs were replaced. Checked against the PDFs' real page counts. Accuracy fix only; plan marketing stays on hold.
 - Google Play (AU): none of 15 searches showed Linework, Cue or Backspin in up to 30 results. Drafted titles, not applied: "Linework: AR Tracing & Drawing", "Cue: Teleprompter for Video", "Backspin: Reverse Audio Game". Waiting on Jared for Cue; Linework and Backspin have unsent Console changes he said to leave.
+
+## 2026-12-30: Etsy direct traffic
+- Direct and referral: 358 visits in 30 days, up 203% (Etsy's figure), the biggest month of 2026 and roughly three times November (read off the chart). Peaks on 14 and 29 Dec.
+- Only 6 visits have a named source: YouTube 5, etsy.com 1. Cause unknown for the rest: no source normally means links opened from messages, email, bookmarks or typed addresses. Our own listing checks may be in there too.
+- Spread over 80 listings: 55 plans about 155 visits, 25 other items about 174. Top: Kyoto lantern 29, round fairy door 29, LP crates 15, Cloud pot 15.
+- Our sites are not named as a source. Copilot sent 1 visit this year.
+- Etsy Share & Save (shop is enrolled): orders within 30 days of a click on fernfableau.etsy.com or fernfableau.etsy.com/listing/ID earn 4% back, 6.5% until 4 Jan 2027. Own websites, emails and social pages are allowed; not Etsy messages or listing descriptions.
+- Changed: all clickable Etsy links on the decor and plans sites now use that form, no utm. Structured data keeps www.etsy.com.
+- RULE for new pins and posts: use https://fernfableau.etsy.com/listing/ID with no parameters. Links on saved pins can't be edited (tried 30 Dec).
+- Made an A4 sheet of thank-you cards with a QR to the shop, for parcels. Plan PDFs have no shop link (4 of 4 checked); a fix would belong to the plans chat.

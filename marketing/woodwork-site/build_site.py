@@ -158,7 +158,7 @@ for p in plans:
     p["insideH"] = f"What's inside the PDF ({m.group(1)} pages)" if m else "What's inside the PDF"
     p["beginner"] = p["skill"].lower().startswith("beginner.")
     p["cat"] = next(c for c in CATS if p["slug"] in c[4])
-    p["etsy"] = p["url"] + "?utm_source=fernfable-site&utm_medium=web&utm_campaign=plan-pages"
+    p["etsy"] = "https://fernfableau.etsy.com/listing/" + p["etsyId"]  # Etsy Share & Save link: 4% back, don't add parameters
 
 CSS = """*{box-sizing:border-box}body{margin:0;font:17px/1.6 Georgia,'Iowan Old Style',serif;color:#2b261f;background:#faf6ef}
 main{max-width:860px;margin:0 auto;padding:24px 20px 60px}a{color:#7a4a1e}h1{font-size:2.1rem;line-height:1.2;margin:.4em 0}
@@ -280,7 +280,7 @@ ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Fern 
 body += '<h2><a href="timber-sizes-compared/">Timber sizes compared: US, Australia, UK and Europe</a></h2><p>Which local timber matches a 2x4, a 4x8 sheet or a 1x4, and which mattress sizes the bed plans use.</p>'
 body += '<h2><a href="australian-woodworking-plans/">Plans in Australian timber sizes</a> and <a href="uk-woodworking-plans/">UK timber sizes</a></h2><p>Every plan, with the local timber its edition uses.</p>'
 body += '<h2><a href="record-shelf-size-guide/">Record shelf size guide</a></h2><p>How deep and tall a vinyl shelf should be, with a calculator for your collection.</p>'
-body += '<p>Find every plan in the <a href="https://www.etsy.com/shop/fernfableau?utm_source=fernfable-site&amp;utm_medium=web&amp;utm_campaign=home" rel=noopener>Fern &amp; Fable Etsy shop</a> and new designs on <a href="https://www.pinterest.com/fernandfableau/" rel=noopener>Pinterest</a>.</p>' + '<p>We also make <a href="https://merlinwerlin.github.io/fernandfable/">handmade lanterns, fairy-door switch covers and bonsai pots</a>.</p>'
+body += '<p>Find every plan in the <a href="https://fernfableau.etsy.com" rel=noopener>Fern &amp; Fable Etsy shop</a> and new designs on <a href="https://www.pinterest.com/fernandfableau/" rel=noopener>Pinterest</a>.</p>' + '<p>We also make <a href="https://merlinwerlin.github.io/fernandfable/">handmade lanterns, fairy-door switch covers and bonsai pots</a>.</p>'
 urls.insert(0, page("", "Woodworking Plans (PDF) for Furniture, Records and Garden | Fern & Fable", "Step-by-step woodworking plans in PDF: record storage, garden benches and planters, beds and furniture. Metric and imperial editions.", body, [ORG]))
 def uses(*pats):
     hit = [p for p in plans if any(re.search(x, " ".join(p["editions"]), re.I) for x in pats)]
@@ -390,20 +390,20 @@ for path, flag, h1, title, adj, sizes, faq in GEO:
     urls.append(page(f"{path}/", title, desc, body, ld, "img/stacking-lp-crates.jpg"))
 # Plain-text files for AI assistants
 g = {f[0]: f for f in GEO}
-facts = ["# Fern & Fable woodworking plans: facts", "", f"{len(plans)} digital PDF plans sold on Etsy (https://www.etsy.com/shop/fernfableau). No physical item is shipped. Prices are on Etsy.",
+facts = ["# Fern & Fable woodworking plans: facts", "", f"{len(plans)} digital PDF plans sold on Etsy (https://fernfableau.etsy.com). No physical item is shipped. Prices are on Etsy.",
          "Every plan has separate US, Australian, UK and European editions with cut lists for local timber. Product pictures are AI renderings of the finished designs.", ""]
 for c in CATS:
     facts += [f"## {c[1]}", f"{SITE}{c[0]}/", ""]
     for s in c[4]:
         p = by[s]
         if p["cat"][0] != c[0]: continue
-        facts += [f"### {p['title']}", p["intro"], f"- Page: {SITE}plans/{s}/", f"- Buy: https://www.etsy.com/listing/{p['etsyId']}"] + ([f"- Size: {p['size']}"] if p["size"] else []) + ([f"- Skill: {p['skill']}"] if p["skill"] else []) + \
+        facts += [f"### {p['title']}", p["intro"], f"- Page: {SITE}plans/{s}/", f"- Buy: https://fernfableau.etsy.com/listing/{p['etsyId']}"] + ([f"- Size: {p['size']}"] if p["size"] else []) + ([f"- Skill: {p['skill']}"] if p["skill"] else []) + \
                  ([f"- Records held: {RECORDS[s][0]}"] if s in RECORDS and RECORDS[s][0] else []) + [f"- Australian edition: {edition(p, GEO[0][1])}", f"- UK edition: {edition(p, GEO[1][1])}"] + ([f"- Good to know: {NOTES[s]}"] if s in NOTES else []) + [""]
 (OUT / "facts.txt").write_text("\n".join(facts), encoding="utf8")
 (OUT / "llms.txt").write_text("\n".join(["# Fern & Fable woodworking plans", "", f"> {len(plans)} step-by-step PDF woodworking plans from an Australian Etsy shop. Every plan has separate US, Australian, UK and European editions, so the cut list uses timber sold in that country.", "",
     "## Start here", f"- [All plans with sizes, skill level and timber]({SITE}facts.txt)"] + [f"- [{x[2]}]({SITE}{x[0]}/)" for x in GEO] +
     [f"- [Timber sizes compared: US, Australia, UK and Europe]({SITE}timber-sizes-compared/)", f"- [Record shelf size guide and calculator]({SITE}record-shelf-size-guide/)", f"- [Beginner plans]({SITE}beginner-woodworking-plans/)", "", "## Plans by type"] +
-    [f"- [{c[1]}]({SITE}{c[0]}/): {c[3]}" for c in CATS] + [f"- [{x[1]}]({SITE}{x[0]}/): {x[3]}" for x in TOPICS] + ["", "## Shop", "- [Fern & Fable on Etsy](https://www.etsy.com/shop/fernfableau)", ""]), encoding="utf8")
+    [f"- [{c[1]}]({SITE}{c[0]}/): {c[3]}" for c in CATS] + [f"- [{x[1]}]({SITE}{x[0]}/): {x[3]}" for x in TOPICS] + ["", "## Shop", "- [Fern & Fable on Etsy](https://fernfableau.etsy.com)", ""]), encoding="utf8")
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf8")
 KEY = "312b0e34adcbf754230d51cadef7735b"
 (OUT / f"{KEY}.txt").write_text(KEY, encoding="utf8")

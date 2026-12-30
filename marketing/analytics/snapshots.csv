@@ -276,3 +276,8 @@ captured_at,scope,channel,account,app,post_id,metric,value,period,source
 2026-12-29,etsy,web,,pagoda-tea-light-holder,,views,130,last_30d,Etsy stats page
 2026-12-29,etsy,web,,pagoda-tea-light-holder,,orders,0,last_30d,Etsy stats page
 2026-12-29,etsy,web,,pagoda-tea-light-holder,,revenue_aud,0,last_30d,Etsy stats page
+2026-12-30,account,etsy,fernfableau,,,visits,2676,2026-12-01..2026-12-30,Etsy Analytics last 30 days
+2026-12-30,account,etsy,fernfableau,,,visits_from_direct,358,2026-12-01..2026-12-30,Etsy Analytics last 30 days
+2026-12-30,account,etsy,fernfableau,,,visits_from_etsy_marketing_seo,1170,2026-12-01..2026-12-30,Etsy Analytics last 30 days
+2026-12-30,account,etsy,fernfableau,,,share_save_clicks,10,2026-12-01..2026-12-30,Etsy Analytics Share & Save
+2026-12-30,account,etsy,fernfableau,,,share_save_orders,1,2026-12-01..2026-12-30,Etsy Analytics Share & Save
