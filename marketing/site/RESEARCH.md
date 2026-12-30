@@ -253,3 +253,13 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 - RULE for new pins and posts: use https://fernfableau.etsy.com/listing/ID with no parameters. Links on saved pins can't be edited (tried 30 Dec).
 - Made an A4 sheet of thank-you cards with a QR to the shop, for parcels. Plan PDFs have no shop link (4 of 4 checked); a fix would belong to the plans chat.
 - Same day, Jared OK'd improvements: product pages on the decor site have a "Send to a friend" button (phone share menu, or copies the page address; no tracking). The plans chat was asked to add a shop link and QR to the plan PDFs and replace the files on Etsy.
+
+## 2026-12-30: Google Play listings rebuilt (Jared: "Do all of it")
+- Live: titles "Linework: AR Tracing & Drawing", "Cue: Teleprompter for Video", "Backspin: Reverse Audio Game", each with new short and full descriptions checked against the live Android source.
+- Linework translated into 11 Play locales, live. Backspin into 14, sent for review; each says the built-in lines are English. Cue is English only, so not translated. AI-reviewed, not checked by native speakers.
+- Google's "Import a file" takes a CSV of all languages, but its AI can change text: it put a Spanish word in Backspin's pt-BR. Always compare every field with the source before saving.
+- Screenshots: captioned 1080x1920 sets sent for review (Linework 6, Cue 4, Backspin 4). Linework had two at 320x640. Linework's come from the live source on a GitHub emulator (branch marketing/linework-play-capture); shot 1 shows the emulator's virtual room. A real phone photo over paper would be better.
+- Google Search Console: indexing requested for ar-tracing-app-no-subscription, camera-tracing-tool and teleprompter-one-time-purchase.
+- Review prompts: in the code for Linework and Backspin, but probably not in the live Android builds. Cue's is in open PR 376.
+- Linework iPhone wording, not applied (needs App Store Connect and a new version): name "Linework: AR Tracing & Drawing", subtitle "Photo to sketch with lightbox", keywords "camera,stencil,outline,lettering,calligraphy,template,learn,paper,trace,art,mural,kids,craft".
+- Baseline before the change, last 28 days: Linework 33 acquisitions, Cue 9, Backspin 8. Not in the first 30 results for any of 15 AU searches. Repeat both on 13 and 26 Jan 2027.

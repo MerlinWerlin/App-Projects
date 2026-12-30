@@ -281,3 +281,6 @@ captured_at,scope,channel,account,app,post_id,metric,value,period,source
 2026-12-30,account,etsy,fernfableau,,,visits_from_etsy_marketing_seo,1170,2026-12-01..2026-12-30,Etsy Analytics last 30 days
 2026-12-30,account,etsy,fernfableau,,,share_save_clicks,10,2026-12-01..2026-12-30,Etsy Analytics Share & Save
 2026-12-30,account,etsy,fernfableau,,,share_save_orders,1,2026-12-01..2026-12-30,Etsy Analytics Share & Save
+2026-12-30,app,googleplay,Astro Labs AU,linework,,installs,33,last_28d,Play Console; baseline before 30 Dec listing change
+2026-12-30,app,googleplay,Astro Labs AU,cue,,installs,9,last_28d,Play Console; baseline before 30 Dec listing change
+2026-12-30,app,googleplay,Astro Labs AU,backspin,,installs,8,last_28d,Play Console; baseline before 30 Dec listing change
