@@ -154,7 +154,7 @@ for p in plans:
     p["intro"] = " ".join(x for x in re.split(r"(?<=[.!?]) ", p["intro"]) if not re.search(r"\b(kids|safe\w*|certif\w*)\b", x, re.I))
     p["intro"] = re.sub(r"\bsturdy,? ", "", p["intro"]).replace("  ", " ").replace("Build a outdoor", "Build an outdoor")
     if p["slug"] == "solid-workbench": p["intro"] = re.sub(r"\bvice\b", "vise", p["intro"]); p["inside"] = [re.sub(r"\bvice\b", "vise", b) for b in p["inside"]]
-    m = re.search(r"\((\d+) pages?\)", p["insideTitle"], re.I)
+    m = re.search(r"\((\d+(?: to \d+)?) pages?\)", p["insideTitle"], re.I)
     p["insideH"] = f"What's inside the PDF ({m.group(1)} pages)" if m else "What's inside the PDF"
     p["beginner"] = p["skill"].lower().startswith("beginner.")
     p["cat"] = next(c for c in CATS if p["slug"] in c[4])

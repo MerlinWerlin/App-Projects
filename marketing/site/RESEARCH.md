@@ -238,3 +238,7 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 ## 2026-12-30: "no subscription" pages live
 - PR 380 merged with Jared's OK. linework/ar-tracing-app-no-subscription/ and cue/teleprompter-one-time-purchase/ are live; IndexNow sent.
 - Google indexing: request these two and linework/camera-tracing-tool/ first.
+
+## 2026-12-30: plan page counts corrected; Play search check
+- Plans site: "What's inside the PDF" counts updated on 67 plans after the Etsy PDFs were replaced. Checked against the PDFs' real page counts. Accuracy fix only; plan marketing stays on hold.
+- Google Play (AU): none of 15 searches showed Linework, Cue or Backspin in up to 30 results. Drafted titles, not applied: "Linework: AR Tracing & Drawing", "Cue: Teleprompter for Video", "Backspin: Reverse Audio Game". Waiting on Jared for Cue; Linework and Backspin have unsent Console changes he said to leave.
