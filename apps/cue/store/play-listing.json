@@ -1,10 +1,10 @@
 {
-  "status": "in_Google_review_not_public",
+  "status": "live_on_google_play",
   "locale": "en-US",
-  "title": "Cue: Teleprompter",
-  "shortDescription": "Read scripts near the camera with scrolling, mirrors and recording tools.",
-  "fullDescription": "Read your next take with Cue. Write or import a script, choose a comfortable text size and scrolling speed, and keep your words close to the camera.\n\nFREE TELEPROMPTER AND RECORDING\nKeep unlimited scripts, scroll steadily, mirror or flip the text for a teleprompter rig, use a countdown, and record without a watermark. Your scripts and steady-scroll tools stay available when a trial ends.\n\nOPTIONAL CUE PLUS\nPlus adds Voice Pace, Voice Follow, caption-file export, prompter colours, Word document import and rehearsal stats. Start a free seven-day trial when you choose. Plus is a separate one-time purchase at the price shown in the app; the trial does not charge automatically.\n\nVoice features need microphone permission. Voice Follow also needs compatible on-device speech recognition and installed language resources; availability varies by device and language.\n\nCue uses the system file picker for imports and the system share sheet for exports. Camera and microphone permission are needed to record a take.",
-  "assets": "Four actual Android screenshots, existing-brand icon and feature graphic uploaded and saved in Play listing; feature graphic AI-labeled; not public",
+  "title": "Cue: Teleprompter for Video",
+  "shortDescription": "Teleprompter with video recording. Read your script on camera, no watermark.",
+  "fullDescription": "Cue is a teleprompter for video on your Android phone. Your script scrolls over the camera view while you record, so you can read your lines while facing the camera.\n\nUse it for a vlog, a lesson, a product demo, a speech or any video where you want to get the words right.\n\nRECORD WITH NO WATERMARK\nOpen a script and tap Record to bring up the camera. Choose the front or back camera, start recording and read. A countdown gives you time to get ready. Each take is saved to your phone's gallery with no watermark added.\n\nA SCRIPT READER THAT SUITS YOU\n• Set the scrolling speed in words a minute\n• Change the text size, line spacing and side margins\n• Tap to pause, drag to move through the script, pinch to resize the text\n• Highlight the reading line\n• Turn your phone sideways for a landscape view in the full-screen prompter\n• Mirror or flip the text for a teleprompter rig\n\nWRITE, PASTE OR IMPORT\nType or paste a script, or import a plain text file. Add headings, pause cues and private notes, then preview how it will look. Cue shows the word count and an estimated reading time. Fit to time adjusts the speed to aim for a 30, 60 or 90 second read.\n\nWHAT IS FREE\nUnlimited scripts, steady scrolling, mirror and flip, the countdown and video recording without a watermark are free to use. There are no ads and no Cue account.\n\nOPTIONAL CUE PLUS\nPlus adds:\n• Voice Pace, which moves the script while you talk and waits when you pause\n• Voice Follow, which listens for your words and keeps your place\n• Caption files in SRT and VTT, timed to your reading speed\n• Extra prompter colours\n• Word document (.docx) import\n• Rehearsal times for your full reads\n\nYou can start a free seven-day trial of Plus when you choose. It does not charge you when it ends. To keep the Plus features, make a one-time purchase at the price shown in the app. There is no subscription.\n\nGOOD TO KNOW\nVoice Pace, Voice Follow, mirror and flip work in the full-screen prompter. Video recording uses steady scrolling and does not mirror or flip the text. Voice Follow needs on-device speech recognition for your language, so it is not available on every phone.\n\nCue asks for camera and microphone access to record video. The voice features also use the microphone.",
+  "assets": "Four captioned Android screenshots (assets/play-30dec/), icon and feature graphic; feature graphic AI-labeled",
   "playAppId": "4974377533213924164",
   "contentRatings": {
     "status": "questionnaire_saved_pending_review",
@@ -71,5 +71,6 @@
     "managedPublishing": false,
     "publiclyAvailable": false,
     "quickChecksCompleted": true
-  }
+  },
+  "listingUpdated": "2026-12-30: title, short and full description live; new phone screenshots sent for review"
 }
