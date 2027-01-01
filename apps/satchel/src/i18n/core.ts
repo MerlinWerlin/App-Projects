@@ -22,8 +22,13 @@ export function fill(s: string, vars?: Record<string, string | number>): string 
 
 export type T = (key: Key, vars?: Record<string, string | number>) => string;
 
-export function makeT(catalog: Catalog | null): T {
-  return (key, vars) => fill(catalog?.[key] ?? en[key] ?? key, vars);
+/**
+ * `platform` holds the few English lines that differ on Android (src/i18n/android.ts: Google Play instead of the
+ * App Store, the phone's maps app instead of Apple Maps, fingerprint / face / screen lock instead of Face ID).
+ * A translated catalogue still wins; null on iOS, so iOS text is unchanged.
+ */
+export function makeT(catalog: Catalog | null, platform: Catalog | null = null): T {
+  return (key, vars) => fill(catalog?.[key] ?? platform?.[key] ?? en[key] ?? key, vars);
 }
 
 /** Placeholder names in a string, sorted (tests compare translations against English). */

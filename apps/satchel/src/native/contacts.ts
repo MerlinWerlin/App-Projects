@@ -3,9 +3,16 @@
 // picker is unavailable we return 'unavailable' and the UI falls back to typing. Picked details stay on the phone.
 // The picker needs no permission, so none is asked ('denied' stays in the result type for older callers).
 import * as Contacts from 'expo-contacts';
-import { Linking } from 'react-native';
+import { Linking, Platform } from 'react-native';
 import { pickPhone, telUri } from '../core/emergency.ts';
 import type { PermissionState } from '../core/permissions.ts';
+
+/**
+ * Android: expo-contacts' picker reads the picked person back through the address book, which needs READ_CONTACTS
+ * (the whole address book). Satchel doesn't ask for that, so on Android the "pick from contacts" buttons are hidden
+ * and people type the name and number (the same fallback iOS shows when the picker is unavailable).
+ */
+export const contactPickerSupported = Platform.OS !== 'android';
 
 export type PickedContact = { name: string; phone: string | null };
 export type PickResult =
@@ -13,6 +20,7 @@ export type PickResult =
   | { ok: false; reason: 'unavailable' | 'denied' | 'cancelled' | 'error'; canAskAgain?: boolean; permission?: PermissionState };
 
 export async function pickContact(): Promise<PickResult> {
+  if (!contactPickerSupported) return { ok: false, reason: 'unavailable', permission: 'unavailable' };
   try {
     if (typeof Contacts.presentContactPickerAsync !== 'function') return { ok: false, reason: 'unavailable', permission: 'unavailable' };
     if (typeof Contacts.isAvailableAsync === 'function') {

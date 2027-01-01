@@ -34,6 +34,7 @@ const EXPO_MODULES = [
   'expo-file-system',
   'expo-font',
   'expo-haptics',
+  'expo-iap',
   'expo-image-picker',
   'expo-keep-awake',
   'expo-linking',

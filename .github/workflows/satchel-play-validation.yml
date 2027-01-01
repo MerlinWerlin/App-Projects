@@ -1,0 +1,103 @@
+name: Satchel Android build
+# Satchel for Google Play, the same route Cue and Linework use (cue-play-validation.yml): on a free GitHub runner,
+# install the frozen dependencies, run the unit tests and typecheck, prebuild the isolated Play test variant
+# (PLAY_VARIANT=preview: package com.jared797.satchel.playtest), compile a standalone release APK with Gradle, and
+# inspect its manifest (package, permissions, billing, file-open filter). Also checks the production identity and
+# that a config without PLAY_VARIANT (the iOS build) is unchanged.
+# Debug-signed test APK only. No upload, no Play Console, no store credentials, no paid EAS build.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/satchel-play-validation.yml'
+      - 'apps/satchel/**'
+permissions:
+  contents: read
+concurrency:
+  group: satchel-play-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CI: '1'
+      EXPO_NO_TELEMETRY: '1'
+    defaults:
+      run:
+        shell: bash
+        working-directory: apps/satchel
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install frozen dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Unit tests
+        run: npm test
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: iOS config unchanged, Play identities correct
+        run: |
+          set -euo pipefail
+          mkdir -p ../../satchel-android-output
+          npx expo config --type public --json > ../../satchel-android-output/config-ios.json
+          node -e '
+            const c = require("../../satchel-android-output/config-ios.json");
+            if (c.extra && c.extra.playVariant) throw Error("iOS config must not carry a Play variant");
+            if (c.ios.bundleIdentifier !== "com.jared797.satchel") throw Error("iOS bundle id changed");'
+          npx expo-modules-autolinking resolve --platform ios --json > ../../satchel-android-output/autolinking-ios.json
+          node -e '
+            const m = require("../../satchel-android-output/autolinking-ios.json").modules.map((x) => x.packageName);
+            if (m.includes("expo-iap")) throw Error("expo-iap must not be linked on iOS");'
+          PLAY_VARIANT=production EAS_BUILD_PLATFORM=android npx expo config --type public --json > ../../satchel-android-output/config-production.json
+          node -e '
+            const c = require("../../satchel-android-output/config-production.json");
+            if (c.android.package !== "com.jared797.satchel" || c.extra.playVariant !== "production") throw Error("Invalid production identity");'
+      - name: Prebuild the Play test variant
+        env:
+          PLAY_VARIANT: preview
+          EAS_BUILD_PLATFORM: android
+        run: |
+          set -euo pipefail
+          npx expo prebuild --platform android --no-install
+          npx expo-modules-autolinking resolve --platform android --json > ../../satchel-android-output/autolinking-android.json
+          node -e '
+            const m = require("../../satchel-android-output/autolinking-android.json").modules.map((x) => x.packageName);
+            if (!m.includes("expo-iap")) throw Error("expo-iap must be linked on Android");'
+          cp android/app/src/main/AndroidManifest.xml ../../satchel-android-output/AndroidManifest.source.xml
+      - name: Build the standalone release APK
+        working-directory: apps/satchel/android
+        run: ./gradlew :app:assembleRelease --no-daemon --max-workers=2 -PreactNativeArchitectures=arm64-v8a,x86_64 -Dorg.gradle.jvmargs=-Xmx4g
+      - name: Inspect the APK
+        run: |
+          set -euo pipefail
+          OUT=../../satchel-android-output
+          cp android/app/build/outputs/apk/release/app-release.apk "$OUT/satchel-play-test.apk"
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          "$BT/aapt" dump badging "$OUT/satchel-play-test.apk" > "$OUT/badging.txt"
+          "$BT/aapt" dump permissions "$OUT/satchel-play-test.apk" > "$OUT/permissions.txt"
+          "$BT/aapt" dump xmltree "$OUT/satchel-play-test.apk" AndroidManifest.xml > "$OUT/manifest.txt"
+          git rev-parse HEAD > "$OUT/source-commit.txt"
+          cat "$OUT/permissions.txt"
+          grep -q "package: name='com.jared797.satchel.playtest'" "$OUT/badging.txt"
+          grep -q "com.android.vending.BILLING" "$OUT/permissions.txt"
+          grep -q "application/vnd.satchel.trip+json" "$OUT/manifest.txt"
+          for p in READ_CONTACTS WRITE_CONTACTS RECORD_AUDIO ACCESS_BACKGROUND_LOCATION READ_MEDIA_IMAGES READ_EXTERNAL_STORAGE WRITE_SETTINGS SYSTEM_ALERT_WINDOW; do
+            if grep -q "android.permission.$p'" "$OUT/permissions.txt"; then echo "unexpected permission $p"; exit 1; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: satchel-android-test-apk
+          path: satchel-android-output/
+          if-no-files-found: ignore
+          retention-days: 14

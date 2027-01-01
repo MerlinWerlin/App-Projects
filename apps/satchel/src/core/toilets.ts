@@ -6,6 +6,7 @@
 import type { Trip } from './model.ts';
 import { activeTrip } from './places.ts';
 import { distanceParts, haversineMeters, type LatLon } from './poi.ts';
+import { googleWalkUrl, mapsOs } from './mapLinks.ts';
 
 /** One toilet. Keys are the raw OSM tag values; id = OSM type letter n/w/r + the OSM id (pack contract). */
 export type Toilet = {
@@ -259,6 +260,7 @@ export function overpassQuery(lat: number, lon: number, radius: number): string 
  * given (T69: between two stops of a trip day), otherwise from wherever the phone is.
  */
 export function appleMapsWalkUrl(lat: number, lon: number, name?: string, from?: LatLon): string {
+  if (mapsOs() === 'android') return googleWalkUrl(lat, lon, from);
   const start = from ? `saddr=${fixed(from.lat)},${fixed(from.lon)}&` : '';
   const base = `http://maps.apple.com/?${start}daddr=${fixed(lat)},${fixed(lon)}&dirflg=w`;
   const q = name?.trim();

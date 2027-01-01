@@ -1,0 +1,129 @@
+{
+  "status": "draft_not_uploaded",
+  "locale": "en-AU",
+  "note": "Draft Google Play listing for Satchel on Android (claude/satchel-android). Nothing here has been created, uploaded or submitted in Play Console. Copy follows the App Store listing (store/listing.json) with the Android differences: Google Play unlock, phone-local trial, phone unlock instead of Face ID, no inline PDF viewer claim, no contact picker claim. The map lines assume the build has a Google Maps Android API key (see releaseBlockers); without one, remove the map sentences listed in mapCopyWithoutKey.",
+  "package": "com.jared797.satchel",
+  "title": "Satchel: Offline Travel Wallet",
+  "shortDescription": "Itinerary, tickets and documents saved on your phone, ready in flight mode.",
+  "fullDescription": "Leave your phone in flight mode. Your trip is still there.\n\nSatchel keeps everything for the trip in one calm place, saved on your phone: the itinerary, the tickets, the documents and the details you need when there is no signal at the gate, on the train or at the taxi rank.\n\nYOUR ITINERARY\n- Today and Tomorrow at a glance, a day strip and a timetable you can swipe through.\n- Paste your plans in Satchel's simple format, open a calendar file, paste a confirmation email, or open a PDF or image with Satchel from your files or email app. Satchel shows every plan it found so you can check them before anything is saved.\n- Or add plans yourself with the day, time, type and place.\n- Share your itinerary to another phone as a calendar file, a Satchel file or text, so a travel companion has a copy if your battery runs flat.\n\nPLAN THE TRIP\n- Several trips side by side, each with its own title.\n- Flights, trains, ferries, buses, stays, car hire, activities and notes, each in its own time zone, with a Next up card and a Your day brief each morning.\n- A Ready to go? check for passport dates, plus flags for missing stays, clashes, tight connections and check-in times.\n- Places to go, Plan my day, trip to-dos, public holidays, jet lag tips and a Call home planner.\n- Sunrise, sunset and a saved forecast for every day.\n\nTICKETS AND WALLET\n- Tickets full screen at full brightness, with the code cropped big.\n- Loyalty cards, and stay details with room, door code and Wi-Fi.\n- Currency converter with your own rates, bill split, cash on hand, units and a tipping guide.\n- Trip spending: budget, shared costs, receipt photos and a spreadsheet export.\n\nSAFETY\n- Emergency card: local emergency numbers (verify locally), your insurance, contacts and private medical notes.\n- Guides for a lost passport, cards or luggage.\n- I'm safe: share where you are with one location check, only when you tap.\n- Medicine times that follow you across time zones.\n- Help cards and a step-free card in the local language.\n- Local customs, plugs and voltage, driving abroad and getting around guides.\n\nWORDS AND SIGNS\n- Show-a-local phrase cards, a sign guide and a numbers and prices trainer in 12 languages, plus a menu helper.\n\nMAP AND TOILETS\n- Your bookings, saved places and each day's stops on the map, with search and a compass back to your hotel.\n- Download a city before you fly (central Tokyo, Kyoto and Sydney to start) and its streets, toilets and places work in flight mode. Elsewhere the map background needs a signal. Map data (c) OpenStreetMap contributors.\n- Find public toilets near you or your hotel, with filters for free, wheelchair, changing table and open now.\n\nPACKING\n- Packing lists from templates, scaled to the number of nights, sorted into bags.\n- Outfit planner, lost-bag kit, and leaving home and coming home checklists.\n\nMEMORIES\n- A trip journal with photos, a recap of each trip and Your travels: countries, cities and days away.\n\nDOCUMENTS AND LOW BATTERY\n- Document vault for passport, visa and licence copies, with expiry warnings, locked with your fingerprint, face unlock or screen lock.\n- Essentials mode: a plain dark screen with your next ticket, hotel address and emergency card when the battery is low.\n\nPRIVATE BY DESIGN\n- No account. No ads. No tracking. Your trips, documents and notes stay on your phone.\n- Back up everything to one file and restore it on a new phone. Send a trip to a friend as a file.\n\nFREE TRIAL AND ONE-TIME UNLOCK\nStart a free 7-day trial in the app when you choose. It is kept on this phone, never charges and never renews. After that, a one-time unlock through Google Play keeps creating, editing and sharing working. No subscription. Every trip you saved stays viewable, and trip files friends send you always open. Google Play shows the price in your currency.\n\nWeather data: MET Norway.",
+  "category": "TRAVEL_AND_LOCAL",
+  "tags": "Owner to pick in Console (for example Travel planner, Travel guides). Not chosen here.",
+  "mapCopyWithoutKey": [
+    "Your bookings, saved places and each day's stops on the map, with search and a compass back to your hotel.",
+    "Download a city before you fly ... work in flight mode. Elsewhere the map background needs a signal."
+  ],
+  "releaseNotes": "First Android release: your itinerary, tickets, documents and emergency card saved on your phone and ready in flight mode. Free 7-day trial, then a one-time unlock.",
+  "contact": {
+    "privacyPolicyUrl": "https://merlinwerlin.github.io/App-Projects/satchel/privacy.html",
+    "supportUrl": "https://merlinwerlin.github.io/App-Projects/satchel/support.html",
+    "supportEmail": "jaredbradley272@gmail.com",
+    "privacyPolicyStatus": "Android sections drafted in docs/satchel/privacy.html on this branch; they go live only when the PR is merged (GitHub Pages)."
+  },
+  "inAppProducts": [
+    {
+      "productId": "com.jared797.satchel.unlock",
+      "type": "one_time_non_consumable",
+      "title": "Satchel Full Unlock",
+      "description": "One-time unlock. No subscription.",
+      "defaultPrice": {
+        "currency": "AUD",
+        "amount": "2.99"
+      },
+      "status": "not_created_in_console"
+    }
+  ],
+  "trial": "Do NOT create com.jared797.satchel.trial7 on Play. As in Linework and Cue, the Android trial is started by the person in the app and its start date is kept on the phone (src/native/playStore.ts). It never charges and never renews. Reinstalling or clearing app data can clear it unless Android's own backup restores it; it is not tied to the Google account.",
+  "appContent": {
+    "status": "draft_not_submitted",
+    "ads": false,
+    "appAccess": "No login. All features reachable without credentials; the paywall is Settings > Satchel Full Unlock, and Start 7-day free trial needs no purchase.",
+    "audience": "Owner to choose. Satchel is a general travel app, not designed or marketed for children.",
+    "contentRating": "Owner to answer the IARC questionnaire. Expected: no violence, no user-to-user communication inside the app (sharing goes through the system share sheet), no gambling; interactive element: in-app purchases; shares location only when the person taps I'm safe and sends the message themselves.",
+    "governmentApp": false,
+    "financialFeatures": "None (currency converter and spending notes only; no payments, banking or trading).",
+    "healthApp": "Not a health app (medicine reminders are personal notes and local notifications only). Owner to confirm on the Health apps declaration."
+  },
+  "dataSafetyDraft": {
+    "status": "prepared_not_submitted",
+    "basis": "Source audit of this branch (no server of ours, no analytics/ads SDK) plus Linework's Play Billing provider audit (apps/linework/store/play-listing.json dataSafetyDraft). Re-check against the final APK's dependency list (the CI artifact runtime manifest) and Google's current SDK disclosures before submitting.",
+    "dataCollected": [
+      {
+        "category": "Location / Approximate and Precise location",
+        "collected": true,
+        "shared": false,
+        "optional": true,
+        "ephemeral": true,
+        "purposes": [
+          "App functionality"
+        ],
+        "basis": "Only when the person runs a near-me toilet or help search outside a downloaded city map: that one spot goes to the OpenStreetMap Overpass API (overpass-api.de) to get nearby places, and nothing is kept. Weather sends a saved hotel or place position (rounded), not the device position. I'm safe sends the position only in a message the person sends. Owner to decide whether to treat the Overpass request as a user-initiated transfer; declaring it is the conservative choice."
+      },
+      {
+        "category": "App info and performance / Diagnostics",
+        "collected": true,
+        "sharedWith": "Google",
+        "optional": false,
+        "purposes": [
+          "App functionality",
+          "Analytics (SDK performance/error support)"
+        ],
+        "basis": "Google Play Billing library connection diagnostics and app/device metadata, as audited for Linework. Also the Google Maps SDK for Android when the build has a Maps key: check Google's published Maps SDK data disclosure and add what it lists."
+      },
+      {
+        "category": "Device or other IDs",
+        "collected": true,
+        "sharedWith": "Google",
+        "optional": false,
+        "purposes": [
+          "App functionality",
+          "Analytics (SDK performance/error support)"
+        ],
+        "basis": "Random Play Billing client session ID (Linework audit), not an advertising ID."
+      },
+      {
+        "category": "Financial info / Purchase history",
+        "collected": "Owner to confirm",
+        "basis": "Google handles payment. The app receives the purchase state and token for acknowledgement and restore and keeps only an unlocked yes/no on the phone. Cue declared Purchase history (optional, app functionality); match whatever Jared chose there for consistency."
+      }
+    ],
+    "notCollected": [
+      "Personal info (name, email, address): typed only into the phone, never sent.",
+      "Photos, files and documents: copied into Satchel on the phone; leave only in a backup or trip file the person shares.",
+      "Contacts: not accessed on Android (the contact picker is hidden; READ_CONTACTS is blocked).",
+      "Messages, audio, health, calendar: not collected (calendar files are opened locally).",
+      "Web browsing, app activity, advertising IDs: none."
+    ],
+    "encryptedInTransit": true,
+    "accountDeletion": "No account exists, so no deletion request flow is needed.",
+    "independentSecurityReview": false
+  },
+  "permissionsDeclared": {
+    "kept": [
+      "ACCESS_FINE_LOCATION and ACCESS_COARSE_LOCATION (when in use only)",
+      "CAMERA (take a ticket, receipt or journal photo)",
+      "POST_NOTIFICATIONS and RECEIVE_BOOT_COMPLETED (local trip reminders)",
+      "USE_BIOMETRIC / USE_FINGERPRINT (vault lock)",
+      "VIBRATE (haptics)",
+      "INTERNET (maps, weather, toilets search)",
+      "com.android.vending.BILLING (Play Billing)"
+    ],
+    "blocked": "Background location, broad media and storage reads, contacts, microphone, system alert window and WRITE_SETTINGS (ops/play-variant.cjs). The CI workflow fails if any of these reappear in the APK.",
+    "note": "Confirm the final list from the CI artifact permissions.txt before answering Console permission questions."
+  },
+  "assets": {
+    "status": "not_prepared",
+    "needed": [
+      "512x512 icon (from assets/icon.png artwork)",
+      "1024x500 feature graphic",
+      "2 to 8 real Android phone screenshots from the Play test build (no mockups, no invented ratings)"
+    ]
+  },
+  "reviewNotes": "No account or credentials are needed. A sample trip is added on first launch. The paywall is Settings > Satchel Full Unlock: Start 7-day free trial starts a trial kept on this phone (no Play purchase, no charge); Unlock buys the one-time Google Play product; Restore purchases restores it. After the trial, saved trips stay viewable and received .satchel trip files still open; creating, editing and sharing ask for the unlock. Location is asked only when a feature needs it, never in the background.",
+  "releaseBlockers": [
+    "Google Maps Android API key: create a key restricted to package com.jared797.satchel (and .playtest) and the Play app signing / upload certificate SHA-1, and add it as the EAS environment variable SATCHEL_ANDROID_MAPS_KEY. Without it the map screens show a list instead of a map (no crash), and the map lines in this description must come out.",
+    "Play Console: create the app, the com.jared797.satchel.unlock one-time product (A$2.99), licence testers, Data safety, content rating, target audience, app access and ads declarations.",
+    "Real Play Billing licence-test purchase on a device: purchase, pending then approved, cancel, restore, refund/revoke (same cases as apps/linework/store/play-listing.json billingValidation).",
+    "Real Android screenshots, icon and feature graphic.",
+    "Device QA of the Android paths: .satchel file open from a file manager or messaging app (many send application/octet-stream, which the VIEW filter does not claim; Import a trip in the app always works), notifications with the three reminder sounds, vault lock, dark mode, ticket brightness."
+  ]
+}
