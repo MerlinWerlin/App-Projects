@@ -54,6 +54,8 @@ from the apps' real store screenshots, so no AI label (TikTok gets the "Your bra
 | 2026-12-29 | Store decor: Kyoto Temple Lantern | DE-P01 | Real photo from the Etsy listing | Etsy listing | live (board Fern & Fable AU, utm decor-2026-12) https://www.pinterest.com/pin/1047298088375881235/ |
 | 2026-12-29 | Store decor: Round fairy door switch cover | DE-P02 | Real photo from the Etsy listing | Etsy listing | live (board Fern & Fable AU, utm decor-2026-12) https://www.pinterest.com/pin/1047298088375881253/ |
 | 2026-12-29 | Store decor: The Cloud bonsai pot | DE-P03 | Real photo from the Etsy listing | Etsy listing | live (board Fern & Fable AU, utm decor-2026-12) https://www.pinterest.com/pin/1047298088375881257/ |
+| 2027-01-01 | Woodwork plan: corner-banquette | WW-P33 | Corner Banquette Plans: DIY L-Shaped Kitchen Bench With Storage (PDF) | Etsy Share & Save link | live (DIY Woodworking Plans, AI-modified on) https://www.pinterest.com/pin/1047298088375971907/ |
+| 2027-01-04 12:00 | Woodwork plan: lean-to-tool-shed | WW-P34 | Lean-To Tool Shed Plans: DIY Garden Storage Shed, No Concrete Base (PDF) | Etsy Share & Save link | scheduled (DIY Woodworking Plans, AI-modified on) | (URL once live) |
 
 19 Dec 2026: every pin scheduled 11 Nov-11 Dec that went live now has its pin URL in `marketing/analytics/posts.csv`
 (45 rows backfilled) and `pin_url` in its pins JSON. WW-P25 (tree bench) never went live: reschedule it. Pinterest had

@@ -263,3 +263,10 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 - Review prompts: in the code for Linework and Backspin, but probably not in the live Android builds. Cue's is in open PR 376.
 - Linework iPhone wording, not applied (needs App Store Connect and a new version): name "Linework: AR Tracing & Drawing", subtitle "Photo to sketch with lightbox", keywords "camera,stencil,outline,lettering,calligraphy,template,learn,paper,trace,art,mural,kids,craft".
 - Baseline before the change, last 28 days: Linework 33 acquisitions, Cue 9, Backspin 8. Not in the first 30 results for any of 15 AU searches. Repeat both on 13 and 26 Jan 2027.
+
+## 2027-01-01: plan marketing back on (Jared: "Start promoting the plans again")
+- Plans site now has 133 plans: nine that went live on Etsy on 1 Jan, plus a new bedside-table-plans page. All nine listings were seen in the shop first.
+- Google indexing requested (9, all accepted): bedside-table-plans, australian-woodworking-plans, uk-woodworking-plans, wall-shelf-plans, pet-furniture-plans (updated), bird-bath-plans, chicken-coop-aviary-plans, outdoor-play-plans, plans/lean-to-tool-shed. Until now the Australian and UK pages were unknown to Google. corner-banquette is already on Google. IndexNow sent for all 158 pages.
+- Next for indexing: chicken-coop, small-greenhouse, mud-kitchen, outdoor-kitchen, coffee-bar, then the new plans that get Etsy views.
+- Pins: WW-P33 and WW-P34 are this week's two. Next plan pins from 8 Jan.
+- Etsy, last 30 days (3 Dec to 1 Jan): 2,884 visits, 38 orders, 1,321 visits from Etsy marketing and SEO, 370 direct, 52 from Pinterest.
