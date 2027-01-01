@@ -1293,6 +1293,62 @@
    ],
    "guides": [
     {
+     "path": "reverse-singing-app-no-subscription/",
+     "blurb": "What reverse singing apps charge, and which have ads",
+     "title": "Reverse singing app with no ads or subscription, for Android | Backspin",
+     "metaDesc": "We checked 18 Android reverse singing apps on Google Play: 17 list in-app purchases and at least 12 contain ads. How to play with no ads and no subscription.",
+     "h1": "Reverse singing apps with no ads and no subscription",
+     "intro": "Backspin is a reverse singing game for Android with no ads and no subscription. Your first 10 scored rounds are free with everything switched on. After that, one payment of A$1.99 gives you unlimited rounds.",
+     "sections": [
+      [
+       "What 18 Android reverse singing apps list on Google Play",
+       [
+        "17 of the 18 list in-app purchases.",
+        "9 of the 18 list a purchase of $50 or more.",
+        "At least 12 of the 18 are marked as containing ads.",
+        "Backspin: one purchase of $1.99, no ads and no subscription.",
+        "We looked at apps that came up for four reverse singing and reverse audio searches on Google Play in Australia on 1 January 2027. A listed price can be a subscription or a one-time purchase, so read the description too."
+       ]
+      ],
+      [
+       "How to check before you install",
+       [
+        "Look under the app's name on Google Play for the words Contains ads.",
+        "Open About this app and look at the in-app purchase range. A range that runs to $50 or more often means yearly plans.",
+        "Search the description for the words weekly, subscription or trial.",
+        "Check whether the app scores your attempt or only plays it backwards."
+       ]
+      ],
+      [
+       "What you get free in Backspin",
+       [
+        "10 scored rounds with every pack, effect and party size switched on",
+        "Quick round, daily challenge, freestyle and party mode",
+        "Loop or slow down the backwards clip while you practise",
+        "Saved takes you can play and share"
+       ]
+      ],
+      [
+       "When a different app is a better fit",
+       "If you want to reverse a whole song file, use an audio editor: Backspin is built for short lines you record yourself. If you have an iPhone, Backspin isn't available for it yet."
+      ]
+     ],
+     "faq": [
+      [
+       "Is there a reverse singing app with no ads?",
+       "Yes. Backspin for Android has no ads. The first 10 scored rounds are free, then it is a one-time A$1.99 for unlimited rounds."
+      ],
+      [
+       "Can I reverse my voice without installing an app?",
+       "Yes. Our free reverse audio tool runs in your browser: record a line and play it backwards."
+      ],
+      [
+       "Does Backspin upload my recordings?",
+       "No. Recording and audio processing happen on your phone, and you choose when to share a take."
+      ]
+     ]
+    },
+    {
      "path": "reverse-singing-challenge/",
      "blurb": "How it works, and how to get a good score",
      "title": "How to do the reverse singing challenge | Backspin",
@@ -1739,6 +1795,62 @@
     ]
    ],
    "guides": [
+    {
+     "path": "tv-remote-app-no-subscription/",
+     "blurb": "What iPhone TV remote apps charge, and which sell weekly plans",
+     "title": "TV remote app for iPhone with no subscription | Couch",
+     "metaDesc": "We checked 19 iPhone TV remote apps on the App Store: 12 list a weekly plan, from $4.99 to $19.99 a week. How to control your TV with no subscription.",
+     "h1": "iPhone TV remote apps with no subscription",
+     "intro": "Couch is a TV remote app for iPhone with no subscription and no ads. You can try the full remote free for 7 days, and the trial never charges you. After that, one payment of A$3.99 unlocks it for good.",
+     "sections": [
+      [
+       "What 19 iPhone TV remote apps list on the App Store",
+       [
+        "16 of the 19 list in-app purchases.",
+        "At least 12 of the 19 list a weekly plan. Those weekly prices run from $4.99 to $19.99.",
+        "3 of the 19 list no in-app purchases.",
+        "Couch: one purchase of $3.99, no ads and no subscription.",
+        "We looked at apps that came up for three TV remote searches on the Australian App Store on 1 January 2027, and left out apps made by TV makers. The App Store shows only some of each app's purchases, so there may be more weekly plans than we counted."
+       ]
+      ],
+      [
+       "How to spot a weekly plan before you install",
+       [
+        "On the App Store page, scroll to Information and open In-App Purchases. Look for the words weekly or 1 week.",
+        "A plan that looks cheap by the week adds up: $7.99 a week is about $415 over a year.",
+        "If there is a free trial, check whether it turns into a paid plan when it ends.",
+        "To cancel a plan you already have, open Settings on your iPhone, tap your name, then Subscriptions."
+       ]
+      ],
+      [
+       "What you get with Couch",
+       [
+        "Free: finding the TVs on your Wi-Fi and adding as many as you own",
+        "Free for 7 days: the full remote and casting. The trial never charges.",
+        "One payment of A$3.99: power, d-pad, touchpad, volume, channels, keyboard, app launcher and casting, with Family Sharing",
+        "Works over Wi-Fi with Roku, Samsung Tizen, LG webOS and Google TV / Android TV. Fire TV is in beta."
+       ]
+      ],
+      [
+       "When a different app is a better fit",
+       "If you own one TV, its maker's own app may be free and do all you need. If you have an Android phone, Couch isn't available for it. If your TV isn't on Wi-Fi, you need a physical remote."
+      ]
+     ],
+     "faq": [
+      [
+       "Is there a TV remote app for iPhone with no subscription?",
+       "Yes. Couch has no subscription and no ads. The full remote is free to try for 7 days, then Couch Plus is a one-time A$3.99."
+      ],
+      [
+       "Does the Couch free trial charge me when it ends?",
+       "No. The trial never charges. When it ends, the remote and casting lock until you choose to buy Couch Plus."
+      ],
+      [
+       "Which TVs does it work with?",
+       "Roku, Samsung Tizen, LG webOS and Google TV / Android TV, with Fire TV in beta. Your iPhone and TV need to be on the same Wi-Fi."
+      ]
+     ]
+    },
     {
      "path": "samsung-tv-remote-iphone/",
      "blurb": "Control a Samsung Tizen TV from your iPhone",

@@ -8,6 +8,7 @@
 - [Backspin compared with typical reverse singing apps](https://merlinwerlin.github.io/App-Projects/backspin/compare/)
 - [Alternatives to ad-heavy reverse audio apps](https://merlinwerlin.github.io/App-Projects/backspin/alternatives/)
 - [FAQ](https://merlinwerlin.github.io/App-Projects/backspin/faq/)
+- [Reverse singing apps with no ads and no subscription](https://merlinwerlin.github.io/App-Projects/backspin/reverse-singing-app-no-subscription/)
 - [How to do the reverse singing challenge](https://merlinwerlin.github.io/App-Projects/backspin/reverse-singing-challenge/)
 - [A reverse singing party game for groups](https://merlinwerlin.github.io/App-Projects/backspin/reverse-singing-party-game/)
 - [40 phrases for the reverse singing challenge](https://merlinwerlin.github.io/App-Projects/backspin/reverse-singing-phrases/)
