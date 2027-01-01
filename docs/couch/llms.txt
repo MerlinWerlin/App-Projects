@@ -8,6 +8,7 @@
 - [Couch compared with typical TV remote apps](https://merlinwerlin.github.io/App-Projects/couch/compare/)
 - [Alternatives to subscription TV remote apps](https://merlinwerlin.github.io/App-Projects/couch/alternatives/)
 - [FAQ](https://merlinwerlin.github.io/App-Projects/couch/faq/)
+- [iPhone TV remote apps with no subscription](https://merlinwerlin.github.io/App-Projects/couch/tv-remote-app-no-subscription/)
 - [A Samsung TV remote on your iPhone](https://merlinwerlin.github.io/App-Projects/couch/samsung-tv-remote-iphone/)
 - [A LG TV remote on your iPhone](https://merlinwerlin.github.io/App-Projects/couch/lg-tv-remote-iphone/)
 - [A Roku TV remote on your iPhone](https://merlinwerlin.github.io/App-Projects/couch/roku-remote-iphone/)
