@@ -23,6 +23,7 @@ import { toneColours, type Tone } from '../src/ui/hero.tsx';
 import { Button, EmptyState, PressableScale, Screen, TextField } from '../src/ui/kit.tsx';
 import { TimeField } from '../src/ui/DateTimeField.tsx';
 import { RequireUnlock } from '../src/ui/RequireUnlock.tsx';
+import { ratingGoodMoment } from '../src/state/rating.ts';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -95,6 +96,8 @@ function PlanEditScreen() {
       scroller.current?.scrollTo({ y: 0, animated: false });
       return;
     }
+    // Rating ask (src/state/rating.ts): a plan saved and the form closed (not "save and add another", mid-task).
+    ratingGoodMoment();
     router.back();
   };
 

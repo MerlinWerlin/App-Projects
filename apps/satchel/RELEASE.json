@@ -1,6 +1,6 @@
 {
   "mode": "build",
-  "note": "Satchel 1.0.0: Jared's TestFlight feedback: offline maps hold at their deepest level at any zoom (Tokyo, Kyoto, Sydney), trips take a title like \"Girls trip\" with the destination kept beside it, the Emergency tab reads SOS on one line at every text size; plus App Review fixes (no Contacts permission for the picker, content-rights answer, listing wording).",
+  "note": "Satchel 1.0.1 (TestFlight only, not submitted): asks for an App Store rating with the system sheet only, after the app has been opened 10 or more times, right after a document or booking is saved or an import finishes; at most once per version and 90+ days apart.",
   "ascAppId": "6826958413",
   "ascKeyAuth": true
 }
