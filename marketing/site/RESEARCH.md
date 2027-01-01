@@ -270,3 +270,5 @@ Next (free): request indexing for cue/compare, backspin/compare, faq pages and p
 - Next for indexing: chicken-coop, small-greenhouse, mud-kitchen, outdoor-kitchen, coffee-bar, then the new plans that get Etsy views.
 - Pins: WW-P33 and WW-P34 are this week's two. Next plan pins from 8 Jan.
 - Etsy, last 30 days (3 Dec to 1 Jan): 2,884 visits, 38 orders, 1,321 visits from Etsy marketing and SEO, 370 direct, 52 from Pinterest.
+- Later on 1 Jan: nine more plans added (slat-end-coffee-table, leaning-leg-console, leaning-book-table, slat-door-tv-bench, spice-shelf, bathroom-towel-shelf, cat-slat-tent, stepped-bookcase, hall-stand-bench), all seen live on Etsy first. Site is now 142 plans and 168 pages, with a new coffee-side-table-plans page (indexing requested and accepted; IndexNow sent for all 168). bonsai-bridge is not live, so it is left off. The plans chat says new woodworking plans are on hold for a while, on Jared's word.
+- Also worth an indexing request next: entryway, kitchen and wall shelf pages, which gained plans today.
