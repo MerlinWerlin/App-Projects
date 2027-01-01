@@ -1,5 +1,5 @@
 {
   "mode": "build",
-  "note": "Cue 1.0.3 for Guideline 5.1.1(iv): the camera and microphone message before the system prompts has one Continue button (no Allow, no Cancel); after a denial, a calm note links to Settings",
+  "note": "Cue 1.0.4: after about 10 app opens, happy users see Apple's own rating sheet right after a finished read or a saved take (at most once per version, 90 days apart, no prompt of our own); 1.0.3 stays in App Review",
   "ascAppId": "6826554677"
 }

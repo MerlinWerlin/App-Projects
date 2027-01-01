@@ -137,3 +137,10 @@ Cue App Information was read directly:4+ global age rating with regional equival
 - The Record screen's message now has a single Continue button that always goes straight to the system camera and then microphone prompts. There is no Cancel, Skip or close before the requests. Only after a denial does the screen show a calm note, Open Settings and Back.
 - Voice Pace and Voice Follow show no message of their own before the system prompt. If access is denied they explain once, with Open Settings, and never request again in a loop (the next request happens only when the user turns the mode on again).
 
+## 1.0.4: polite rating request (12 Dec 2026)
+
+- Jared asked for a rating prompt once the app has been opened about 10 times. Policy in `src/core/ratingPolicy.ts` (modelled on Couch), with unit tests.
+- An open is a cold launch or a return after 30+ minutes in the background. From the 10th open, Cue calls `expo-store-review`'s `requestReview` (Apple's own sheet only; no dialog or buttons of our own) right after a good moment: a finished read in the prompter, or leaving Record after saving a take. Never while reading or recording.
+- At most once per app version and at least 90 days apart. The ask is stored before the sheet is requested; if the sheet is unavailable (Expo Go, no store) nothing is used up. Everything fails silently.
+- 1.0.3 (build 25) was in App Review when this was made and is untouched.
+
